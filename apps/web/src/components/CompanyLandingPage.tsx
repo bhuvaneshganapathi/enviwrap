@@ -10,7 +10,6 @@ import { PillarKey, PillarLogoBadge } from './ui/PillarEmblems.js';
 import {
   ArrowRight,
   Sprout,
-  Satellite,
   Award,
   CheckCircle2,
   MapPin,
@@ -441,144 +440,99 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
         )}
       </header>
 
-      {/* UNIQUE ARCHITECTURAL PANORAMA HERO SECTION */}
-      <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 pt-10 pb-16 sm:pt-14 sm:pb-20 space-y-10">
-        {/* Top Centered Architectural Statement */}
-        <div className="max-w-4xl mx-auto text-center space-y-6">
-          <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-emerald-700">
-            ENVIWRAP &bull; Nature-Based Carbon Solutions
-          </p>
+      {/* UNIQUE ASYMMETRIC MAGAZINE HERO SECTION — ZERO FLOATING LABELS */}
+      <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 pt-10 pb-20 sm:pt-16 sm:pb-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center">
+          {/* Left Editorial Typography & Direct Actions (6 cols) */}
+          <div className="lg:col-span-6 space-y-8">
+            <div className="space-y-4">
+              <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-emerald-700">
+                ENVIWRAP &bull; Nature-Based Carbon Solutions
+              </p>
 
-          <h1 className="text-4xl sm:text-6xl lg:text-[64px] font-black text-slate-900 tracking-tight leading-[1.06]">
-            Putting Carbon Back{' '}
-            <span className="relative inline-block text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700">
-              Where It Belongs.
-              <svg
-                viewBox="0 0 320 14"
-                fill="none"
-                className="absolute -bottom-2 left-0 w-full h-3 text-emerald-500/45"
-                preserveAspectRatio="none"
-              >
-                <path
-                  d="M3 10C90 3 210 2 317 9"
-                  stroke="currentColor"
-                  strokeWidth="4"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </span>
-          </h1>
+              <h1 className="text-4xl sm:text-5xl xl:text-[60px] font-black text-slate-900 tracking-tight leading-[1.06]">
+                Putting Carbon Back{' '}
+                <span className="relative inline-block text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700">
+                  Where It Belongs.
+                  <svg
+                    viewBox="0 0 320 14"
+                    fill="none"
+                    className="absolute -bottom-2 left-0 w-full h-3 text-emerald-500/45"
+                    preserveAspectRatio="none"
+                  >
+                    <path
+                      d="M3 10C90 3 210 2 317 9"
+                      stroke="currentColor"
+                      strokeWidth="4"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                </span>
+              </h1>
 
-          <p className="text-base sm:text-xl text-slate-600 leading-relaxed max-w-2xl mx-auto font-normal">
-            Transforming agricultural resources into carbon-rich solutions for soil regeneration and climate action.
-          </p>
+              <p className="text-base sm:text-xl text-slate-600 leading-relaxed max-w-xl font-normal pt-2">
+                Transforming agricultural resources into carbon-rich solutions for soil regeneration and climate action.
+              </p>
+            </div>
 
-          {/* Distinct Centered Action Bar */}
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
-            <button
-              type="button"
-              onClick={onEnterMrvPlatform}
-              className="px-7 py-4 rounded-2xl text-xs sm:text-sm font-bold bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white shadow-lg shadow-emerald-600/25 transition-all inline-flex items-center gap-2.5 cursor-pointer group hover:-translate-y-0.5"
-            >
-              <Compass className="w-4 h-4" />
-              <span>Enter Digital MRV Site</span>
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </button>
-
-            <a
-              href="#solutions"
-              className="px-6 py-4 rounded-2xl text-xs sm:text-sm font-bold bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-200 shadow-xs transition-all inline-flex items-center gap-2 hover:-translate-y-0.5"
-            >
-              <span>Explore Our Solutions</span>
-            </a>
-
-            <a
-              href="#connect"
-              className="px-6 py-4 rounded-2xl text-xs sm:text-sm font-bold bg-amber-50/90 hover:bg-amber-100 text-amber-900 border border-amber-200 shadow-xs transition-all inline-flex items-center gap-2 hover:-translate-y-0.5"
-            >
-              <span>Partner With Us</span>
-            </a>
-          </div>
-        </div>
-
-        {/* Sweeping Widescreen Hero Visual & Integrated Telemetry Dock */}
-        <div className="max-w-6xl mx-auto bg-white/95 backdrop-blur-md rounded-[2rem] p-3 sm:p-4 border border-slate-200/90 shadow-[0_24px_70px_rgba(16,185,129,0.10)] space-y-3">
-          <div className="relative rounded-[1.5rem] overflow-hidden border border-emerald-100 h-[260px] sm:h-[380px] lg:h-[440px]">
-            <img
-              src="/images/enviwrap-hero-banner.jpg"
-              alt="ENVIWRAP Carbon-Rich Liquid Soil Formulations and Regenerative Farmland"
-              className="w-full h-full object-cover object-center"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-white/90 via-white/10 to-transparent pointer-events-none" />
-
-            {/* Clean Bottom Editorial Caption Inside Frame */}
-            <div className="absolute bottom-3 left-3 right-3 sm:bottom-5 sm:left-5 sm:right-5 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-              <div className="bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-2xl px-4 py-3 shadow-md flex items-center gap-3 max-w-md">
-                <img
-                  src="/images/enviwrap-logo.png"
-                  alt="ENVIWRAP Logo"
-                  className="h-10 w-10 rounded-xl object-contain bg-white border border-slate-100 p-0.5 shrink-0"
-                />
-                <div>
-                  <div className="text-xs font-black text-slate-900">
-                    Carbon-Rich Formulations &amp; Field MRV
-                  </div>
-                  <div className="text-[11px] font-medium text-slate-600">
-                    Agri-residue valorisation powering soil organic carbon &amp; Scope 3 insetting
-                  </div>
-                </div>
-              </div>
-
+            {/* Clean Uncluttered Action Row */}
+            <div className="flex flex-wrap items-center gap-3.5 pt-1">
               <button
                 type="button"
                 onClick={onEnterMrvPlatform}
-                className="self-start sm:self-auto bg-white/95 hover:bg-emerald-50 backdrop-blur-md border border-emerald-300 rounded-2xl px-4 py-2.5 shadow-md inline-flex items-center gap-2.5 cursor-pointer transition-all group"
+                className="px-7 py-4 rounded-2xl text-xs sm:text-sm font-bold bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white shadow-lg shadow-emerald-600/20 transition-all inline-flex items-center gap-2.5 cursor-pointer group hover:-translate-y-0.5"
               >
-                <div className="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
-                  <Satellite className="w-4 h-4" />
-                </div>
-                <div className="text-left">
-                  <div className="text-xs font-extrabold text-slate-900 group-hover:text-emerald-800">
-                    Digital MRV Platform
-                  </div>
-                  <div className="text-[10px] font-semibold text-emerald-700 flex items-center gap-1">
-                    <span>Open Live Site</span>
-                    <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" />
-                  </div>
-                </div>
+                <Compass className="w-4 h-4" />
+                <span>Enter Digital MRV Site</span>
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </button>
+
+              <a
+                href="#solutions"
+                className="px-6 py-4 rounded-2xl text-xs sm:text-sm font-bold bg-white hover:bg-emerald-50 text-slate-800 hover:text-emerald-800 border border-slate-200/90 hover:border-emerald-200 shadow-2xs transition-all inline-flex items-center gap-2 hover:-translate-y-0.5"
+              >
+                <span>Explore Our Solutions</span>
+              </a>
+
+              <a
+                href="#connect"
+                className="px-3 py-3 text-xs sm:text-sm font-bold text-emerald-700 hover:text-emerald-800 inline-flex items-center gap-1.5 group"
+              >
+                <span>Partner With Us</span>
+                <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+              </a>
+            </div>
+
+            {/* Quiet Hairline Proof Line (No Box Clutter) */}
+            <div className="pt-5 border-t border-slate-200/80 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-slate-500">
+              <span>IIT Madras NIRMAN Seed</span>
+              <span className="text-slate-300">&bull;</span>
+              <span>MoEFCC Ideas4LiFE 1st Prize</span>
+              <span className="text-slate-300">&bull;</span>
+              <span>Indian Patent Published</span>
             </div>
           </div>
 
-          {/* Seamless 4-Column Milestone Strip */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
-            <div className="bg-slate-50/90 rounded-2xl px-4 py-3 border border-slate-200/70 flex items-center justify-between gap-2">
-              <div>
-                <div className="text-xs font-black text-emerald-700">₹2 Lakh Seed</div>
-                <div className="text-[11px] text-slate-500">IIT Madras NIRMAN</div>
+          {/* Right Unobstructed Dual-Frame Botanical Gallery (6 cols) */}
+          <div className="lg:col-span-6 relative pb-6 sm:pl-4">
+            <div className="relative">
+              {/* Primary Unobstructed Feature Image */}
+              <div className="rounded-[2.25rem] overflow-hidden border border-slate-200/90 bg-white shadow-[0_28px_70px_rgba(15,23,42,0.08)] aspect-[4/3] sm:aspect-[5/4]">
+                <img
+                  src="/images/enviwrap-hero-banner.jpg"
+                  alt="ENVIWRAP Carbon-Rich Liquid Soil Formulations and Regenerative Farmland"
+                  className="w-full h-full object-cover object-center"
+                />
               </div>
-              <Sparkles className="w-4 h-4 text-emerald-600 shrink-0" />
-            </div>
-            <div className="bg-slate-50/90 rounded-2xl px-4 py-3 border border-slate-200/70 flex items-center justify-between gap-2">
-              <div>
-                <div className="text-xs font-black text-emerald-700">1st Prize (₹1.5L)</div>
-                <div className="text-[11px] text-slate-500">MoEFCC Ideas4LiFE</div>
+
+              {/* Clean Architectural Staggered Inset Window (No Text Overlay) */}
+              <div className="hidden sm:block absolute -bottom-7 -left-6 w-56 aspect-[16/10] rounded-2xl overflow-hidden border-4 border-[#F8FAFC] shadow-[0_18px_40px_rgba(15,23,42,0.12)] bg-white">
+                <img
+                  src="/images/vision-ecosystem.jpg"
+                  alt="Regenerative Low-Carbon Agricultural Landscape"
+                  className="w-full h-full object-cover"
+                />
               </div>
-              <Trophy className="w-4 h-4 text-amber-600 shrink-0" />
-            </div>
-            <div className="bg-slate-50/90 rounded-2xl px-4 py-3 border border-slate-200/70 flex items-center justify-between gap-2">
-              <div>
-                <div className="text-xs font-black text-sky-700">Patent Published</div>
-                <div className="text-[11px] text-slate-500">Indian Patent Office</div>
-              </div>
-              <FileText className="w-4 h-4 text-sky-600 shrink-0" />
-            </div>
-            <div className="bg-slate-50/90 rounded-2xl px-4 py-3 border border-slate-200/70 flex items-center justify-between gap-2">
-              <div>
-                <div className="text-xs font-black text-amber-800">5 UN SDGs</div>
-                <div className="text-[11px] text-slate-500">2 &bull; 9 &bull; 12 &bull; 13 &bull; 15</div>
-              </div>
-              <Globe2 className="w-4 h-4 text-emerald-600 shrink-0" />
             </div>
           </div>
         </div>
