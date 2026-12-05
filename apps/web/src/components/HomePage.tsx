@@ -33,6 +33,7 @@ import {
 } from 'lucide-react';
 
 interface HomePageProps {
+  onNavigateToCompanyHome?: () => void;
   onNavigateToLogin: () => void;
   onNavigateToFeatures?: () => void;
   onNavigateToAbout?: () => void;
@@ -48,6 +49,7 @@ interface HomePageProps {
 }
 
 export const HomePage: React.FC<HomePageProps> = ({
+  onNavigateToCompanyHome,
   onNavigateToLogin,
   onNavigateToFeatures,
   onNavigateToAbout,
@@ -68,6 +70,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   const [selectedInfographicView, setSelectedInfographicView] = useState<'BIOMASS' | 'SCOPE3' | null>(null);
 
   const siteNav: PublicNavHandlers = {
+    onNavigateCompanyHome: onNavigateToCompanyHome,
     onNavigateHome: () => {
       setSelectedInfographicView(null);
       setSelectedFeatureDetail(null);

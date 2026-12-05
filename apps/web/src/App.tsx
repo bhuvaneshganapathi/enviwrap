@@ -79,6 +79,7 @@ import { ReportsAuditView } from './modules/reports/ReportsAuditView.js';
 import { AdministrationView } from './modules/admin/AdministrationView.js';
 import { LoginPage } from './components/LoginPage.js';
 import { FarmerSignupPage } from './components/FarmerSignupPage.js';
+import { CompanyLandingPage } from './components/CompanyLandingPage.js';
 import { HomePage } from './components/HomePage.js';
 import { FeaturesHowItWorksPage } from './components/FeaturesHowItWorksPage.js';
 import { AboutUsPage } from './components/AboutUsPage.js';
@@ -302,7 +303,7 @@ export function App() {
     return null; // Start on Home Page for visitors
   });
 
-  const [publicView, setPublicView] = useState<'HOME' | 'LOGIN' | 'FARMER_SIGNUP' | 'FEATURES' | 'ABOUT' | 'BIOMASS_INFO' | 'SCOPE3_INFO' | 'SOIL_CARBON_INFO'>('HOME');
+  const [publicView, setPublicView] = useState<'HOME' | 'MRV_HOME' | 'LOGIN' | 'FARMER_SIGNUP' | 'FEATURES' | 'ABOUT' | 'BIOMASS_INFO' | 'SCOPE3_INFO' | 'SOIL_CARBON_INFO'>('HOME');
   const [showPublicHome, setShowPublicHome] = useState(false);
   const [activeTab, setActiveTab] = useState<NavTab>('DASHBOARD');
 
@@ -861,10 +862,11 @@ export function App() {
     pendingReviewsCount
   };
 
-  // If not logged in, show Enterprise Home Page, Features/How It Works, or Login Page
+  // If not logged in, show Company Home Page, Digital MRV Site, or Login Page
   if (!currentUser) {
     const guestNav = {
-      onNavigateHome: () => setPublicView('HOME'),
+      onNavigateCompanyHome: () => setPublicView('HOME'),
+      onNavigateHome: () => setPublicView('MRV_HOME'),
       onNavigateFeatures: () => setPublicView('FEATURES'),
       onNavigateAbout: () => setPublicView('ABOUT'),
       onNavigateSoilCarbon: () => setPublicView('SOIL_CARBON_INFO'),
@@ -886,7 +888,7 @@ export function App() {
     if (publicView === 'FARMER_SIGNUP') {
       return (
         <FarmerSignupPage
-          onBack={() => setPublicView('HOME')}
+          onBack={() => setPublicView('MRV_HOME')}
           onNavigateToLogin={() => setPublicView('LOGIN')}
           siteNav={guestNav}
           onSignupCompleteAndLogin={user => {
@@ -898,7 +900,7 @@ export function App() {
     if (publicView === 'ABOUT') {
       return (
         <AboutUsPage
-          onBackToHome={() => setPublicView('HOME')}
+          onBackToHome={() => setPublicView('MRV_HOME')}
           onNavigateToLogin={() => setPublicView('LOGIN')}
           onNavigateToFeatures={() => setPublicView('FEATURES')}
           siteNav={guestNav}
@@ -908,7 +910,7 @@ export function App() {
     if (publicView === 'FEATURES') {
       return (
         <FeaturesHowItWorksPage
-          onBackToHome={() => setPublicView('HOME')}
+          onBackToHome={() => setPublicView('MRV_HOME')}
           onNavigateToLogin={() => setPublicView('LOGIN')}
           siteNav={guestNav}
           metrics={metrics}
@@ -918,7 +920,7 @@ export function App() {
     if (publicView === 'BIOMASS_INFO') {
       return (
         <BiomassInfographicsPage
-          onBackToHome={() => setPublicView('HOME')}
+          onBackToHome={() => setPublicView('MRV_HOME')}
           onNavigateToLogin={() => setPublicView('LOGIN')}
           siteNav={guestNav}
           metrics={{ totalBiomassTonnes: metrics.totalBiomassTonnes, totalScope3Reductions: metrics.totalScope3Reductions }}
@@ -928,7 +930,7 @@ export function App() {
     if (publicView === 'SCOPE3_INFO') {
       return (
         <Scope3InfographicsPage
-          onBackToHome={() => setPublicView('HOME')}
+          onBackToHome={() => setPublicView('MRV_HOME')}
           onNavigateToLogin={() => setPublicView('LOGIN')}
           siteNav={guestNav}
           metrics={{
@@ -943,20 +945,30 @@ export function App() {
     if (publicView === 'SOIL_CARBON_INFO') {
       return (
         <SoilCarbonFeaturePage
-          onBackToHome={() => setPublicView('HOME')}
+          onBackToHome={() => setPublicView('MRV_HOME')}
           onNavigateToLogin={() => setPublicView('LOGIN')}
           siteNav={guestNav}
         />
       );
     }
+    if (publicView === 'MRV_HOME') {
+      return (
+        <HomePage
+          onNavigateToCompanyHome={() => setPublicView('HOME')}
+          onNavigateToLogin={() => setPublicView('LOGIN')}
+          onNavigateToFeatures={() => setPublicView('FEATURES')}
+          onNavigateToAbout={() => setPublicView('ABOUT')}
+          onNavigateToSoilCarbon={() => setPublicView('SOIL_CARBON_INFO')}
+          onNavigateToFarmerSignup={() => setPublicView('FARMER_SIGNUP')}
+          metrics={metrics}
+        />
+      );
+    }
     return (
-      <HomePage
+      <CompanyLandingPage
+        onEnterMrvPlatform={() => setPublicView('MRV_HOME')}
         onNavigateToLogin={() => setPublicView('LOGIN')}
-        onNavigateToFeatures={() => setPublicView('FEATURES')}
-        onNavigateToAbout={() => setPublicView('ABOUT')}
-        onNavigateToSoilCarbon={() => setPublicView('SOIL_CARBON_INFO')}
         onNavigateToFarmerSignup={() => setPublicView('FARMER_SIGNUP')}
-        metrics={metrics}
       />
     );
   }
@@ -964,7 +976,8 @@ export function App() {
   // If user is logged in but clicked to preview the Public Home Page
   if (showPublicHome) {
     const previewNav = {
-      onNavigateHome: () => setPublicView('HOME'),
+      onNavigateCompanyHome: () => setPublicView('HOME'),
+      onNavigateHome: () => setPublicView('MRV_HOME'),
       onNavigateFeatures: () => setPublicView('FEATURES'),
       onNavigateAbout: () => setPublicView('ABOUT'),
       onNavigateSoilCarbon: () => setPublicView('SOIL_CARBON_INFO'),
@@ -998,28 +1011,28 @@ export function App() {
         </div>
         {publicView === 'ABOUT' ? (
           <AboutUsPage
-            onBackToHome={() => setPublicView('HOME')}
+            onBackToHome={() => setPublicView('MRV_HOME')}
             onNavigateToLogin={previewNav.onNavigateLogin}
             onNavigateToFeatures={() => setPublicView('FEATURES')}
             siteNav={previewNav}
           />
         ) : publicView === 'FEATURES' ? (
           <FeaturesHowItWorksPage
-            onBackToHome={() => setPublicView('HOME')}
+            onBackToHome={() => setPublicView('MRV_HOME')}
             onNavigateToLogin={previewNav.onNavigateLogin}
             siteNav={previewNav}
             metrics={metrics}
           />
         ) : publicView === 'BIOMASS_INFO' ? (
           <BiomassInfographicsPage
-            onBackToHome={() => setPublicView('HOME')}
+            onBackToHome={() => setPublicView('MRV_HOME')}
             onNavigateToLogin={previewNav.onNavigateLogin}
             siteNav={previewNav}
             metrics={{ totalBiomassTonnes: metrics.totalBiomassTonnes, totalScope3Reductions: metrics.totalScope3Reductions }}
           />
         ) : publicView === 'SCOPE3_INFO' ? (
           <Scope3InfographicsPage
-            onBackToHome={() => setPublicView('HOME')}
+            onBackToHome={() => setPublicView('MRV_HOME')}
             onNavigateToLogin={previewNav.onNavigateLogin}
             siteNav={previewNav}
             metrics={{
@@ -1031,24 +1044,31 @@ export function App() {
           />
         ) : publicView === 'FARMER_SIGNUP' ? (
           <FarmerSignupPage
-            onBack={() => setPublicView('HOME')}
+            onBack={() => setPublicView('MRV_HOME')}
             onNavigateToLogin={previewNav.onNavigateLogin}
             siteNav={previewNav}
           />
         ) : publicView === 'SOIL_CARBON_INFO' ? (
           <SoilCarbonFeaturePage
-            onBackToHome={() => setPublicView('HOME')}
+            onBackToHome={() => setPublicView('MRV_HOME')}
             onNavigateToLogin={previewNav.onNavigateLogin}
             siteNav={previewNav}
           />
-        ) : (
+        ) : publicView === 'MRV_HOME' ? (
           <HomePage
+            onNavigateToCompanyHome={() => setPublicView('HOME')}
             onNavigateToLogin={previewNav.onNavigateLogin}
             onNavigateToFeatures={() => setPublicView('FEATURES')}
             onNavigateToAbout={() => setPublicView('ABOUT')}
             onNavigateToSoilCarbon={() => setPublicView('SOIL_CARBON_INFO')}
             onNavigateToFarmerSignup={() => setPublicView('FARMER_SIGNUP')}
             metrics={metrics}
+          />
+        ) : (
+          <CompanyLandingPage
+            onEnterMrvPlatform={() => setPublicView('MRV_HOME')}
+            onNavigateToLogin={previewNav.onNavigateLogin}
+            onNavigateToFarmerSignup={() => setPublicView('FARMER_SIGNUP')}
           />
         )}
       </div>
