@@ -8,22 +8,16 @@ import {
 import { PillarKey, PillarLogoBadge } from './ui/PillarEmblems.js';
 import {
   ArrowRight,
-  Sprout,
-  Award,
   CheckCircle2,
   MapPin,
   Mail,
   Phone,
   Linkedin,
   Instagram,
-  Sparkles,
-  FileText,
-  Trophy,
   Compass,
   Menu,
   X,
   Send,
-  Globe2,
   Calendar
 } from 'lucide-react';
 
@@ -152,7 +146,6 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
       title: 'Global Student Entrepreneur Awards (GSEA) 2024–25',
       detail: 'Representing Enviwrap at the EO Coimbatore Chapter Finale.',
       org: 'Entrepreneurs’ Organization (EO) Coimbatore',
-      icon: Globe2,
       tone: 'amber'
     },
     {
@@ -164,7 +157,6 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
       title: 'Best Innovator – National Science Day 2025',
       detail: 'Recognized by the Tamil Nadu State Council for Science and Technology (TNSCST).',
       org: 'TNSCST • Government of Tamil Nadu',
-      icon: CheckCircle2,
       tone: 'teal'
     },
     {
@@ -176,7 +168,6 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
       title: 'First Prize – Ideas4LiFE (MoEFCC, Govt. of India)',
       detail: 'Ministry of Environment, Forest and Climate Change — Awarded ₹1.5 lakh under the “Say No to Single Use Plastics” theme.',
       org: 'MoEFCC • Government of India',
-      icon: Trophy,
       tone: 'emerald'
     },
     {
@@ -188,7 +179,6 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
       title: 'Patent Publication – Half Midrib Eco-Friendly Straws',
       detail: 'Inventor of “A Method of Making Eco-Friendly Straws for Drinking Purpose Using Half Midrib,” published by the Indian Patent Office.',
       org: 'Indian Patent Office',
-      icon: FileText,
       tone: 'sky'
     },
     {
@@ -200,7 +190,6 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
       title: 'Runner-Up – HackArthithon (Kerala)',
       detail: 'Secured Runner-Up in a 24-hour state-level hackathon in Kerala, receiving a ₹20,000 cash award.',
       org: 'Kerala State Level Hackathon',
-      icon: Award,
       tone: 'sky'
     },
     {
@@ -212,7 +201,6 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
       title: 'Grant Recipient – IIT Madras Ideas to Impact Challenge',
       detail: 'Receiving a ₹50,000 project development grant to advance prototype & validation.',
       org: 'IIT Madras • Ideas to Impact',
-      icon: Sprout,
       tone: 'emerald'
     },
     {
@@ -224,7 +212,6 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
       title: 'Top 10 Finalist – IIT Madras Ideas to Impact Challenge',
       detail: 'Selected among Top 10 Finalists in October 2025, receiving a ₹1 lakh cash award.',
       org: 'IIT Madras • Ideas to Impact',
-      icon: Trophy,
       tone: 'emerald'
     },
     {
@@ -236,7 +223,6 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
       title: 'Seed Funding Recipient – IIT Madras NIRMAN Pre-Incubation',
       detail: 'Receiving ₹2 lakh in seed funding to accelerate Enviwrap’s growth and commercialization.',
       org: 'IIT Madras NIRMAN',
-      icon: Sparkles,
       tone: 'amber'
     }
   ];
@@ -893,45 +879,37 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
 
         {/* Single Clean Unified Card with Hairline Rows */}
         <div className="bg-white/95 backdrop-blur-md rounded-3xl border border-slate-200/90 shadow-xs overflow-hidden divide-y divide-slate-100">
-          {filteredAchievements.map((item, idx) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={`${item.title}-${idx}`}
-                className="px-5 sm:px-7 py-4 sm:py-5 hover:bg-emerald-50/30 transition-colors flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6"
-              >
-                {/* Date + Timeline Dot */}
-                <div className="sm:w-28 shrink-0 flex items-center gap-2.5">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
-                  <span className="font-mono text-xs font-bold text-slate-500">{item.date}</span>
-                </div>
-
-                {/* Clean Icon + Title + Details */}
-                <div className="flex-1 min-w-0 flex items-start sm:items-center gap-3.5">
-                  <div className="w-9 h-9 rounded-xl bg-slate-50 border border-slate-200/80 text-emerald-700 flex items-center justify-center shrink-0">
-                    <Icon className="w-4 h-4" />
-                  </div>
-                  <div className="min-w-0">
-                    <h3 className="text-sm sm:text-base font-bold text-slate-900 leading-snug">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">
-                      <span className="font-semibold text-emerald-700">{item.org}</span>
-                      {' — '}
-                      {item.detail}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Clean Right-Aligned Outcome */}
-                <div className="sm:w-44 sm:text-right shrink-0 pl-5 sm:pl-0">
-                  <span className="text-xs font-extrabold text-emerald-700">
-                    {item.highlight}
-                  </span>
-                </div>
+          {filteredAchievements.map((item, idx) => (
+            <div
+              key={`${item.title}-${idx}`}
+              className="px-5 sm:px-7 py-4 sm:py-5 hover:bg-emerald-50/30 transition-colors flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6"
+            >
+              {/* Date + Timeline Dot */}
+              <div className="sm:w-28 shrink-0 flex items-center gap-2.5">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
+                <span className="font-mono text-xs font-bold text-slate-500">{item.date}</span>
               </div>
-            );
-          })}
+
+              {/* Title + Details */}
+              <div className="flex-1 min-w-0">
+                <h3 className="text-sm sm:text-base font-bold text-slate-900 leading-snug">
+                  {item.title}
+                </h3>
+                <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">
+                  <span className="font-semibold text-emerald-700">{item.org}</span>
+                  {' — '}
+                  {item.detail}
+                </p>
+              </div>
+
+              {/* Clean Right-Aligned Outcome */}
+              <div className="sm:w-44 sm:text-right shrink-0 pl-5 sm:pl-0">
+                <span className="text-xs font-extrabold text-emerald-700">
+                  {item.highlight}
+                </span>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
