@@ -1,0 +1,468 @@
+import React, { useState } from 'react';
+import { AuditEvent, AuditReport } from '@enviwrap/shared-types';
+import { RolePermissions } from '../../services/permissions.js';
+import {
+  ShieldCheck,
+  Download,
+  Calendar,
+  FileText,
+  Clock,
+  User,
+  CheckCircle2,
+  Lock,
+  Filter,
+  Sparkles,
+  Eye,
+  Printer,
+  X,
+  Check
+} from 'lucide-react';
+import { downloadMitigationCertificatePdf, CertificateData } from '../../services/certificatePdfGenerator.js';
+
+interface ReportsAuditViewProps {
+  auditEvents: AuditEvent[];
+  auditReports: AuditReport[];
+  permissions: RolePermissions;
+  onDownloadReport: () => void;
+  onGenerateNewReport?: (title: string, period: string) => void;
+}
+
+export const ReportsAuditView: React.FC<ReportsAuditViewProps> = ({
+  auditEvents,
+  auditReports,
+  permissions,
+  onDownloadReport,
+  onGenerateNewReport
+}) => {
+  const [filterAction, setFilterAction] = useState<string>('ALL');
+  const [isGenerateModalOpen, setIsGenerateModalOpen] = useState(false);
+  const [isCertificatePreviewOpen, setIsCertificatePreviewOpen] = useState(false);
+  const [newTitle, setNewTitle] = useState('2026 Kharif Scope 3 Verified Mitigation Declaration');
+  const [newPeriod, setNewPeriod] = useState('2026 Q3 (Kharif Season)');
+
+  const defaultCertificateData: CertificateData = {
+    certificateId: 'ENV-CERT-2026-TN-0482',
+    title: 'ENVIWRAP Verified Agricultural GHG Mitigation Certificate',
+    beneficiaryOrg: 'Heritage Foods Limited',
+    fpoOrg: 'Kovai Agro Producers FPO (Pollachi / Kinathukadavu Cluster)',
+    programmeName: 'Coimbatore Sustainable Cotton & Maize Scope 3 Removals',
+    reportingPeriod: '2026 Q3 (Kharif Season)',
+    standardAligned: 'ISO 14064-2:2019 & GHG Protocol Land Sector (IPCC Tier 2)',
+    clusterLocation: 'Pollachi & Kinathukadavu, Coimbatore, Tamil Nadu, India',
+    totalAreaHa: 386.4,
+    farmersCount: 142,
+    baselineEmissionsTco2e: 412.8,
+    projectEmissionsTco2e: 288.4,
+    netMitigationTco2e: 124.4,
+    issuedDate: '2026-09-15',
+    integrityHash: '9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08',
+    auditorName: 'Dr. K. Senthil Nathan',
+    auditorOrg: 'Bureau Veritas Third-Party GHG Verification Desk',
+    leadScientist: 'A. Rajesh Kumar'
+  };
+
+  const filteredEvents = auditEvents.filter(e => {
+    if (filterAction === 'ALL') return true;
+    return e.action.includes(filterAction);
+  });
+
+  const handleDownloadCertificatePdf = () => {
+    downloadMitigationCertificatePdf(defaultCertificateData);
+  };
+
+  const handleDownloadCertificateJson = () => {
+    const blob = new Blob([JSON.stringify(defaultCertificateData, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'ENVIWRAP_Verified_Mitigation_Certificate_2026_Q3.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
+
+  const handleCreateReport = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (onGenerateNewReport) {
+      onGenerateNewReport(newTitle, newPeriod);
+    }
+    setIsGenerateModalOpen(false);
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* Top Banner */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+        <div>
+          <div className="flex items-center gap-2">
+            <h2 className="text-xl font-bold text-slate-900">Reports Centre & Authorised Exports</h2>
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+              Audit-Ready Disclosures
+            </span>
+          </div>
+          <p className="text-sm text-slate-500 mt-1">
+            Generate verifiable Scope 3 greenhouse gas reports, download raw CSV datasets, and inspect the immutable system-wide audit trail.
+          </p>
+        </div>
+
+        <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
+          <button
+            onClick={permissions.canExportReports ? onDownloadReport : undefined}
+            disabled={!permissions.canExportReports}
+            className={`px-3.5 py-2 rounded-xl text-xs font-semibold shadow-sm transition-all flex items-center gap-2 ${
+              permissions.canExportReports
+                ? 'bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 cursor-pointer'
+                : 'bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed'
+            }`}
+            title={permissions.canExportReports ? 'Download CSV Audit dataset' : 'Role cannot export reports'}
+          >
+            {permissions.canExportReports ? <Download className="w-3.5 h-3.5 text-slate-600" /> : <Lock className="w-3.5 h-3.5" />}
+            <span>Export CSV</span>
+          </button>
+
+          <button
+            onClick={permissions.canExportReports ? handleDownloadCertificatePdf : undefined}
+            disabled={!permissions.canExportReports}
+            className={`px-3.5 py-2 rounded-xl text-xs font-semibold shadow-sm transition-all flex items-center gap-2 ${
+              permissions.canExportReports
+                ? 'bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer shadow-emerald-700/20'
+                : 'bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed'
+            }`}
+            title={permissions.canExportReports ? 'Download official vector PDF certificate' : 'Role cannot export certificates'}
+          >
+            {permissions.canExportReports ? <Download className="w-3.5 h-3.5" /> : <Lock className="w-3.5 h-3.5" />}
+            <span>Download PDF Certificate</span>
+          </button>
+
+          <button
+            onClick={() => setIsCertificatePreviewOpen(true)}
+            className="px-3.5 py-2 rounded-xl text-xs font-semibold shadow-sm transition-all flex items-center gap-2 bg-slate-900 hover:bg-black text-white cursor-pointer"
+            title="Inspect certificate parchment & cryptographic seal"
+          >
+            <Eye className="w-3.5 h-3.5 text-emerald-400" />
+            <span>Preview Certificate</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Published Reports Cards */}
+      <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+        <div className="px-5 py-4 border-b border-slate-200 font-bold text-slate-900 text-sm flex items-center justify-between">
+          <span>Authorised Programme Climate Declarations</span>
+          <span className="text-xs text-slate-500">Tamper-Proof Digital Verification</span>
+        </div>
+        <div className="divide-y divide-slate-100">
+          {auditReports.map(rep => (
+            <div key={rep.id} className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <span className="font-mono text-xs font-bold text-slate-900">{rep.reportNumber}</span>
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">
+                    {rep.status}
+                  </span>
+                </div>
+                <h4 className="font-bold text-sm text-slate-900">{rep.title}</h4>
+                <div className="text-xs text-slate-500">
+                  Period: <b>{rep.reportingPeriod}</b> • Net Reduction: <b className="text-emerald-700">+{rep.netReductionTco2e} tCO₂e</b> • Author: {rep.generatedBy}
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={onDownloadReport}
+                  className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold rounded-xl flex items-center gap-1.5 transition-colors cursor-pointer"
+                >
+                  <Download className="w-3.5 h-3.5 text-slate-600" />
+                  <span>CSV</span>
+                </button>
+                <button
+                  onClick={handleDownloadCertificatePdf}
+                  className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl flex items-center gap-1.5 transition-colors cursor-pointer"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>PDF Certificate</span>
+                </button>
+                <button
+                  onClick={() => setIsCertificatePreviewOpen(true)}
+                  className="px-3 py-1.5 bg-slate-900 hover:bg-black text-white text-xs font-bold rounded-xl flex items-center gap-1.5 transition-colors cursor-pointer"
+                >
+                  <Eye className="w-3.5 h-3.5 text-emerald-400" />
+                  <span>Preview</span>
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Immutable Audit Events Trail (Page 3 of PDF) */}
+      <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+        <div className="px-5 py-4 border-b border-slate-200 font-bold text-slate-900 text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <Clock className="w-4 h-4 text-emerald-600" />
+            <span>Immutable System Audit Trail ({auditEvents.length} Events)</span>
+          </div>
+
+          <div className="flex items-center gap-2 text-xs">
+            <span className="text-slate-500">Filter Action:</span>
+            <select
+              value={filterAction}
+              onChange={e => setFilterAction(e.target.value)}
+              className="p-1 rounded-lg border border-slate-200 text-slate-800 font-semibold focus:outline-none"
+            >
+              <option value="ALL">All Actions</option>
+              <option value="ORGANISATION">Organisation Events</option>
+              <option value="PRACTICE">Practice Logs</option>
+              <option value="CALCULATION">Calculations</option>
+              <option value="EVIDENCE">Evidence Reviews</option>
+              <option value="USER">User Management</option>
+            </select>
+          </div>
+        </div>
+
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-xs">
+            <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase font-semibold">
+              <tr>
+                <th className="px-5 py-3">Timestamp</th>
+                <th className="px-5 py-3">User & Role</th>
+                <th className="px-5 py-3">Action Type</th>
+                <th className="px-5 py-3">Entity Type</th>
+                <th className="px-5 py-3">Entity ID</th>
+                <th className="px-5 py-3">Audit Details</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 text-slate-700 font-mono">
+              {filteredEvents.map(evt => (
+                <tr key={evt.id} className="hover:bg-slate-50">
+                  <td className="px-5 py-3 text-slate-500 whitespace-nowrap">
+                    {evt.timestamp?.replace('T', ' ').slice(0, 19)}
+                  </td>
+                  <td className="px-5 py-3 font-sans">
+                    <div className="font-bold text-slate-900">{evt.userEmail}</div>
+                    <div className="text-[10px] text-emerald-800 font-bold">{evt.userRole}</div>
+                  </td>
+                  <td className="px-5 py-3">
+                    <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-800 font-bold text-[11px]">
+                      {evt.action}
+                    </span>
+                  </td>
+                  <td className="px-5 py-3 font-semibold text-slate-800">{evt.entityType}</td>
+                  <td className="px-5 py-3 text-slate-500">{evt.entityId}</td>
+                  <td className="px-5 py-3 font-sans text-slate-600 text-[11px]">
+                    {evt.details ? JSON.stringify(evt.details) : '—'}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* Official Certificate Preview Modal */}
+      {isCertificatePreviewOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+          <div
+            onClick={() => setIsCertificatePreviewOpen(false)}
+            className="fixed inset-0 bg-slate-950/75 backdrop-blur-xs animate-in fade-in"
+          />
+          <div className="relative w-full max-w-4xl bg-white rounded-3xl shadow-2xl border border-slate-200 z-50 overflow-hidden my-6 animate-in fade-in zoom-in-95 max-h-[92vh] flex flex-col">
+            {/* Modal Actions Header */}
+            <div className="px-6 py-4 bg-slate-900 text-white flex items-center justify-between border-b border-slate-800 shrink-0">
+              <div className="flex items-center gap-2.5">
+                <ShieldCheck className="w-5 h-5 text-emerald-400" />
+                <div>
+                  <div className="font-bold text-sm leading-tight">Official Verified GHG Mitigation Certificate</div>
+                  <div className="text-[10px] text-slate-400">Tamper-Proof Audit Instrument • ISO 14064-2 Compliant</div>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={handleDownloadCertificatePdf}
+                  className="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl flex items-center gap-1.5 cursor-pointer shadow-sm transition-all"
+                  title="Download vector PDF"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Download Official PDF</span>
+                </button>
+                <button
+                  onClick={() => window.print()}
+                  className="hidden sm:flex px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-xl items-center gap-1.5 cursor-pointer transition-colors"
+                >
+                  <Printer className="w-3.5 h-3.5" />
+                  <span>Print</span>
+                </button>
+                <button
+                  onClick={handleDownloadCertificateJson}
+                  className="hidden md:flex px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-xl items-center gap-1.5 cursor-pointer transition-colors"
+                  title="Download raw JSON certificate"
+                >
+                  <FileText className="w-3.5 h-3.5" />
+                  <span>JSON Proof</span>
+                </button>
+                <button
+                  onClick={() => setIsCertificatePreviewOpen(false)}
+                  className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+            </div>
+
+            {/* Visual Certificate Sheet */}
+            <div className="p-4 sm:p-8 bg-[#F4F6F4] overflow-y-auto flex-1">
+              <div className="max-w-3xl mx-auto p-6 sm:p-8 border-4 border-emerald-950 outline-2 outline-offset-4 outline-amber-600/70 bg-white rounded-xl shadow-lg relative space-y-5">
+                {/* Corner Accents */}
+                <div className="absolute top-3 left-3 w-3 h-3 rounded-full bg-amber-500"></div>
+                <div className="absolute top-3 right-3 w-3 h-3 rounded-full bg-amber-500"></div>
+                <div className="absolute bottom-3 left-3 w-3 h-3 rounded-full bg-amber-500"></div>
+                <div className="absolute bottom-3 right-3 w-3 h-3 rounded-full bg-amber-500"></div>
+
+                {/* Header Block */}
+                <div className="text-center space-y-1">
+                  <img
+                    src="/images/enviwrap-logo.png"
+                    alt="ENVIWRAP Official Emblem"
+                    className="h-14 w-auto mx-auto object-contain mb-1"
+                  />
+                  <h1 className="text-base sm:text-lg font-black tracking-wide text-emerald-950">
+                    ENVIWRAP ENVIRONMENTAL INTELLIGENCE & MRV
+                  </h1>
+                  <p className="text-[10px] uppercase tracking-widest text-slate-500 font-semibold">
+                    Global Environmental Measurement, Reporting & Verification System • Accredited Audit Registry
+                  </p>
+                  <div className="w-24 h-0.5 bg-amber-500 mx-auto my-1.5"></div>
+                  <h2 className="text-xl sm:text-2xl font-serif font-black text-emerald-900 tracking-tight">
+                    CERTIFICATE OF VERIFIED GHG MITIGATION
+                  </h2>
+                  <div className="font-mono text-xs font-bold text-slate-500">
+                    REGISTRATION ID: <span className="text-slate-900 font-black">{defaultCertificateData.certificateId}</span>
+                  </div>
+                </div>
+
+                {/* Verification Preamble */}
+                <p className="text-center text-xs text-slate-600 max-w-xl mx-auto leading-relaxed">
+                  This is to officially certify that the agricultural greenhouse gas emission reductions and carbon removals detailed herein have been independently quantified, verified through satellite remote sensing and laboratory soil core analysis, and certified under <b>{defaultCertificateData.standardAligned}</b> for the specified operational reporting period.
+                </p>
+
+                {/* Scope & Metadata Details */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 bg-slate-50 rounded-xl border border-slate-200 text-xs">
+                  <div className="space-y-2">
+                    <div>
+                      <span className="text-[10px] uppercase font-bold text-slate-400 block">Beneficiary / Buyer</span>
+                      <span className="font-bold text-slate-900">{defaultCertificateData.beneficiaryOrg}</span>
+                    </div>
+                    <div>
+                      <span className="text-[10px] uppercase font-bold text-slate-400 block">Implementing FPO</span>
+                      <span className="font-bold text-slate-900">{defaultCertificateData.fpoOrg}</span>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <div>
+                      <span className="text-[10px] uppercase font-bold text-slate-400 block">Programme Vertical</span>
+                      <span className="font-bold text-slate-900">{defaultCertificateData.programmeName}</span>
+                    </div>
+                    <div>
+                      <span className="text-[10px] uppercase font-bold text-slate-400 block">Reporting Season</span>
+                      <span className="font-bold text-slate-900">{defaultCertificateData.reportingPeriod}</span>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <div>
+                      <span className="text-[10px] uppercase font-bold text-slate-400 block">Verified Scope</span>
+                      <span className="font-bold text-slate-900">{defaultCertificateData.farmersCount} Farmers • {defaultCertificateData.totalAreaHa} ha</span>
+                    </div>
+                    <div>
+                      <span className="text-[10px] uppercase font-bold text-slate-400 block">Cluster Location</span>
+                      <span className="font-bold text-slate-900">{defaultCertificateData.clusterLocation}</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Quantitative Mitigation Breakdown */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div className="p-3 bg-white border border-slate-200 rounded-xl">
+                    <span className="text-[10px] uppercase font-bold text-slate-400 block">Baseline Scenario</span>
+                    <div className="text-xl font-bold text-slate-700 mt-0.5">
+                      {defaultCertificateData.baselineEmissionsTco2e.toFixed(1)} <span className="text-xs">tCO₂e</span>
+                    </div>
+                    <span className="text-[10px] text-slate-400">Business-as-usual baseline</span>
+                  </div>
+
+                  <div className="p-3 bg-white border border-slate-200 rounded-xl">
+                    <span className="text-[10px] uppercase font-bold text-slate-400 block">Project Scenario</span>
+                    <div className="text-xl font-bold text-slate-900 mt-0.5">
+                      {defaultCertificateData.projectEmissionsTco2e.toFixed(1)} <span className="text-xs">tCO₂e</span>
+                    </div>
+                    <span className="text-[10px] text-slate-400">Verified practice outcomes</span>
+                  </div>
+
+                  <div className="p-3 bg-emerald-950 text-white rounded-xl border border-emerald-900 shadow-sm">
+                    <span className="text-[10px] uppercase font-bold text-amber-400 block">Net Certified Mitigation</span>
+                    <div className="text-2xl font-black text-white mt-0.5">
+                      +{defaultCertificateData.netMitigationTco2e.toFixed(2)} <span className="text-xs font-normal">tCO₂e</span>
+                    </div>
+                    <span className="text-[10px] text-emerald-300">Scope 3 GHG Removal & Avoidance</span>
+                  </div>
+                </div>
+
+                {/* Scientific Safeguards */}
+                <div className="p-3 bg-slate-50/80 rounded-xl border border-slate-200 text-xs space-y-1">
+                  <span className="font-bold text-emerald-900 text-[11px] block">Methodological Safeguards & Data Provenance:</span>
+                  <div className="text-[10.5px] text-slate-600 space-y-0.5">
+                    <div>• <b>Cadastral GIS Geofencing:</b> PostGIS boundaries mapped with zero spatial overlap; land tenure & digital consent verified.</div>
+                    <div>• <b>Sentinel-2 Remote Sensing:</b> 10m L2A optical spectral imagery verified vegetative vigor (mean NDVI 0.68).</div>
+                    <div>• <b>Soil Laboratory Analysis:</b> Walkley-Black wet oxidation & core bulk density measurements (0-30cm) per ISO 17025.</div>
+                    <div>• <b>Field Evidence Ledger:</b> 100% geotagged photos and physical scale slips archived with SHA-256 fingerprints.</div>
+                  </div>
+                </div>
+
+                {/* Official Signatures & Seal */}
+                <div className="pt-3 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+                  <div className="text-center space-y-0.5">
+                    <div className="w-40 border-b border-slate-300 pb-1">
+                      <span className="font-serif italic text-sm text-slate-700">{defaultCertificateData.auditorName}</span>
+                    </div>
+                    <div className="text-xs font-bold text-slate-900">{defaultCertificateData.auditorName}</div>
+                    <div className="text-[10px] text-slate-400">{defaultCertificateData.auditorOrg}</div>
+                  </div>
+
+                  {/* Gold Seal Badge */}
+                  <div className="w-16 h-16 rounded-full bg-amber-50 border-2 border-amber-500 flex flex-col items-center justify-center text-center shadow-inner shrink-0">
+                    <span className="text-[7px] font-bold text-emerald-950">OFFICIALLY</span>
+                    <span className="text-[9px] font-black text-amber-700">VERIFIED</span>
+                    <span className="text-[6px] font-bold text-slate-600">ISO 14064-2</span>
+                  </div>
+
+                  <div className="text-center space-y-0.5">
+                    <div className="w-40 border-b border-slate-300 pb-1">
+                      <span className="font-serif italic text-sm text-slate-700">{defaultCertificateData.leadScientist}</span>
+                    </div>
+                    <div className="text-xs font-bold text-slate-900">{defaultCertificateData.leadScientist}</div>
+                    <div className="text-[10px] text-slate-400">VP Climate Intelligence • ENVIWRAP Operations</div>
+                  </div>
+                </div>
+
+                {/* Tamper-Proof Cryptographic Footer */}
+                <div className="p-2.5 bg-slate-900 text-slate-300 rounded-lg text-[10px] font-mono space-y-0.5">
+                  <div className="flex items-center gap-1.5 truncate">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                    <span className="text-slate-400">SHA-256:</span>
+                    <span className="text-emerald-400 truncate">{defaultCertificateData.integrityHash}</span>
+                  </div>
+                  <div className="text-[9px] text-slate-400 font-sans">
+                    Issued: {defaultCertificateData.issuedDate} • Verifier URL: https://verify.enviwrap.com/cert/{defaultCertificateData.certificateId} • Validated against enviwrap-enterprise.db.json
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};

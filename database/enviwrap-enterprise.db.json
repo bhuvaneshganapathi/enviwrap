@@ -1,0 +1,1445 @@
+{
+  "organisations": [
+    {
+      "id": "org-kovai-fpo",
+      "name": "Kovai Agro Producers FPO",
+      "type": "FPO",
+      "status": "ACTIVE",
+      "address": "Pollachi Road, Coimbatore, Tamil Nadu",
+      "createdAt": "2026-01-10T00:00:00Z"
+    },
+    {
+      "id": "org-kongu-bio",
+      "name": "Kongu Green Biofuels Ltd",
+      "type": "BUYER",
+      "status": "ACTIVE",
+      "address": "SIPCOT Industrial Park, Perundurai, Erode",
+      "createdAt": "2026-01-15T00:00:00Z"
+    },
+    {
+      "id": "org-heritage-foods",
+      "name": "Auro Agricultural Exports",
+      "type": "AGRIBUSINESS",
+      "status": "ACTIVE",
+      "address": "Avinashi Road, Coimbatore",
+      "createdAt": "2026-02-01T00:00:00Z"
+    },
+    {
+      "id": "org-icar-tnau",
+      "name": "ICAR-TNAU Central Testing Laboratory",
+      "type": "LAB",
+      "status": "ACTIVE",
+      "address": "Tamil Nadu Agricultural University, Lawley Road, Coimbatore",
+      "createdAt": "2026-01-05T00:00:00Z"
+    }
+  ],
+  "users": [
+    {
+      "id": "usr-frm-1796153060302",
+      "orgId": "org-kovai-fpo",
+      "email": "farmer.0233@enviwrap.in",
+      "firstName": "Muthusamy",
+      "lastName": "Palanisamy",
+      "phone": "+91 98422 00233",
+      "role": "FARMER",
+      "status": "ACTIVE",
+      "createdAt": "2026-12-01T19:24:20.302Z"
+    },
+    {
+      "id": "usr-admin",
+      "orgId": "org-heritage-foods",
+      "email": "admin@enviwrap.com",
+      "firstName": "Platform",
+      "lastName": "Admin",
+      "role": "SUPER_ADMIN",
+      "status": "ACTIVE",
+      "createdAt": "2026-01-01T00:00:00Z"
+    },
+    {
+      "id": "usr-prog-mgr",
+      "orgId": "org-heritage-foods",
+      "email": "manager@enviwrap.com",
+      "firstName": "Karthik",
+      "lastName": "Subramanian",
+      "role": "PROGRAMME_MGR",
+      "status": "ACTIVE",
+      "createdAt": "2026-01-15T00:00:00Z"
+    },
+    {
+      "id": "usr-corporate",
+      "orgId": "org-heritage-foods",
+      "email": "corporate@buyer.com",
+      "firstName": "Meera",
+      "lastName": "Venkatesh",
+      "role": "CORPORATE_CUSTOMER",
+      "status": "ACTIVE",
+      "createdAt": "2026-02-20T00:00:00Z"
+    },
+    {
+      "id": "usr-field-officer",
+      "orgId": "org-kovai-fpo",
+      "email": "field@enviwrap.com",
+      "firstName": "Saravanan",
+      "lastName": "Palanisamy",
+      "role": "FIELD_OFFICER",
+      "status": "ACTIVE",
+      "createdAt": "2026-02-01T00:00:00Z"
+    },
+    {
+      "id": "usr-partner-mgr",
+      "orgId": "org-kovai-fpo",
+      "email": "partner@kovai-fpo.com",
+      "firstName": "Vignesh",
+      "lastName": "Shanmugam",
+      "role": "PARTNER_MGR",
+      "status": "ACTIVE",
+      "createdAt": "2026-02-03T00:00:00Z"
+    },
+    {
+      "id": "usr-mrv-analyst",
+      "orgId": "org-heritage-foods",
+      "email": "analyst@enviwrap.com",
+      "firstName": "Divya",
+      "lastName": "Natarajan",
+      "role": "TECHNICAL_ANALYST",
+      "status": "ACTIVE",
+      "createdAt": "2026-02-05T00:00:00Z"
+    },
+    {
+      "id": "usr-lab-user",
+      "orgId": "org-icar-tnau",
+      "email": "lab@tnau.ac.in",
+      "firstName": "Dr. Anand",
+      "lastName": "Kumar",
+      "role": "LABORATORY_USER",
+      "status": "ACTIVE",
+      "createdAt": "2026-02-10T00:00:00Z"
+    },
+    {
+      "id": "usr-auditor",
+      "orgId": "org-heritage-foods",
+      "email": "auditor@bureau-veritas.com",
+      "firstName": "Siddharth",
+      "lastName": "Iyer",
+      "role": "AUDITOR",
+      "status": "ACTIVE",
+      "createdAt": "2026-02-18T00:00:00Z"
+    },
+    {
+      "id": "usr-dairy-op",
+      "orgId": "org-kovai-fpo",
+      "email": "dairy@enviwrap.com",
+      "firstName": "Murugesan",
+      "lastName": "K",
+      "role": "DAIRY_OPERATOR",
+      "status": "ACTIVE",
+      "createdAt": "2026-02-12T00:00:00Z"
+    },
+    {
+      "id": "usr-biomass-op",
+      "orgId": "org-kongu-bio",
+      "email": "biomass@enviwrap.com",
+      "firstName": "Rajesh",
+      "lastName": "V",
+      "role": "BIOMASS_OPERATOR",
+      "status": "ACTIVE",
+      "createdAt": "2026-02-15T00:00:00Z"
+    },
+    {
+      "id": "usr-farmer",
+      "orgId": "org-kovai-fpo",
+      "email": "farmer@kovai-fpo.com",
+      "firstName": "Ramasamy",
+      "lastName": "Gounder",
+      "role": "FARMER",
+      "status": "ACTIVE",
+      "createdAt": "2026-02-25T00:00:00Z"
+    },
+    {
+      "id": "usr-farmer-muthusamy",
+      "orgId": "org-kovai-fpo",
+      "email": "muthusamy@enviwrap.com",
+      "firstName": "Muthusamy",
+      "lastName": "K.",
+      "role": "FARMER",
+      "status": "ACTIVE",
+      "createdAt": "2026-03-01T00:00:00Z"
+    },
+    {
+      "id": "usr-farmer-selvan",
+      "orgId": "org-kovai-fpo",
+      "email": "selvan@enviwrap.com",
+      "firstName": "Selvan",
+      "lastName": "R.",
+      "role": "FARMER",
+      "status": "ACTIVE",
+      "createdAt": "2026-03-02T00:00:00Z"
+    }
+  ],
+  "programmes": [
+    {
+      "id": "prg-scope3-cotton",
+      "orgId": "org-heritage-foods",
+      "name": "Coimbatore Sustainable Cotton & Maize Scope 3",
+      "vertical": "SCOPE_3",
+      "startDate": "2026-06-01T00:00:00Z",
+      "endDate": "2027-05-31T00:00:00Z",
+      "status": "ACTIVE",
+      "targetMetric": "tCO2e reduction",
+      "targetValue": 4500,
+      "currentValue": 1240,
+      "enrolledFarmersCount": 142,
+      "enrolledAreaHa": 386.4,
+      "createdAt": "2026-05-01T00:00:00Z"
+    },
+    {
+      "id": "prg-soc-pollachi",
+      "orgId": "org-heritage-foods",
+      "name": "Western Ghats Agroforestry Soil Carbon Initiative",
+      "vertical": "SOC",
+      "startDate": "2026-04-01T00:00:00Z",
+      "status": "ACTIVE",
+      "targetMetric": "SOC Increase %",
+      "targetValue": 0.35,
+      "currentValue": 0.12,
+      "enrolledFarmersCount": 88,
+      "enrolledAreaHa": 210.5,
+      "createdAt": "2026-03-15T00:00:00Z"
+    },
+    {
+      "id": "prg-dairy-biogas",
+      "orgId": "org-kovai-fpo",
+      "name": "Kongu Smallholder Dairy Methane Abatement",
+      "vertical": "DAIRY",
+      "startDate": "2026-01-01T00:00:00Z",
+      "status": "ACTIVE",
+      "targetMetric": "Avoided Methane (tCO2e)",
+      "targetValue": 1800,
+      "currentValue": 560,
+      "enrolledFarmersCount": 65,
+      "enrolledAreaHa": 0,
+      "createdAt": "2025-12-01T00:00:00Z"
+    },
+    {
+      "id": "prg-biomass-perundurai",
+      "orgId": "org-kongu-bio",
+      "name": "Erode-SIPCOT Agro-Residue Bioenergy Lineage",
+      "vertical": "BIOMASS",
+      "startDate": "2026-03-01T00:00:00Z",
+      "status": "ACTIVE",
+      "targetMetric": "Residue Diverted (MT)",
+      "targetValue": 12000,
+      "currentValue": 3420,
+      "enrolledFarmersCount": 110,
+      "enrolledAreaHa": 520,
+      "createdAt": "2026-02-15T00:00:00Z"
+    }
+  ],
+  "farmers": [
+    {
+      "id": "frm-1796153060302",
+      "orgId": "org-kovai-fpo",
+      "farmerCode": "TN-COI-2026-3134",
+      "fullName": "Muthusamy Palanisamy",
+      "phone": "+91 98422 00233",
+      "village": "Annur",
+      "district": "Coimbatore",
+      "state": "Tamil Nadu",
+      "consentRecorded": true,
+      "activeProgrammes": [
+        "prg-scope3-cotton",
+        "prg-soc-pollachi"
+      ],
+      "createdAt": "2026-12-01T19:24:20.302Z"
+    },
+    {
+      "id": "frm-1795012342977",
+      "orgId": "org-heritage-foods",
+      "farmerCode": "TN-CBE-2026-7981",
+      "fullName": "Kandasamy Subramanian",
+      "phone": "9842109899",
+      "village": "Pollachi North",
+      "district": "Coimbatore",
+      "state": "Tamil Nadu",
+      "consentRecorded": true,
+      "activeProgrammes": [],
+      "createdAt": "2026-11-18T14:32:22.977Z"
+    },
+    {
+      "id": "frm-001",
+      "orgId": "org-kovai-fpo",
+      "farmerCode": "TN-CBE-2026-0104",
+      "fullName": "Ramasamy Gounder",
+      "phone": "+91 94431 82910",
+      "village": "Annur",
+      "district": "Coimbatore",
+      "state": "Tamil Nadu",
+      "consentRecorded": true,
+      "activeProgrammes": [
+        "prg-scope3-cotton",
+        "prg-dairy-biogas"
+      ],
+      "createdAt": "2026-02-01T10:00:00Z"
+    },
+    {
+      "id": "frm-002",
+      "orgId": "org-kovai-fpo",
+      "farmerCode": "TN-CBE-2026-0105",
+      "fullName": "Marimuthu Selvaraj",
+      "phone": "+91 98422 17302",
+      "village": "Kariampalayam, Annur",
+      "district": "Coimbatore",
+      "state": "Tamil Nadu",
+      "consentRecorded": true,
+      "activeProgrammes": [
+        "prg-scope3-cotton",
+        "prg-soc-pollachi"
+      ],
+      "createdAt": "2026-02-02T11:30:00Z"
+    },
+    {
+      "id": "frm-003",
+      "orgId": "org-kovai-fpo",
+      "farmerCode": "TN-CBE-2026-0106",
+      "fullName": "Kavitha Thangavel",
+      "phone": "+91 97890 44123",
+      "village": "Pasur, Annur",
+      "district": "Coimbatore",
+      "state": "Tamil Nadu",
+      "consentRecorded": true,
+      "activeProgrammes": [
+        "prg-biomass-perundurai"
+      ],
+      "createdAt": "2026-02-05T09:15:00Z"
+    }
+  ],
+  "farms": [
+    {
+      "id": "farm-1796153060302",
+      "farmerId": "frm-1796153060302",
+      "name": "Muthusamy Palanisamy Agricultural Holding",
+      "totalAreaHa": 1.42,
+      "plotsCount": 1
+    },
+    {
+      "id": "farm-001",
+      "farmerId": "frm-001",
+      "name": "Annur Karumathampatti Farmland (Coimbatore)",
+      "totalAreaHa": 2.8,
+      "plotsCount": 2
+    },
+    {
+      "id": "farm-002",
+      "farmerId": "frm-002",
+      "name": "Kariampalayam & Pasur Farm (Annur Taluk)",
+      "totalAreaHa": 4.2,
+      "plotsCount": 1
+    }
+  ],
+  "plots": [
+    {
+      "id": "plot-1796153060302",
+      "farmId": "farm-1796153060302",
+      "farmerId": "frm-1796153060302",
+      "farmerName": "Muthusamy Palanisamy",
+      "plotCode": "PLT-COI-ANN-34",
+      "areaHa": 1.42,
+      "cropSeason": "2026 Kharif",
+      "currentCrop": "Cotton (MCU-5)",
+      "status": "ACTIVE",
+      "boundary": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.121,
+              11.2252
+            ],
+            [
+              77.1255,
+              11.2292
+            ],
+            [
+              77.1265,
+              11.2277
+            ],
+            [
+              77.1225,
+              11.2242
+            ],
+            [
+              77.121,
+              11.2252
+            ]
+          ]
+        ]
+      },
+      "cadastral": {
+        "pattaNumber": "2048",
+        "surveyNumber": "SF No. 212/3B",
+        "district": "Coimbatore",
+        "taluk": "Annur Taluk",
+        "revenueVillage": "Annur",
+        "wardNumber": "Ward 04",
+        "blockNumber": "Block 02",
+        "panchayatOrMunicipality": "Annur Village Panchayat",
+        "assemblyConstituency": "Regional Agricultural Cluster",
+        "parliamentaryConstituency": "Coimbatore",
+        "subRegistrarOffice": "Annur Taluk SRO",
+        "addressText": "SF No. 212/3B, Annur, Coimbatore, Tamil Nadu",
+        "landmark": "Kovai Agro Producers FPO Member Parcel"
+      }
+    },
+    {
+      "id": "plot-1795012344687",
+      "farmId": "farm-001",
+      "farmerId": "frm-1795012342977",
+      "farmerName": "ராமசாமி கவுண்டர் (Ramasamy Gounder)",
+      "plotCode": "PLT-TN-ANN-1428",
+      "areaHa": 1.45,
+      "cropSeason": "2026 Kharif",
+      "currentCrop": "Cotton (MCU-5)",
+      "status": "ACTIVE",
+      "assignedOfficerId": "usr-admin",
+      "boundary": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.132,
+              11.2325
+            ],
+            [
+              77.1365,
+              11.236
+            ],
+            [
+              77.138,
+              11.2345
+            ],
+            [
+              77.134,
+              11.231
+            ],
+            [
+              77.132,
+              11.2325
+            ]
+          ]
+        ]
+      },
+      "cadastral": {
+        "pattaNumber": "1428",
+        "surveyNumber": "SF No. 184/1A",
+        "district": "Coimbatore",
+        "taluk": "Annur Taluk",
+        "revenueVillage": "Annur",
+        "wardNumber": "Ward 08",
+        "blockNumber": "Block 02",
+        "panchayatOrMunicipality": "Annur Village Panchayat",
+        "assemblyConstituency": "No. 112 - Avanashi (SC)",
+        "parliamentaryConstituency": "Nilgiris (SC) / Coimbatore",
+        "subRegistrarOffice": "Annur SRO",
+        "addressText": "SF No. 184/1A, Annur, Annur Taluk, Coimbatore District",
+        "landmark": "Pattadhar: ராமசாமி கவுண்டர் (Ramasamy Gounder)"
+      }
+    },
+    {
+      "id": "plot-001",
+      "farmId": "farm-001",
+      "farmerId": "frm-001",
+      "farmerName": "Ramasamy Gounder",
+      "plotCode": "PLT-CBE-ANR-01",
+      "areaHa": 1.45,
+      "cropSeason": "2026 Kharif",
+      "currentCrop": "Cotton (MCU-5)",
+      "status": "ACTIVE",
+      "boundary": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.132,
+              11.2325
+            ],
+            [
+              77.1365,
+              11.236
+            ],
+            [
+              77.138,
+              11.2345
+            ],
+            [
+              77.134,
+              11.231
+            ],
+            [
+              77.132,
+              11.2325
+            ]
+          ]
+        ]
+      },
+      "cadastral": {
+        "pattaNumber": "1428",
+        "surveyNumber": "SF No. 184/1A",
+        "district": "Coimbatore",
+        "taluk": "Annur Taluk",
+        "revenueVillage": "Annur",
+        "wardNumber": "Ward 08",
+        "blockNumber": "Block 04",
+        "panchayatOrMunicipality": "Annur Town Panchayat",
+        "assemblyConstituency": "No. 112 - Avanashi (SC)",
+        "parliamentaryConstituency": "Nilgiris (SC) / Coimbatore",
+        "subRegistrarOffice": "Annur SRO",
+        "addressText": "SF No 184/1A, Karumathampatti Road, Annur, Coimbatore - 641653",
+        "landmark": "Near Annur Manniswarar Temple & Kariampalayam Junction"
+      }
+    },
+    {
+      "id": "plot-002",
+      "farmId": "farm-001",
+      "farmerId": "frm-001",
+      "farmerName": "Ramasamy Gounder",
+      "plotCode": "PLT-CBE-ANR-02",
+      "areaHa": 1.35,
+      "cropSeason": "2026 Kharif",
+      "currentCrop": "Hybrid Maize",
+      "status": "ACTIVE",
+      "boundary": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.121,
+              11.246
+            ],
+            [
+              77.1245,
+              11.2495
+            ],
+            [
+              77.1265,
+              11.248
+            ],
+            [
+              77.123,
+              11.2445
+            ],
+            [
+              77.121,
+              11.246
+            ]
+          ]
+        ]
+      },
+      "cadastral": {
+        "pattaNumber": "856",
+        "surveyNumber": "SF No. 92/3B",
+        "district": "Coimbatore",
+        "taluk": "Annur Taluk",
+        "revenueVillage": "Kariampalayam",
+        "wardNumber": "Ward 03",
+        "blockNumber": "Block 02",
+        "panchayatOrMunicipality": "Kariampalayam Village Panchayat, Annur Union",
+        "assemblyConstituency": "No. 112 - Avanashi (SC)",
+        "parliamentaryConstituency": "Nilgiris (SC) / Coimbatore",
+        "subRegistrarOffice": "Annur SRO",
+        "addressText": "Kariampalayam Pirivu, Annur, Coimbatore - 641653",
+        "landmark": "Opposite Kariampalayam Milk Cooperative"
+      }
+    },
+    {
+      "id": "plot-003",
+      "farmId": "farm-002",
+      "farmerId": "frm-002",
+      "farmerName": "Marimuthu Selvaraj",
+      "plotCode": "PLT-CBE-ANR-03",
+      "areaHa": 1.7,
+      "cropSeason": "2026 Kharif",
+      "currentCrop": "Paddy (CO-51)",
+      "status": "ACTIVE",
+      "boundary": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.145,
+              11.221
+            ],
+            [
+              77.149,
+              11.225
+            ],
+            [
+              77.151,
+              11.2235
+            ],
+            [
+              77.147,
+              11.2195
+            ],
+            [
+              77.145,
+              11.221
+            ]
+          ]
+        ]
+      },
+      "cadastral": {
+        "pattaNumber": "2190",
+        "surveyNumber": "SF No. 312/1",
+        "district": "Coimbatore",
+        "taluk": "Annur Taluk",
+        "revenueVillage": "Pasur",
+        "wardNumber": "Ward 05",
+        "blockNumber": "Block 01",
+        "panchayatOrMunicipality": "Pasur Village Panchayat, Annur Union",
+        "assemblyConstituency": "No. 110 - Mettupalayam",
+        "parliamentaryConstituency": "Nilgiris (SC) / Coimbatore",
+        "subRegistrarOffice": "Annur SRO",
+        "addressText": "Pasur Canal Road, Annur Taluk, Coimbatore - 641653",
+        "landmark": "Near Pasur Primary School"
+      }
+    }
+  ],
+  "activities": [
+    {
+      "id": "act-001",
+      "plotId": "plot-001",
+      "cropSeasonId": "season-001",
+      "activityType": "FERTILISER",
+      "date": "2026-07-15",
+      "quantity": 85,
+      "unit": "kg/ha N",
+      "details": {
+        "fertiliserName": "Neem-Coated Urea + Bio-N",
+        "reductionAgainstBaselinePct": 29.2,
+        "applicationMethod": "Band placement alongside drip emitter"
+      },
+      "evidenceFiles": [
+        {
+          "id": "ev-001",
+          "orgId": "org-kovai-fpo",
+          "uploaderId": "usr-field-officer",
+          "fileName": "fertiliser_invoice_cooperative_cbe.jpg",
+          "fileUrl": "https://images.unsplash.com/photo-1586771107445-d3ca888129ff?auto=format&fit=crop&w=600&q=80",
+          "fileHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "mimeType": "image/jpeg",
+          "latitude": 10.8214,
+          "longitude": 76.9821,
+          "capturedAt": "2026-07-15T09:30:00Z",
+          "createdAt": "2026-07-15T11:00:00Z"
+        }
+      ],
+      "reviewStatus": "APPROVED"
+    },
+    {
+      "id": "act-002",
+      "plotId": "plot-001",
+      "cropSeasonId": "season-001",
+      "activityType": "TILLAGE",
+      "date": "2026-06-25",
+      "quantity": 1,
+      "unit": "pass",
+      "details": {
+        "tillageMethod": "Reduced Tillage (Single pass rotavator)",
+        "depthCm": 10,
+        "fuelLitresSaved": 16.5
+      },
+      "evidenceFiles": [
+        {
+          "id": "ev-002",
+          "orgId": "org-kovai-fpo",
+          "uploaderId": "usr-field-officer",
+          "fileName": "rotavator_tillage_gps_photo.jpg",
+          "fileUrl": "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=600&q=80",
+          "fileHash": "c71b637d975fb92348a73950fb2be5a045952f40693a115456208579bb87a6d8",
+          "mimeType": "image/jpeg",
+          "latitude": 10.8218,
+          "longitude": 76.9855,
+          "capturedAt": "2026-06-25T14:15:00Z",
+          "createdAt": "2026-06-25T16:00:00Z"
+        }
+      ],
+      "reviewStatus": "APPROVED"
+    },
+    {
+      "id": "act-003",
+      "plotId": "plot-003",
+      "cropSeasonId": "season-001",
+      "activityType": "RESIDUE",
+      "date": "2026-08-20",
+      "quantity": 3.5,
+      "unit": "Tonnes",
+      "details": {
+        "residueAction": "Baled and transported to biomass energy pelletizer",
+        "avoidedBurningOpenAir": true,
+        "destinationFacility": "Kongu Green Biofuels SIPCOT Perundurai"
+      },
+      "evidenceFiles": [
+        {
+          "id": "ev-001",
+          "orgId": "org-kovai-fpo",
+          "uploaderId": "usr-field-officer",
+          "fileName": "fertiliser_invoice_cooperative_cbe.jpg",
+          "fileUrl": "https://images.unsplash.com/photo-1586771107445-d3ca888129ff?auto=format&fit=crop&w=600&q=80",
+          "fileHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "mimeType": "image/jpeg",
+          "latitude": 10.8214,
+          "longitude": 76.9821,
+          "capturedAt": "2026-07-15T09:30:00Z",
+          "createdAt": "2026-07-15T11:00:00Z"
+        }
+      ],
+      "reviewStatus": "APPROVED"
+    }
+  ],
+  "satelliteObservations": [
+    {
+      "id": "sat-001",
+      "plotId": "plot-001",
+      "acquisitionDate": "2026-06-18T05:12:00Z",
+      "provider": "SENTINEL_2",
+      "cloudCoveragePct": 4.2,
+      "meanNdvi": 0.28,
+      "meanNdmi": -0.05,
+      "validPixelRatio": 0.98
+    },
+    {
+      "id": "sat-002",
+      "plotId": "plot-001",
+      "acquisitionDate": "2026-07-08T05:12:00Z",
+      "provider": "SENTINEL_2",
+      "cloudCoveragePct": 1.5,
+      "meanNdvi": 0.44,
+      "meanNdmi": 0.12,
+      "validPixelRatio": 1
+    },
+    {
+      "id": "sat-003",
+      "plotId": "plot-001",
+      "acquisitionDate": "2026-07-28T05:12:00Z",
+      "provider": "SENTINEL_2",
+      "cloudCoveragePct": 8,
+      "meanNdvi": 0.61,
+      "meanNdmi": 0.29,
+      "validPixelRatio": 0.94
+    },
+    {
+      "id": "sat-004",
+      "plotId": "plot-001",
+      "acquisitionDate": "2026-08-17T05:12:00Z",
+      "provider": "SENTINEL_2",
+      "cloudCoveragePct": 2.1,
+      "meanNdvi": 0.72,
+      "meanNdmi": 0.38,
+      "validPixelRatio": 1
+    }
+  ],
+  "calculationRuns": [
+    {
+      "id": "run-1795012342983",
+      "programmeId": "prg-scope3-cotton",
+      "reportingPeriod": "2026 Q3 (Kharif Season)",
+      "methodologyVersion": "GHG Protocol Land Sector v1.2 / IPCC Tier 2 (2019 Refinement)",
+      "factorSource": "IPCC Emission Factor Database & ICAR/CPCB National Values",
+      "baselineTotalTco2e": 412.8,
+      "projectTotalTco2e": 288.4,
+      "netReductionTco2e": 124.4,
+      "status": "VERIFIED",
+      "executedBy": "admin@enviwrap.com",
+      "executedAt": "2026-11-18T14:32:22.983Z"
+    },
+    {
+      "id": "run-001",
+      "programmeId": "prg-scope3-cotton",
+      "reportingPeriod": "2026 Q3 (Kharif Season)",
+      "methodologyVersion": "GHG Protocol Land Sector v1.2 / IPCC Tier 2 (2019 Refinement)",
+      "factorSource": "IPCC Emission Factor Database & ICAR/CPCB National Values",
+      "baselineTotalTco2e": 412.8,
+      "projectTotalTco2e": 288.4,
+      "netReductionTco2e": 124.4,
+      "status": "VERIFIED",
+      "executedBy": "analyst@enviwrap.com",
+      "executedAt": "2026-09-01T14:30:00Z"
+    }
+  ],
+  "socSamples": [
+    {
+      "id": "soc-001",
+      "projectId": "prg-soc-pollachi",
+      "plotId": "plot-001",
+      "sampleCode": "SOC-CBE-2026-001",
+      "collectorName": "Dr. Anand Kumar (ICAR-TNAU)",
+      "latitude": 10.8216,
+      "longitude": 76.9835,
+      "depthStartCm": 0,
+      "depthEndCm": 15,
+      "collectedAt": "2026-07-10T08:30:00Z",
+      "status": "ANALYZED",
+      "labResult": {
+        "socPercentage": 0.82,
+        "bulkDensityGcm3": 1.34,
+        "labName": "ICAR-TNAU Central Testing Laboratory, Coimbatore",
+        "verifiedAt": "2026-07-22T16:00:00Z"
+      }
+    },
+    {
+      "id": "soc-002",
+      "projectId": "prg-soc-pollachi",
+      "plotId": "plot-001",
+      "sampleCode": "SOC-CBE-2026-002",
+      "collectorName": "Dr. Anand Kumar (ICAR-TNAU)",
+      "latitude": 10.8216,
+      "longitude": 76.9835,
+      "depthStartCm": 15,
+      "depthEndCm": 30,
+      "collectedAt": "2026-07-10T08:50:00Z",
+      "status": "ANALYZED",
+      "labResult": {
+        "socPercentage": 0.61,
+        "bulkDensityGcm3": 1.41,
+        "labName": "ICAR-TNAU Central Testing Laboratory, Coimbatore",
+        "verifiedAt": "2026-07-22T16:00:00Z"
+      }
+    }
+  ],
+  "biogasDigesters": [
+    {
+      "id": "bg-001",
+      "dairyFarmId": "df-001",
+      "facilityName": "Kinathukadavu Dairy Cooperative Digester",
+      "modelType": "FIXED_DOME",
+      "capacityM3": 25,
+      "commissioningDate": "2025-11-15T00:00:00Z",
+      "status": "OPERATIONAL",
+      "dailyGasProductionAvgM3": 21.4,
+      "currentMethanePct": 61.8
+    },
+    {
+      "id": "bg-002",
+      "dairyFarmId": "df-002",
+      "facilityName": "Negamam Community Digester",
+      "modelType": "FIXED_DOME",
+      "capacityM3": 45,
+      "commissioningDate": "2026-01-20T00:00:00Z",
+      "status": "OPERATIONAL",
+      "dailyGasProductionAvgM3": 36.2,
+      "currentMethanePct": 64.1
+    }
+  ],
+  "biomassBatches": [
+    {
+      "id": "bch-001",
+      "batchNumber": "BIO-CBE-2026-0042",
+      "supplierName": "Kovai Agro Producers FPO",
+      "feedstockType": "PADDY_STRAW",
+      "grossWeightKg": 14500,
+      "tareWeightKg": 5200,
+      "netWeightKg": 9300,
+      "moisturePct": 11.2,
+      "ashPct": 8.5,
+      "collectionDate": "2026-09-12T08:00:00Z",
+      "status": "DELIVERED",
+      "buyerName": "Kongu Green Biofuels Ltd",
+      "avoidedBurningTco2e": 13.8
+    },
+    {
+      "id": "bch-002",
+      "batchNumber": "BIO-CBE-2026-0043",
+      "supplierName": "Anamalai Coconut Collective",
+      "feedstockType": "COCONUT_SHELL",
+      "grossWeightKg": 18200,
+      "tareWeightKg": 5400,
+      "netWeightKg": 12800,
+      "moisturePct": 8.4,
+      "ashPct": 3.2,
+      "collectionDate": "2026-09-15T10:30:00Z",
+      "status": "DISPATCHED",
+      "buyerName": "Kongu Green Biofuels Ltd",
+      "avoidedBurningTco2e": 18.4
+    }
+  ],
+  "permissions": [
+    {
+      "id": "perm-1",
+      "code": "farmer.view",
+      "name": "View Farmer Records",
+      "module": "farmers",
+      "description": "Read enrolled farmers"
+    },
+    {
+      "id": "perm-2",
+      "code": "farmer.create",
+      "name": "Create Farmer",
+      "module": "farmers",
+      "description": "Register new farmer and consent"
+    },
+    {
+      "id": "perm-3",
+      "code": "plot.create",
+      "name": "Create Plot Boundary",
+      "module": "plots",
+      "description": "Draw and digitize plot polygon"
+    },
+    {
+      "id": "perm-4",
+      "code": "practice.log",
+      "name": "Log Field Activity",
+      "module": "activities",
+      "description": "Capture farm intervention data"
+    },
+    {
+      "id": "perm-5",
+      "code": "evidence.submit",
+      "name": "Submit Evidence",
+      "module": "evidence",
+      "description": "Upload geotagged photos and receipts"
+    },
+    {
+      "id": "perm-6",
+      "code": "evidence.review",
+      "name": "Review Evidence",
+      "module": "review",
+      "description": "Inspect and verify field proofs"
+    },
+    {
+      "id": "perm-7",
+      "code": "programme.approve",
+      "name": "Approve Programme Results",
+      "module": "programmes",
+      "description": "Formal internal verification sign-off"
+    },
+    {
+      "id": "perm-8",
+      "code": "calculation.execute",
+      "name": "Execute IPCC Run",
+      "module": "calculations",
+      "description": "Run Tier 2 quantification models"
+    },
+    {
+      "id": "perm-9",
+      "code": "soc.sample.create",
+      "name": "Register Soil Sample",
+      "module": "soc",
+      "description": "Record soil core chain-of-custody"
+    },
+    {
+      "id": "perm-10",
+      "code": "soc.lab.submit",
+      "name": "Submit Lab Results",
+      "module": "soc",
+      "description": "Ingest Walkley-Black/combustion test"
+    },
+    {
+      "id": "perm-11",
+      "code": "dairy.biogas.log",
+      "name": "Log Biogas Meter",
+      "module": "dairy",
+      "description": "Record daily flow and CH4 purity"
+    },
+    {
+      "id": "perm-12",
+      "code": "biomass.batch.create",
+      "name": "Create Biomass Batch",
+      "module": "biomass",
+      "description": "Capture weighbridge gross/tare weights"
+    },
+    {
+      "id": "perm-13",
+      "code": "biomass.delivery.update",
+      "name": "Update Biomass Delivery",
+      "module": "biomass",
+      "description": "Record delivery acceptance at buyer facility"
+    },
+    {
+      "id": "perm-14",
+      "code": "reports.export",
+      "name": "Export Authorised Reports",
+      "module": "reports",
+      "description": "Generate certified PDF/CSV audit reports"
+    },
+    {
+      "id": "perm-15",
+      "code": "admin.users.manage",
+      "name": "Manage Platform Users",
+      "module": "admin",
+      "description": "Provision accounts and assign roles"
+    }
+  ],
+  "auditEvents": [
+    {
+      "id": "evt-1796153060302-366",
+      "timestamp": "2026-12-01T19:24:20.302Z",
+      "userId": "usr-frm-1796153060302",
+      "userEmail": "farmer.0233@enviwrap.in",
+      "userRole": "FARMER",
+      "action": "FARMER_SIGNUP_ENROLLED",
+      "entityType": "FARMER",
+      "entityId": "frm-1796153060302",
+      "organisationId": "org-kovai-fpo",
+      "details": {
+        "farmerCode": "TN-COI-2026-3134",
+        "plotCode": "PLT-COI-ANN-34",
+        "areaHa": 1.42,
+        "district": "Coimbatore"
+      }
+    },
+    {
+      "id": "evt-001",
+      "userId": "usr-admin",
+      "userEmail": "admin@enviwrap.com",
+      "userRole": "SUPER_ADMIN",
+      "action": "ORGANISATION_INITIALIZED",
+      "entityType": "ORGANISATION",
+      "entityId": "org-heritage-foods",
+      "organisationId": "org-heritage-foods",
+      "details": {
+        "name": "Auro Agricultural Exports",
+        "type": "AGRIBUSINESS"
+      },
+      "timestamp": "2026-02-01T00:00:00Z"
+    },
+    {
+      "id": "evt-002",
+      "userId": "usr-field-officer",
+      "userEmail": "field@enviwrap.com",
+      "userRole": "FIELD_OFFICER",
+      "action": "PRACTICE_RECORDED",
+      "entityType": "ACTIVITY",
+      "entityId": "act-001",
+      "organisationId": "org-kovai-fpo",
+      "details": {
+        "plotCode": "PLT-CBE-KIN-01",
+        "practice": "FERTILISER",
+        "quantity": 85
+      },
+      "timestamp": "2026-07-15T09:35:00Z"
+    },
+    {
+      "id": "evt-003",
+      "userId": "usr-mrv-analyst",
+      "userEmail": "analyst@enviwrap.com",
+      "userRole": "TECHNICAL_ANALYST",
+      "action": "CALCULATION_EXECUTED",
+      "entityType": "CALCULATION_RUN",
+      "entityId": "run-001",
+      "organisationId": "org-heritage-foods",
+      "details": {
+        "netReductionTco2e": 124.4,
+        "methodology": "IPCC Tier 2"
+      },
+      "timestamp": "2026-09-01T14:30:00Z"
+    },
+    {
+      "id": "evt-004",
+      "userId": "usr-auditor",
+      "userEmail": "auditor@bureau-veritas.com",
+      "userRole": "AUDITOR",
+      "action": "EVIDENCE_APPROVED",
+      "entityType": "ACTIVITY",
+      "entityId": "act-001",
+      "organisationId": "org-heritage-foods",
+      "details": {
+        "finding": "Verified against geotagged invoice & Sentinel NDVI"
+      },
+      "timestamp": "2026-09-02T10:15:00Z"
+    }
+  ],
+  "auditReports": [
+    {
+      "id": "rep-001",
+      "reportNumber": "ENVI-REP-2026-Q3-01",
+      "title": "Kharif 2026 Agricultural Scope 3 MRV Declaration",
+      "programmeId": "prg-scope3-cotton",
+      "reportingPeriod": "2026 Q3 (Kharif Season)",
+      "generatedBy": "analyst@enviwrap.com",
+      "generatedAt": "2026-09-05T12:00:00Z",
+      "netReductionTco2e": 124.4,
+      "status": "PUBLISHED",
+      "fileUrl": "/uploads/ENVIWRAP_Scope3_Audit_2026_Q3.csv",
+      "fileSizeKb": 48
+    }
+  ],
+  "programmeAssignments": [],
+  "evidenceFiles": [
+    {
+      "id": "ev-001",
+      "orgId": "org-kovai-fpo",
+      "uploaderId": "usr-field-officer",
+      "fileName": "fertiliser_invoice_cooperative_cbe.jpg",
+      "fileUrl": "https://images.unsplash.com/photo-1586771107445-d3ca888129ff?auto=format&fit=crop&w=600&q=80",
+      "fileHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mimeType": "image/jpeg",
+      "latitude": 10.8214,
+      "longitude": 76.9821,
+      "capturedAt": "2026-07-15T09:30:00Z",
+      "createdAt": "2026-07-15T11:00:00Z"
+    },
+    {
+      "id": "ev-002",
+      "orgId": "org-kovai-fpo",
+      "uploaderId": "usr-field-officer",
+      "fileName": "rotavator_tillage_gps_photo.jpg",
+      "fileUrl": "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=600&q=80",
+      "fileHash": "c71b637d975fb92348a73950fb2be5a045952f40693a115456208579bb87a6d8",
+      "mimeType": "image/jpeg",
+      "latitude": 10.8218,
+      "longitude": 76.9855,
+      "capturedAt": "2026-06-25T14:15:00Z",
+      "createdAt": "2026-06-25T16:00:00Z"
+    },
+    {
+      "id": "ev-003",
+      "orgId": "org-kovai-fpo",
+      "uploaderId": "usr-lab-user",
+      "fileName": "tnau_soil_carbon_certificate_cbe.pdf",
+      "fileUrl": "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=600&q=80",
+      "fileHash": "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8",
+      "mimeType": "application/pdf",
+      "latitude": 11.0168,
+      "longitude": 76.9558,
+      "capturedAt": "2026-08-10T11:00:00Z",
+      "createdAt": "2026-08-10T12:00:00Z"
+    }
+  ],
+  "landTestReports": [
+    {
+      "id": "ltr-1796153060302",
+      "plotId": "plot-1796153060302",
+      "plotCode": "PLT-COI-ANN-34",
+      "farmerId": "frm-1796153060302",
+      "farmerName": "Muthusamy Palanisamy",
+      "testDate": "2026-12-01",
+      "labOrOfficerName": "Automated Onboarding Baseline (ICAR-TNAU Protocol)",
+      "soil": {
+        "nitrogenKgHa": 230,
+        "phosphorusKgHa": 30,
+        "potassiumKgHa": 185,
+        "ph": 7.2,
+        "electricalConductivityDsM": 0.39,
+        "organicCarbonPct": 0.56,
+        "bulkDensityGcm3": 1.29,
+        "soilMoisturePct": 21.5,
+        "soilTexture": "BLACK_COTTON",
+        "samplingDepthCm": 15
+      },
+      "waterIrrigation": {
+        "source": "BOREWELL",
+        "method": "DRIP",
+        "frequencyDays": 4,
+        "waterPh": 7.3,
+        "salinityPpm": 380,
+        "waterTableDepthM": 24,
+        "flowRateM3Hr": 12,
+        "lastIrrigatedDate": "2026-12-01"
+      },
+      "cropYield": {
+        "cropName": "Cotton (MCU-5)",
+        "variety": "Certified High-Yield Cultivar",
+        "sowingDate": "2026-12-01",
+        "growthStage": "VEGETATIVE",
+        "historicalYieldQtlAcre": 11,
+        "expectedYieldQtlAcre": 13.5,
+        "fertilizerAppliedNotes": "Registered during initial parcel onboarding",
+        "observedPestPressure": "LOW"
+      },
+      "fieldNotes": "Onboarded via Farmer Enrollment Portal (Kovai Agro Producers FPO)",
+      "createdAt": "2026-12-01T19:24:20.302Z"
+    },
+    {
+      "id": "ltr-001",
+      "plotId": "plot-001",
+      "plotCode": "PLT-CBE-KIN-01",
+      "farmerId": "frm-001",
+      "farmerName": "Ramasamy Gounder",
+      "testDate": "2026-08-12",
+      "labOrOfficerName": "Dr. Anand Kumar (ICAR-TNAU) & Saravanan (Field Officer)",
+      "soil": {
+        "nitrogenKgHa": 220,
+        "phosphorusKgHa": 28,
+        "potassiumKgHa": 175,
+        "ph": 7.4,
+        "electricalConductivityDsM": 0.42,
+        "organicCarbonPct": 0.52,
+        "bulkDensityGcm3": 1.28,
+        "soilMoisturePct": 18.5,
+        "soilTexture": "BLACK_COTTON",
+        "samplingDepthCm": 15
+      },
+      "waterIrrigation": {
+        "source": "BOREWELL",
+        "method": "DRIP",
+        "frequencyDays": 4,
+        "waterPh": 7.5,
+        "salinityPpm": 420,
+        "waterTableDepthM": 26,
+        "flowRateM3Hr": 11.5,
+        "lastIrrigatedDate": "2026-08-10"
+      },
+      "cropYield": {
+        "cropName": "Cotton (MCU-5)",
+        "variety": "RCH-659 Bt Cotton",
+        "sowingDate": "2026-06-15",
+        "growthStage": "FLOWERING_BOLL",
+        "historicalYieldQtlAcre": 10.5,
+        "expectedYieldQtlAcre": 12,
+        "fertilizerAppliedNotes": "Basal DAP 50kg/ha + Top-dressed Urea 45kg/ha via fertigation",
+        "observedPestPressure": "LOW"
+      },
+      "fieldNotes": "Good vegetative boll formation. Some minor red leaf symptoms observed along north boundary.",
+      "createdAt": "2026-08-12T11:30:00Z"
+    },
+    {
+      "id": "ltr-002",
+      "plotId": "plot-002",
+      "plotCode": "PLT-CBE-KIN-02",
+      "farmerId": "frm-001",
+      "farmerName": "Ramasamy Gounder",
+      "testDate": "2026-08-14",
+      "labOrOfficerName": "Saravanan Palanisamy (Senior Field Officer)",
+      "soil": {
+        "nitrogenKgHa": 265,
+        "phosphorusKgHa": 34,
+        "potassiumKgHa": 195,
+        "ph": 6.9,
+        "electricalConductivityDsM": 0.36,
+        "organicCarbonPct": 0.68,
+        "bulkDensityGcm3": 1.22,
+        "soilMoisturePct": 22,
+        "soilTexture": "RED_LOAM",
+        "samplingDepthCm": 15
+      },
+      "waterIrrigation": {
+        "source": "CANAL",
+        "method": "ALTERNATE_WETTING_DRYING",
+        "frequencyDays": 5,
+        "waterPh": 7.2,
+        "salinityPpm": 310,
+        "waterTableDepthM": 18,
+        "flowRateM3Hr": 14,
+        "lastIrrigatedDate": "2026-08-13"
+      },
+      "cropYield": {
+        "cropName": "Hybrid Maize",
+        "variety": "NK-6240 Syngenta",
+        "sowingDate": "2026-07-01",
+        "growthStage": "GRAIN_FILLING",
+        "historicalYieldQtlAcre": 28,
+        "expectedYieldQtlAcre": 32.5,
+        "fertilizerAppliedNotes": "Complex NPK 20:20:0:13 @ 100 kg/ha + Bio-potash liquid",
+        "observedPestPressure": "NONE"
+      },
+      "fieldNotes": "Cob development vigorous. Good leaf greenness throughout the plot.",
+      "createdAt": "2026-08-14T10:00:00Z"
+    }
+  ],
+  "groundVsSatelliteComparisons": [
+    {
+      "id": "comp-1794908624475",
+      "plotId": "plot-001",
+      "plotCode": "PLT-CBE-KIN-01",
+      "farmerId": "frm-001",
+      "farmerName": "Ramasamy Gounder",
+      "evaluationDate": "2026-11-17",
+      "overallAgreementPct": 84,
+      "healthStatus": "MILD_DEFICIT",
+      "parameters": [
+        {
+          "parameter": "Root-Zone & Canopy Moisture",
+          "groundValue": "18.5% Soil Moisture (Sampling at 15 cm)",
+          "groundStatus": "MODERATE",
+          "satelliteIndicator": "NDMI: 0.378 | MSI: 0.451",
+          "satelliteValue": "Canopy hydration: GOOD",
+          "satelliteStatus": "GOOD",
+          "agreementScorePct": 72,
+          "varianceNote": "Ground log reports recent irrigation, but satellite detects elevated SWIR stress (MSI 1.34)."
+        },
+        {
+          "parameter": "Nitrogen (N) & Canopy Chlorophyll",
+          "groundValue": "220 kg/ha Available Soil Nitrogen",
+          "groundStatus": "MODERATE",
+          "satelliteIndicator": "NDRE: 0.533 | CIgreen: 4.26",
+          "satelliteValue": "Foliar Chlorophyll: GOOD",
+          "satelliteStatus": "GOOD",
+          "agreementScorePct": 75,
+          "varianceNote": "Soil N is 220 kg/ha, but canopy NDRE is 0.533; possible delayed nitrogen assimilation or leaching."
+        },
+        {
+          "parameter": "Soil Carbon (SOC) & Background Reflectance",
+          "groundValue": "0.52% Organic Carbon (Walkley-Black test)",
+          "groundStatus": "MODERATE",
+          "satelliteIndicator": "SAVI: 0.531 | MSAVI: 0.538",
+          "satelliteValue": "Vegetation / Soil Index: GOOD",
+          "satelliteStatus": "GOOD",
+          "agreementScorePct": 89,
+          "varianceNote": "SAVI soil adjustment (L=0.5) successfully normalizes black cotton background reflectance."
+        },
+        {
+          "parameter": "Crop Water Stress & Thermal Regulation",
+          "groundValue": "DRIP every 4 days (BOREWELL)",
+          "groundStatus": "GOOD",
+          "satelliteIndicator": "CWSI: 0.456 | VHI: 0.71",
+          "satelliteValue": "Crop Stress: MODERATE",
+          "satelliteStatus": "MODERATE",
+          "agreementScorePct": 91,
+          "varianceNote": "Canopy thermal temperature differential indicates restricted evaporative cooling."
+        },
+        {
+          "parameter": "Yield Trajectory vs Biomass Index",
+          "groundValue": "Exp: 12 Qtl/Ac (Hist: 10.5 Qtl/Ac)",
+          "groundStatus": "GOOD",
+          "satelliteIndicator": "NDVI: 0.726 | EVI: 0.581",
+          "satelliteValue": "High Vigor Canopy",
+          "satelliteStatus": "GOOD",
+          "agreementScorePct": 94,
+          "varianceNote": "NDVI peak curve matches current crop phenological stage."
+        }
+      ],
+      "discrepancies": [
+        "Potential drip line blockage or shallow rooting preventing root moisture uptake.",
+        "Nitrogen utilization discrepancy: canopy chlorophyll assimilation lags soil nitrogen availability."
+      ]
+    },
+    {
+      "id": "comp-1794908624475",
+      "plotId": "plot-002",
+      "plotCode": "PLT-CBE-KIN-02",
+      "farmerId": "frm-001",
+      "farmerName": "Ramasamy Gounder",
+      "evaluationDate": "2026-11-17",
+      "overallAgreementPct": 92,
+      "healthStatus": "OPTIMAL",
+      "parameters": [
+        {
+          "parameter": "Root-Zone & Canopy Moisture",
+          "groundValue": "22% Soil Moisture (Sampling at 15 cm)",
+          "groundStatus": "GOOD",
+          "satelliteIndicator": "NDMI: 0.476 | MSI: 0.355",
+          "satelliteValue": "Canopy hydration: GOOD",
+          "satelliteStatus": "GOOD",
+          "agreementScorePct": 95,
+          "varianceNote": "Ground soil moisture and satellite canopy moisture correlate consistently."
+        },
+        {
+          "parameter": "Nitrogen (N) & Canopy Chlorophyll",
+          "groundValue": "265 kg/ha Available Soil Nitrogen",
+          "groundStatus": "GOOD",
+          "satelliteIndicator": "NDRE: 0.517 | CIgreen: 4.67",
+          "satelliteValue": "Foliar Chlorophyll: GOOD",
+          "satelliteStatus": "GOOD",
+          "agreementScorePct": 92,
+          "varianceNote": "Soil mineral nitrogen level aligns with Sentinel-2 red-edge chlorophyll absorption."
+        },
+        {
+          "parameter": "Soil Carbon (SOC) & Background Reflectance",
+          "groundValue": "0.68% Organic Carbon (Walkley-Black test)",
+          "groundStatus": "MODERATE",
+          "satelliteIndicator": "SAVI: 0.609 | MSAVI: 0.641",
+          "satelliteValue": "Vegetation / Soil Index: GOOD",
+          "satelliteStatus": "GOOD",
+          "agreementScorePct": 89,
+          "varianceNote": "SAVI soil adjustment (L=0.5) successfully normalizes red loam background reflectance."
+        },
+        {
+          "parameter": "Crop Water Stress & Thermal Regulation",
+          "groundValue": "ALTERNATE_WETTING_DRYING every 5 days (CANAL)",
+          "groundStatus": "MODERATE",
+          "satelliteIndicator": "CWSI: 0.352 | VHI: 0.79",
+          "satelliteValue": "Crop Stress: GOOD",
+          "satelliteStatus": "GOOD",
+          "agreementScorePct": 91,
+          "varianceNote": "Canopy thermal temperature differential indicates efficient evaporative cooling."
+        },
+        {
+          "parameter": "Yield Trajectory vs Biomass Index",
+          "groundValue": "Exp: 32.5 Qtl/Ac (Hist: 28 Qtl/Ac)",
+          "groundStatus": "GOOD",
+          "satelliteIndicator": "NDVI: 0.799 | EVI: 0.692",
+          "satelliteValue": "High Vigor Canopy",
+          "satelliteStatus": "GOOD",
+          "agreementScorePct": 94,
+          "varianceNote": "NDVI peak curve matches current crop phenological stage."
+        }
+      ],
+      "discrepancies": []
+    }
+  ],
+  "aiAgronomicAdvisories": [
+    {
+      "id": "adv-1794908624475",
+      "plotId": "plot-001",
+      "farmerId": "frm-001",
+      "generatedAt": "2026-11-17T09:43:44.475Z",
+      "aiModelName": "ENVI-AgriFusion-v2.4 (Ground-Sat Dual Neural Architecture)",
+      "modelConfidencePct": 96.8,
+      "primaryDiagnosis": "Water Deficit Stress with Thermal Canopy Rise",
+      "stressLevel": "MEDIUM",
+      "soilHealthRecommendations": [
+        "Apply 2.5 tonnes/ha of seasoned farmyard compost or pyrolyzed biochar to elevate baseline SOC from 0.52% toward target 0.85%.",
+        "Implement non-inversion minimum tillage to conserve mycorrhizal fungi and prevent carbon oxidation."
+      ],
+      "irrigationSuggestions": [
+        "CRITICAL IRRIGATION ACTION: Satellite CWSI is elevated at 0.456 and soil moisture is at 18.5%.",
+        "Schedule a 30 mm drip irrigation cycle within the next 36 hours during morning hours (05:30 - 08:30) to minimize evaporation.",
+        "Shift to Alternate Wetting & Drying (AWD) or pulsed drip intervals to preserve root turgidity while saving 22% water."
+      ],
+      "fertilizerPrescriptions": [
+        "Leaf nitrogen reserves (NDRE: 0.533) are well balanced. Avoid excess urea to prevent vegetative luxury consumption and boll shedding."
+      ],
+      "yieldProjection": {
+        "predictedYieldQtlAcre": 11,
+        "varianceVsHistoricalPct": 4.8,
+        "limitingFactors": [
+          "Low Soil Organic Carbon restricting cation exchange capacity",
+          "Canopy moisture deficit indicated by satellite MSI & CWSI"
+        ]
+      },
+      "carbonCreditImpact": {
+        "potentialAdditionalityTco2e": 3.5,
+        "suggestedPractices": [
+          "Methane & Pumping Energy Abatement via AWD / Micro-Drip",
+          "Soil Carbon Sequestration via Biochar & Residue Retention",
+          "Avoided Residue Open Burning via Ex-Situ Biomass Diversion"
+        ]
+      }
+    },
+    {
+      "id": "adv-1794908624475",
+      "plotId": "plot-002",
+      "farmerId": "frm-001",
+      "generatedAt": "2026-11-17T09:43:44.475Z",
+      "aiModelName": "ENVI-AgriFusion-v2.4 (Ground-Sat Dual Neural Architecture)",
+      "modelConfidencePct": 96.8,
+      "primaryDiagnosis": "Optimal Photosynthetic Canopy with High Biomass Accumulation",
+      "stressLevel": "NONE",
+      "soilHealthRecommendations": [
+        "Soil organic carbon (0.68%) is stable. Maintain green residue mulching post-harvest."
+      ],
+      "irrigationSuggestions": [
+        "Moisture conditions optimal (NDMI: 0.476, CWSI: 0.352). Maintain standard 5-day interval.",
+        "Monitor soil tensiometer readings prior to the upcoming high-temperature window."
+      ],
+      "fertilizerPrescriptions": [
+        "Leaf nitrogen reserves (NDRE: 0.517) are well balanced. Avoid excess urea to prevent vegetative luxury consumption and boll shedding."
+      ],
+      "yieldProjection": {
+        "predictedYieldQtlAcre": 35.1,
+        "varianceVsHistoricalPct": 25.4,
+        "limitingFactors": []
+      },
+      "carbonCreditImpact": {
+        "potentialAdditionalityTco2e": 2.1,
+        "suggestedPractices": [
+          "Methane & Pumping Energy Abatement via AWD / Micro-Drip",
+          "Avoided Residue Open Burning via Ex-Situ Biomass Diversion"
+        ]
+      }
+    }
+  ],
+  "userCredentials": {
+    "farmer.0233@enviwrap.in": "TestPass@0233"
+  }
+}

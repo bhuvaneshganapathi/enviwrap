@@ -1,0 +1,347 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum OrgType {
+  AGRIBUSINESS
+  FPO
+  BUYER
+  LAB
+  OPERATOR
+}
+
+enum UserRole {
+  SUPER_ADMIN
+  ENVIWRAP_ADMIN
+  PROGRAMME_MGR
+  FIELD_MGR
+  FIELD_OFFICER
+  MRV_ANALYST
+  SOIL_SPECIALIST
+  DAIRY_OPERATOR
+  BIOMASS_OPERATOR
+  CORPORATE_USER
+  AUDITOR
+}
+
+enum ProgrammeVertical {
+  SCOPE_3
+  SOC
+  DAIRY
+  BIOMASS
+}
+
+enum ReviewStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  CORRECTION_REQUESTED
+}
+
+enum ActivityType {
+  FERTILISER
+  TILLAGE
+  COVER_CROP
+  IRRIGATION
+  RESIDUE
+}
+
+model Organisation {
+  id        String   @id @default(uuid())
+  name      String
+  type      OrgType
+  status    String   @default("ACTIVE")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  users      User[]
+  programmes Programme[]
+  farmers    Farmer[]
+
+  @@map("organisations")
+}
+
+model User {
+  id           String   @id @default(uuid())
+  orgId        String
+  email        String   @unique
+  passwordHash String
+  firstName    String
+  lastName     String
+  phone        String?
+  role         UserRole
+  status       String   @default("ACTIVE")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  organisation Organisation @relation(fields: [orgId], references: [id])
+
+  assignedPlots   Plot[]
+  reviewRecords   ReviewRecord[]
+  calculationRuns CalculationRun[]
+
+  @@map("users")
+}
+
+model Programme {
+  id           String            @id @default(uuid())
+  orgId        String
+  name         String
+  vertical     ProgrammeVertical
+  startDate    DateTime
+  endDate      DateTime?
+  status       String            @default("ACTIVE")
+  targetMetric String
+  targetValue  Float
+  currentValue Float             @default(0)
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+
+  organisation    Organisation     @relation(fields: [orgId], references: [id])
+  participants    FarmerConsent[]
+  calculationRuns CalculationRun[]
+
+  @@map("programmes")
+}
+
+model Farmer {
+  id         String   @id @default(uuid())
+  orgId      String
+  farmerCode String   @unique
+  fullName   String
+  phone      String
+  village    String
+  district   String
+  state      String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  organisation Organisation    @relation(fields: [orgId], references: [id])
+  farms        Farm[]
+  consents     FarmerConsent[]
+
+  @@map("farmers")
+}
+
+model FarmerConsent {
+  id            String   @id @default(uuid())
+  farmerId      String
+  programmeId   String
+  consentType   String
+  version       String   @default("1.0")
+  captureMethod String   @default("DIGITAL_SIGNATURE")
+  signedAt      DateTime @default(now())
+
+  farmer    Farmer    @relation(fields: [farmerId], references: [id])
+  programme Programme @relation(fields: [programmeId], references: [id])
+
+  @@map("farmer_consents")
+}
+
+model Farm {
+  id          String   @id @default(uuid())
+  farmerId    String
+  name        String
+  totalAreaHa Float    @default(0)
+  createdAt   DateTime @default(now())
+
+  farmer Farmer @relation(fields: [farmerId], references: [id])
+  plots  Plot[]
+
+  @@map("farms")
+}
+
+model Plot {
+  id                String   @id @default(uuid())
+  farmId            String
+  plotCode          String   @unique
+  status            String   @default("ACTIVE")
+  assignedOfficerId String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  farm            Farm                    @relation(fields: [farmId], references: [id])
+  assignedOfficer User?                   @relation(fields: [assignedOfficerId], references: [id])
+  boundaries      PlotBoundary[]
+  cropSeasons     CropSeason[]
+  observations    SatelliteObservation[]
+  samples         SocSample[]
+  results         CalculationResult[]
+
+  @@map("plots")
+}
+
+model PlotBoundary {
+  id             String   @id @default(uuid())
+  plotId         String
+  version        Int      @default(1)
+  isActive       Boolean  @default(true)
+  areaHa         Float
+  coordinatesRaw Json // Stored as GeoJSON Polygon coordinates
+  source         String   @default("GPS_WALK")
+  capturedAt     DateTime @default(now())
+
+  plot Plot @relation(fields: [plotId], references: [id])
+
+  @@map("plot_boundaries")
+}
+
+model CropSeason {
+  id          String    @id @default(uuid())
+  plotId      String
+  seasonName  String // Kharif, Rabi, Summer
+  cropType    String
+  sowingDate  DateTime
+  harvestDate DateTime?
+  createdAt   DateTime  @default(now())
+
+  plot       Plot             @relation(fields: [plotId], references: [id])
+  activities ActivityRecord[]
+
+  @@map("crop_seasons")
+}
+
+model ActivityRecord {
+  id           String       @id @default(uuid())
+  cropSeasonId String
+  activityType ActivityType
+  date         DateTime
+  quantity     Float
+  unit         String
+  details      Json
+  reviewStatus ReviewStatus @default(PENDING)
+  createdAt    DateTime     @default(now())
+
+  cropSeason CropSeason @relation(fields: [cropSeasonId], references: [id])
+
+  @@map("activity_records")
+}
+
+model SatelliteObservation {
+  id               String   @id @default(uuid())
+  plotId           String
+  provider         String   @default("SENTINEL_2")
+  acquisitionDate  DateTime
+  cloudCoveragePct Float
+  meanNdvi         Float
+  meanNdmi         Float
+  validPixelRatio  Float
+  thumbnailUrl     String?
+  createdAt        DateTime @default(now())
+
+  plot Plot @relation(fields: [plotId], references: [id])
+
+  @@map("satellite_observations")
+}
+
+model CalculationRun {
+  id                 String   @id @default(uuid())
+  programmeId        String
+  reportingPeriod    String
+  methodologyVersion String
+  factorSource       String
+  baselineTotalTco2e Float
+  projectTotalTco2e  Float
+  netReductionTco2e  Float
+  status             String   @default("CALCULATED")
+  executedById       String
+  executedAt         DateTime @default(now())
+
+  programme  Programme           @relation(fields: [programmeId], references: [id])
+  executedBy User                @relation(fields: [executedById], references: [id])
+  results    CalculationResult[]
+
+  @@map("calculation_runs")
+}
+
+model CalculationResult {
+  id                     String @id @default(uuid())
+  runId                  String
+  plotId                 String
+  emissionsBaselineTco2e Float
+  emissionsProjectTco2e  Float
+  netReductionTco2e      Float
+  uncertaintyPct         Float  @default(5.0)
+  details                Json
+
+  run  CalculationRun @relation(fields: [runId], references: [id])
+  plot Plot           @relation(fields: [plotId], references: [id])
+
+  @@map("calculation_results")
+}
+
+model ReviewRecord {
+  id         String       @id @default(uuid())
+  entityType String
+  entityId   String
+  reviewerId String
+  status     ReviewStatus
+  comments   String
+  reviewedAt DateTime     @default(now())
+
+  reviewer User @relation(fields: [reviewerId], references: [id])
+
+  @@map("review_records")
+}
+
+// Soil Organic Carbon Module
+model SocSample {
+  id            String   @id @default(uuid())
+  plotId        String
+  sampleCode    String   @unique
+  collectorName String
+  latitude      Float
+  longitude     Float
+  depthStartCm  Float    @default(0)
+  depthEndCm    Float    @default(30)
+  collectedAt   DateTime @default(now())
+  status        String   @default("COLLECTED")
+
+  socPercentage   Float?
+  bulkDensityGcm3 Float?
+  labName         String?
+  verifiedAt      DateTime?
+
+  plot Plot @relation(fields: [plotId], references: [id])
+
+  @@map("soc_samples")
+}
+
+// Dairy & Biogas Module
+model BiogasDigester {
+  id                      String   @id @default(uuid())
+  facilityName            String
+  modelType               String // FIXED_DOME, FLOATING_DRUM, FLEXI
+  capacityM3              Float
+  commissioningDate       DateTime
+  status                  String   @default("OPERATIONAL")
+  dailyGasProductionAvgM3 Float    @default(0)
+  currentMethanePct       Float    @default(60.0)
+  createdAt               DateTime @default(now())
+
+  @@map("biogas_digesters")
+}
+
+// Biomass Supply Chain Module
+model BiomassBatch {
+  id                 String   @id @default(uuid())
+  batchNumber        String   @unique
+  supplierName       String
+  feedstockType      String // PADDY_STRAW, SUGARCANE_BAGASSE, COCONUT_SHELL, COTTON_STALK
+  grossWeightKg      Float
+  tareWeightKg       Float
+  netWeightKg        Float
+  moisturePct        Float
+  ashPct             Float
+  collectionDate     DateTime @default(now())
+  status             String   @default("COLLECTED")
+  buyerName          String?
+  avoidedBurningTco2e Float?
+
+  @@map("biomass_batches")
+}

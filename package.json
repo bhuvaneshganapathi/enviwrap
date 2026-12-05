@@ -1,0 +1,29 @@
+{
+  "name": "enviwrap-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Enterprise Environmental Intelligence, Agricultural MRV, and Supply Chain Management Platform",
+  "workspaces": [
+    "apps/*",
+    "services/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=@enviwrap/web & npm run dev --workspace=@enviwrap/api",
+    "dev:web": "npm run dev --workspace=@enviwrap/web",
+    "dev:api": "npm run dev --workspace=@enviwrap/api",
+    "build": "npm run build --workspaces",
+    "test": "npm run test --workspaces"
+  },
+  "keywords": [
+    "mrv",
+    "agriculture",
+    "carbon",
+    "biomass",
+    "dairy",
+    "esg",
+    "scope3"
+  ],
+  "author": "ENVIWRAP Engineering Team",
+  "license": "UNLICENSED"
+}
