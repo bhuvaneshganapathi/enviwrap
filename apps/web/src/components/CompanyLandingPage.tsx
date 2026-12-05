@@ -26,8 +26,6 @@ import {
   X,
   Send,
   Globe2,
-  Target,
-  Leaf,
   Calendar
 } from 'lucide-react';
 
@@ -58,18 +56,14 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
   const pillars: Array<{
     num: string;
     pillarKey: PillarKey;
-    tag: string;
     title: string;
-    tagClass: string;
     bar: string;
     description: string;
   }> = [
     {
       num: '01',
       pillarKey: 'soil',
-      tag: 'Soil Vitality',
       title: 'Nature-Based Soil Solutions',
-      tagClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
       bar: 'from-emerald-500 to-teal-500',
       description:
         'Developing carbon-rich liquid formulations and soil regeneration granules from agricultural resources to support soil health and regenerative agriculture.'
@@ -77,9 +71,7 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
     {
       num: '02',
       pillarKey: 'valorisation',
-      tag: 'Circular Economy',
       title: 'Agricultural Resource Valorisation',
-      tagClass: 'bg-amber-50 text-amber-900 border-amber-200',
       bar: 'from-amber-500 to-orange-400',
       description:
         'Converting agricultural residues and plant-derived resources into value-added products, reducing resource wastage and promoting circular utilisation.'
@@ -87,9 +79,7 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
     {
       num: '03',
       pillarKey: 'mrv',
-      tag: 'Satellite & SOC',
       title: 'Digital MRV & Climate Intelligence',
-      tagClass: 'bg-sky-50 text-sky-800 border-sky-200',
       bar: 'from-sky-500 to-cyan-500',
       description:
         'Developing digital Monitoring, Reporting and Verification (MRV) solutions to track agricultural practices, monitor field-level changes and support transparent environmental impact assessment.'
@@ -97,9 +87,7 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
     {
       num: '04',
       pillarKey: 'scope3',
-      tag: 'Verified Insetting',
       title: 'Agricultural Scope 3 Decarbonisation',
-      tagClass: 'bg-teal-50 text-teal-800 border-teal-200',
       bar: 'from-teal-500 to-emerald-500',
       description:
         'Working towards connecting agricultural supply chains, regenerative practices and corporate climate goals through nature-based interventions and measurable outcomes.'
@@ -457,10 +445,9 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
       <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 pt-10 pb-16 sm:pt-14 sm:pb-20 space-y-10">
         {/* Top Centered Architectural Statement */}
         <div className="max-w-4xl mx-auto text-center space-y-6">
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/95 border border-emerald-200/90 shadow-2xs text-xs font-bold text-emerald-800">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span>ENVIWRAP &bull; Nature-Based Carbon Solutions</span>
-          </div>
+          <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-emerald-700">
+            ENVIWRAP &bull; Nature-Based Carbon Solutions
+          </p>
 
           <h1 className="text-4xl sm:text-6xl lg:text-[64px] font-black text-slate-900 tracking-tight leading-[1.06]">
             Putting Carbon Back{' '}
@@ -591,7 +578,7 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
                 <div className="text-xs font-black text-amber-800">5 UN SDGs</div>
                 <div className="text-[11px] text-slate-500">2 &bull; 9 &bull; 12 &bull; 13 &bull; 15</div>
               </div>
-              <Target className="w-4 h-4 text-emerald-600 shrink-0" />
+              <Globe2 className="w-4 h-4 text-emerald-600 shrink-0" />
             </div>
           </div>
         </div>
@@ -604,9 +591,8 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
           <div className="lg:col-span-7 bg-white/95 backdrop-blur-md rounded-3xl border border-slate-200/90 p-8 sm:p-10 shadow-xs flex flex-col justify-between space-y-8">
             <div className="space-y-5">
               <div className="flex items-center justify-between flex-wrap gap-3">
-                <span className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-widest px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                  <Leaf className="w-3.5 h-3.5" />
-                  01 &bull; About Enviwrap
+                <span className="text-xs font-extrabold uppercase tracking-widest text-emerald-700">
+                  About Enviwrap
                 </span>
                 <span className="text-xs font-semibold text-slate-400">Coimbatore, Tamil Nadu</span>
               </div>
@@ -655,15 +641,12 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
                   alt="Scalable Circular Carbon Innovation"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-md border border-emerald-200 text-[10px] font-extrabold uppercase tracking-wider text-emerald-800 shadow-2xs">
-                  Our Mission
-                </span>
-                <span className="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-white/95 backdrop-blur-md border border-emerald-100 font-mono text-[10px] font-bold text-emerald-700">
-                  M—01
-                </span>
               </div>
 
-              <div className="space-y-2 px-1">
+              <div className="space-y-1.5 px-1">
+                <span className="block text-[11px] font-extrabold uppercase tracking-widest text-emerald-700">
+                  Our Mission
+                </span>
                 <h3 className="text-lg font-extrabold text-slate-900">Scalable Circular Carbon Innovation</h3>
                 <p className="text-sm text-slate-600 leading-relaxed">
                   To transform underutilised natural and agricultural resources into innovative, scalable carbon solutions that drive resource efficiency, environmental restoration and climate action.
@@ -679,15 +662,12 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
                   alt="Regenerative Low-Carbon Ecosystems"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-md border border-amber-200 text-[10px] font-extrabold uppercase tracking-wider text-amber-800 shadow-2xs">
-                  Our Vision
-                </span>
-                <span className="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-white/95 backdrop-blur-md border border-amber-100 font-mono text-[10px] font-bold text-amber-700">
-                  V—02
-                </span>
               </div>
 
-              <div className="space-y-2 px-1">
+              <div className="space-y-1.5 px-1">
+                <span className="block text-[11px] font-extrabold uppercase tracking-widest text-amber-800">
+                  Our Vision
+                </span>
                 <h3 className="text-lg font-extrabold text-slate-900">Regenerative Low-Carbon Ecosystems</h3>
                 <p className="text-sm text-slate-600 leading-relaxed">
                   To create a regenerative, low-carbon future where resources are valued, ecosystems are restored and technology accelerates a sustainable planet.
@@ -701,9 +681,9 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
       {/* 2. WHAT WE DO */}
       <section id="what-we-do" className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 py-14 space-y-8">
         <div className="text-center max-w-2xl mx-auto space-y-2">
-          <span className="inline-block text-[11px] font-extrabold uppercase tracking-widest px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+          <p className="text-xs font-extrabold uppercase tracking-widest text-emerald-700">
             What We Do
-          </span>
+          </p>
           <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
             Integrated Science, Circular Resources &amp; Digital Climate Intelligence
           </h2>
@@ -718,12 +698,7 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
               <div className={`h-1.5 w-full bg-gradient-to-r ${item.bar} rounded-full`} />
               <div className="flex items-start justify-between gap-4 pt-1">
                 <PillarLogoBadge pillar={item.pillarKey} />
-                <div className="flex items-center gap-2">
-                  <span className={`text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full border ${item.tagClass}`}>
-                    {item.tag}
-                  </span>
-                  <span className="font-mono text-xs font-bold text-slate-300">{item.num}</span>
-                </div>
+                <span className="font-mono text-xs font-bold text-slate-300">{item.num}</span>
               </div>
               <div className="space-y-2">
                 <h3 className="text-lg sm:text-xl font-black text-slate-900">{item.title}</h3>
@@ -737,9 +712,9 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
       {/* 3. OUR SOLUTIONS */}
       <section id="solutions" className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 py-14 space-y-8">
         <div className="text-center max-w-2xl mx-auto space-y-2">
-          <span className="inline-block text-[11px] font-extrabold uppercase tracking-widest px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+          <p className="text-xs font-extrabold uppercase tracking-widest text-emerald-700">
             Our Solutions
-          </span>
+          </p>
           <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
             Field Formulations Backed by Verifiable Digital Infrastructure
           </h2>
@@ -751,9 +726,6 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <PillarLogoBadge pillar="soil" />
-                <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
-                  Soil Formulation
-                </span>
               </div>
               <h3 className="text-2xl font-black text-slate-900">Carbon-Rich Liquid Solutions</h3>
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -776,9 +748,6 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <PillarLogoBadge pillar="mrv" />
-                <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
-                  Live Software Platform
-                </span>
               </div>
               <h3 className="text-2xl font-black text-slate-900">Digital MRV Platform</h3>
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -815,12 +784,8 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
           <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
             <div className="bg-white/95 backdrop-blur-md rounded-3xl border border-slate-200/90 p-7 shadow-sm space-y-5">
               <div className="space-y-2">
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                  <Target className="w-3.5 h-3.5" />
-                  How We Create Impact &bull; UN SDGs
-                </span>
                 <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-                  Scroll Through Our Circular Value Chain
+                  How We Create Impact
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                   Every step connects agricultural residue valorisation directly to verifiable Sustainable Development Goals.
@@ -833,7 +798,7 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
                   <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">
                     Active Stage in View
                   </span>
-                  <span className="font-mono text-xs font-black text-emerald-800 bg-white px-2.5 py-0.5 rounded-full border border-emerald-200">
+                  <span className="font-mono text-xs font-bold text-emerald-800">
                     Step {activeImpactStep.num} / 05
                   </span>
                 </div>
@@ -927,7 +892,7 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
                         {step.subtitle}
                       </span>
                     </div>
-                    <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
+                    <span className="text-[11px] font-bold text-slate-500">
                       {step.metric}
                     </span>
                   </div>
@@ -1034,9 +999,9 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
       {/* 6. OUR COMMITMENT */}
       <section className="relative z-10 max-w-5xl mx-auto px-4 sm:px-8 py-10">
         <div className="bg-gradient-to-br from-emerald-600 via-teal-600 to-emerald-700 text-white rounded-3xl p-8 sm:p-12 shadow-xl text-center space-y-5">
-          <span className="inline-block px-3.5 py-1 rounded-full bg-white/20 text-emerald-50 text-xs font-bold uppercase tracking-wider">
+          <p className="text-emerald-100 text-xs font-extrabold uppercase tracking-widest">
             Our Commitment
-          </span>
+          </p>
           <h2 className="text-2xl sm:text-4xl font-black tracking-tight">
             Nature&apos;s Resources. Climate&apos;s Solutions.
           </h2>
@@ -1060,9 +1025,9 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
       <section id="connect" className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 py-12">
         <div className="bg-white/95 rounded-3xl border border-slate-200/90 p-7 sm:p-10 shadow-xs grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-6 space-y-5">
-            <span className="inline-block text-[11px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+            <p className="text-xs font-extrabold uppercase tracking-widest text-emerald-700">
               Let&apos;s Connect
-            </span>
+            </p>
             <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
               Be Part of the Change.
             </h2>
