@@ -1169,20 +1169,26 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
                   <span className="font-bold text-slate-900">Coimbatore, Tamil Nadu, India</span>
                 </div>
               </div>
-              <div className="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
+              <a
+                href="mailto:enviwrap@gmail.com"
+                className="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 hover:bg-emerald-50/70 border border-slate-200/80 hover:border-emerald-200 transition-colors"
+              >
                 <Mail className="w-4 h-4 text-emerald-600 shrink-0" />
                 <div>
                   <span className="text-slate-400 block text-[10px] uppercase font-bold">Email</span>
-                  <span className="font-bold text-slate-900">contact@enviwrap.com</span>
+                  <span className="font-bold text-slate-900">enviwrap@gmail.com</span>
                 </div>
-              </div>
-              <div className="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
+              </a>
+              <a
+                href="tel:+916369067740"
+                className="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 hover:bg-emerald-50/70 border border-slate-200/80 hover:border-emerald-200 transition-colors"
+              >
                 <Phone className="w-4 h-4 text-emerald-600 shrink-0" />
                 <div>
                   <span className="text-slate-400 block text-[10px] uppercase font-bold">Phone</span>
-                  <span className="font-bold text-slate-900">+91 (Coimbatore Desk)</span>
+                  <span className="font-bold text-slate-900">+91 6369067740</span>
                 </div>
-              </div>
+              </a>
               <div className="flex flex-wrap items-center gap-2.5 pt-1">
                 <a
                   href="https://www.linkedin.com"
