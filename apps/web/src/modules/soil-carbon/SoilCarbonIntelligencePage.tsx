@@ -271,8 +271,8 @@ export const SoilCarbonIntelligencePage: React.FC<SoilCarbonIntelligencePageProp
                 <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900">
                   Soil Carbon Intelligence &amp; Agro-Telemetry
                 </h1>
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
-                  ISO 14064-2 Verified
+                <span className="text-xs font-bold text-emerald-700">
+                  &bull; ISO 14064-2 Verified
                 </span>
               </div>
               <p className="text-xs sm:text-sm text-slate-500 mt-1">
@@ -367,7 +367,7 @@ export const SoilCarbonIntelligencePage: React.FC<SoilCarbonIntelligencePageProp
             <div className="w-9 h-9 rounded-xl bg-amber-50 border border-amber-200/80 text-amber-600 flex items-center justify-center">
               <Thermometer className="w-4 h-4" />
             </div>
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+            <span className="text-[11px] font-bold text-emerald-700">
               Optimal Window
             </span>
           </div>
@@ -389,7 +389,7 @@ export const SoilCarbonIntelligencePage: React.FC<SoilCarbonIntelligencePageProp
             <div className="w-9 h-9 rounded-xl bg-sky-50 border border-sky-200/80 text-sky-600 flex items-center justify-center">
               <Wind className="w-4 h-4" />
             </div>
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-50 text-sky-700 border border-sky-200">
+            <span className="text-[11px] font-bold text-sky-700">
               Balanced
             </span>
           </div>
@@ -411,7 +411,7 @@ export const SoilCarbonIntelligencePage: React.FC<SoilCarbonIntelligencePageProp
             <div className="w-9 h-9 rounded-xl bg-teal-50 border border-teal-200/80 text-teal-600 flex items-center justify-center">
               <Droplets className="w-4 h-4" />
             </div>
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-teal-50 text-teal-700 border border-teal-200">
+            <span className="text-[11px] font-bold text-teal-700">
               Low Risk
             </span>
           </div>
@@ -433,7 +433,7 @@ export const SoilCarbonIntelligencePage: React.FC<SoilCarbonIntelligencePageProp
             <div className="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200/80 text-emerald-600 flex items-center justify-center">
               <Sun className="w-4 h-4" />
             </div>
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200">
+            <span className="text-[11px] font-bold text-amber-700">
               Flowering
             </span>
           </div>
@@ -465,7 +465,7 @@ export const SoilCarbonIntelligencePage: React.FC<SoilCarbonIntelligencePageProp
                 <h2 className="text-base sm:text-lg font-black text-slate-900">
                   Real-Time Soil Carbon &amp; Sensor Telemetry Graph
                 </h2>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-700">
                   <span className={`w-1.5 h-1.5 rounded-full ${isLiveFeed ? 'bg-emerald-500 animate-ping' : 'bg-slate-400'}`} />
                   {isLiveFeed ? 'Live Feed Active' : 'Paused'}
                 </span>
@@ -600,7 +600,7 @@ export const SoilCarbonIntelligencePage: React.FC<SoilCarbonIntelligencePageProp
                     <span className="text-[11px] text-slate-500">10m Copernicus Surface Calibration</span>
                   </div>
                 </div>
-                <span className="text-[11px] font-bold text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full border border-emerald-200">
+                <span className="text-[11px] font-bold text-emerald-700">
                   Clear Pass Verified
                 </span>
               </div>
@@ -764,7 +764,7 @@ export const SoilCarbonIntelligencePage: React.FC<SoilCarbonIntelligencePageProp
                 </div>
               </div>
             </div>
-            <span className="px-3 py-1 rounded-full text-[11px] font-bold bg-white text-emerald-800 border border-emerald-200 self-start sm:self-center">
+            <span className="text-xs font-bold text-emerald-700 self-start sm:self-center">
               NABL Certified
             </span>
           </div>
@@ -805,7 +805,7 @@ export const SoilCarbonIntelligencePage: React.FC<SoilCarbonIntelligencePageProp
               <span className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-800 flex items-center gap-1.5">
                 <Award className="w-4 h-4 text-amber-500" /> Certified Scope 3 Asset Value
               </span>
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-200">
+              <span className="text-[11px] font-bold text-amber-700">
                 Verra VM0042
               </span>
             </div>
@@ -872,7 +872,7 @@ export const SoilCarbonIntelligencePage: React.FC<SoilCarbonIntelligencePageProp
               <span className="text-xs font-extrabold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
                 <AlertCircle className="w-4 h-4 text-emerald-600" /> Field Protection &amp; Risk Watch
               </span>
-              <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+              <span className="text-[11px] font-bold text-emerald-700">
                 Active Monitoring
               </span>
             </div>
@@ -897,7 +897,7 @@ export const SoilCarbonIntelligencePage: React.FC<SoilCarbonIntelligencePageProp
                 <div key={alert.id} className="p-3.5 rounded-2xl bg-slate-50/80 border border-slate-200/70 space-y-1">
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-xs text-slate-900">{alert.threat}</span>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                    <span className="text-[10px] font-bold text-emerald-700">
                       {alert.riskLevel.replace('_', ' ')} ({alert.probabilityPct}%)
                     </span>
                   </div>

@@ -115,10 +115,9 @@ export const BiomassInfographicsPage: React.FC<BiomassInfographicsPageProps> = (
                   alt="ENVIWRAP Logo"
                   className="h-12 w-12 rounded-2xl object-contain bg-white p-1 border border-amber-200/80 shadow-2xs"
                 />
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 text-amber-800 border border-amber-500/20 text-xs font-bold">
-                  <Truck className="w-4 h-4 text-amber-600" />
-                  <span>Agricultural Residue Sourcing & Circular Bioeconomy</span>
-                </div>
+                <span className="text-xs font-extrabold uppercase tracking-widest text-amber-800">
+                  Agricultural Residue Sourcing &amp; Circular Bioeconomy
+                </span>
               </div>
 
               <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
@@ -182,9 +181,9 @@ export const BiomassInfographicsPage: React.FC<BiomassInfographicsPageProps> = (
       {/* 5-STAGE SUPPLY CHAIN INFOGRAPHIC JOURNEY */}
       <section className="relative z-10 pt-12 px-6 sm:px-12 max-w-7xl mx-auto space-y-6">
         <div className="text-center space-y-3 max-w-2xl mx-auto">
-          <span className="text-xs font-bold text-amber-800 uppercase tracking-widest bg-amber-500/10 px-3.5 py-1 rounded-full border border-amber-500/20">
+          <p className="text-xs font-bold text-amber-800 uppercase tracking-widest">
             End-to-End Circular Supply Chain Flow
-          </span>
+          </p>
           <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
             The Industrial Biomass Journey: Farm Gate to Green Boiler
           </h2>
@@ -306,7 +305,7 @@ export const BiomassInfographicsPage: React.FC<BiomassInfographicsPageProps> = (
                     <p className="text-xs text-slate-500">Agricultural Cotton Stalk & Paddy Straw Biomass</p>
                   </div>
                 </div>
-                <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">
+                <span className="text-xs font-bold text-emerald-700">
                   Clean Biogenic
                 </span>
               </div>

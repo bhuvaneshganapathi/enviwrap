@@ -44,11 +44,11 @@ export const Scope3CarbonView: React.FC<Scope3CarbonViewProps> = ({
                 <h1 className="text-xl font-black text-slate-900 tracking-tight">
                   Scope 3 Carbon Decarbonization & Insetting Desk
                 </h1>
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
-                  IPCC Tier 2 Engine
+                <span className="text-[11px] font-bold text-emerald-700">
+                  &bull; IPCC Tier 2 Engine
                 </span>
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-300">
-                  ISO 14064-2
+                <span className="text-[11px] font-bold text-amber-700">
+                  &bull; ISO 14064-2
                 </span>
               </div>
               <p className="text-xs text-slate-500 mt-0.5">

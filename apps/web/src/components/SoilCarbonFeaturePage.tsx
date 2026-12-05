@@ -109,10 +109,9 @@ export const SoilCarbonFeaturePage: React.FC<SoilCarbonFeaturePageProps> = ({
           <div className="absolute -top-24 -right-24 w-80 h-80 bg-emerald-100/50 rounded-full blur-3xl pointer-events-none" />
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             <div className="lg:col-span-7 space-y-5">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">
-                <Sprout className="w-4 h-4 text-emerald-600" />
-                <span>Enterprise Soil Carbon &amp; Agro-Climate Intelligence</span>
-              </div>
+              <p className="text-xs font-extrabold uppercase tracking-widest text-emerald-700">
+                Enterprise Soil Carbon &amp; Agro-Climate Intelligence
+              </p>
 
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-[1.14]">
                 Precision Soil Carbon Verification Meets{' '}
@@ -169,9 +168,9 @@ export const SoilCarbonFeaturePage: React.FC<SoilCarbonFeaturePageProps> = ({
         {/* 4 Core Capabilities Grid */}
         <section className="space-y-6">
           <div className="text-center max-w-2xl mx-auto space-y-2">
-            <span className="text-[11px] font-extrabold text-emerald-700 uppercase tracking-widest bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+            <p className="text-xs font-extrabold text-emerald-700 uppercase tracking-widest">
               Platform Capabilities
-            </span>
+            </p>
             <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
               What The Soil Carbon &amp; Agro-Climate Module Delivers
             </h2>
@@ -189,7 +188,7 @@ export const SoilCarbonFeaturePage: React.FC<SoilCarbonFeaturePageProps> = ({
                     <div className={`w-11 h-11 rounded-2xl border flex items-center justify-center ${item.accentBg}`}>
                       <Icon className="w-5 h-5" />
                     </div>
-                    <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-slate-50 text-slate-700 border border-slate-200">
+                    <span className="text-[11px] font-bold text-slate-500">
                       {item.badge}
                     </span>
                   </div>
@@ -210,7 +209,7 @@ export const SoilCarbonFeaturePage: React.FC<SoilCarbonFeaturePageProps> = ({
                 Actionable insights delivered inside authorized FPO, Agronomist &amp; Lab Specialist logins
               </p>
             </div>
-            <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200 self-start">
+            <span className="text-xs font-bold text-emerald-700 self-start">
               Automated Daily Alerts
             </span>
           </div>
@@ -260,7 +259,7 @@ export const SoilCarbonFeaturePage: React.FC<SoilCarbonFeaturePageProps> = ({
             >
               <div className="flex items-center justify-between">
                 <h3 className="text-lg font-black text-slate-900">{group.audience}</h3>
-                <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">
+                <span className="text-[11px] font-bold text-emerald-700">
                   {group.badge}
                 </span>
               </div>

@@ -114,9 +114,10 @@ export const RoleDashboard: React.FC<RoleDashboardProps> = ({
               alt="ENVIWRAP Logo"
               className="h-10 w-10 rounded-xl object-contain bg-white p-0.5 border border-slate-200/80 shadow-2xs shrink-0"
             />
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-700">
               {permissions.roleTitle}
             </span>
+            <span className="text-slate-300">&bull;</span>
             <span className="text-xs text-slate-400 font-medium">Tenant: {currentUser.orgName}</span>
           </div>
           <h1 className="text-2xl font-black text-slate-900 tracking-tight">
@@ -410,7 +411,7 @@ export const RoleDashboard: React.FC<RoleDashboardProps> = ({
                   <h3 className="font-extrabold text-slate-900 text-sm">Abatement by Practice</h3>
                   <p className="text-[11px] text-slate-400">GHG Protocol Land Sector Breakdown</p>
                 </div>
-                <span className="text-[11px] font-bold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+                <span className="text-[11px] font-bold text-emerald-700">
                   Total: 124.4 tCO₂e
                 </span>
               </div>

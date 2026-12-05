@@ -213,7 +213,6 @@ export const FeatureDetailView: React.FC<FeatureDetailViewProps> = ({
   };
 
   const currentFeature = featuresData[featureId] || featuresData['patta-chitta-gis'];
-  const FeatureIcon = currentFeature.icon;
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-slate-900 font-sans selection:bg-emerald-500 selection:text-white antialiased pb-32 relative overflow-x-clip">
@@ -242,8 +241,8 @@ export const FeatureDetailView: React.FC<FeatureDetailViewProps> = ({
             <span className="font-extrabold text-base tracking-tight text-slate-900 hidden md:inline">
               ENVIWRAP
             </span>
-            <span className="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-800 border border-emerald-500/20">
-              {currentFeature.category}
+            <span className="text-xs font-bold text-emerald-700">
+              &bull; {currentFeature.category}
             </span>
           </div>
         </div>
@@ -289,10 +288,9 @@ export const FeatureDetailView: React.FC<FeatureDetailViewProps> = ({
           <div className="bg-white/70 backdrop-blur-xl rounded-3xl p-8 sm:p-14 border border-white/80 shadow-[0_8px_32px_0_rgba(15,23,42,0.06)] relative overflow-hidden">
             <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-10">
               <div className="space-y-6 max-w-3xl">
-                <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-emerald-500/10 text-emerald-800 border border-emerald-500/20 text-xs font-bold">
-                  <FeatureIcon className="w-4 h-4 text-emerald-600" />
-                  <span>{currentFeature.badge}</span>
-                </div>
+                <p className="text-xs font-extrabold uppercase tracking-widest text-emerald-700">
+                  {currentFeature.badge}
+                </p>
 
                 <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
                   {currentFeature.title}

@@ -555,8 +555,8 @@ export const FeatureTutorialView: React.FC<FeatureTutorialViewProps> = ({
               <span className="font-extrabold text-sm sm:text-base tracking-tight text-slate-900 truncate">
                 {currentFeature.title}
               </span>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 uppercase tracking-wider hidden sm:inline">
-                Tutorial & Guide
+              <span className="text-[10px] font-bold text-emerald-700 uppercase tracking-wider hidden sm:inline">
+                &bull; Tutorial &amp; Guide
               </span>
             </div>
             <p className="text-[10px] text-slate-500 font-medium hidden sm:block">Step-by-step interactive application walkthrough</p>
@@ -590,14 +590,16 @@ export const FeatureTutorialView: React.FC<FeatureTutorialViewProps> = ({
         <div className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
           <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
             <div className="space-y-3 max-w-3xl">
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+              <div className="flex items-center gap-3 flex-wrap text-xs font-bold">
+                <span className="text-emerald-700">
                   {currentFeature.badge}
                 </span>
-                <span className="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200">
+                <span className="text-slate-300">&bull;</span>
+                <span className="text-slate-500">
                   {currentFeature.category}
                 </span>
-                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 flex items-center gap-1 border border-emerald-200">
+                <span className="text-slate-300">&bull;</span>
+                <span className="text-emerald-700 flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                   Live in Application
                 </span>
@@ -660,9 +662,9 @@ export const FeatureTutorialView: React.FC<FeatureTutorialViewProps> = ({
       <section className="py-6 px-4 sm:px-8 max-w-7xl mx-auto space-y-6">
         <div className="flex items-center justify-between border-b border-slate-200 pb-3">
           <div>
-            <span className="text-xs font-bold text-emerald-700 uppercase tracking-widest bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200/60">
+            <p className="text-xs font-bold text-emerald-700 uppercase tracking-widest">
               Interactive Application Tutorial
-            </span>
+            </p>
             <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">
               How To Use This Feature in ENVIWRAP (5 Steps)
             </h2>

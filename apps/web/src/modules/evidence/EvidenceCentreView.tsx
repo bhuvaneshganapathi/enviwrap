@@ -397,8 +397,8 @@ export const EvidenceCentreView: React.FC<EvidenceCentreViewProps> = ({
             <h2 className="text-xl font-extrabold text-slate-900 tracking-tight">
               Audit Document &amp; Compliance Registry
             </h2>
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-              ISO 14064-2 &bull; SHA-256 Indexed
+            <span className="text-xs font-bold text-emerald-700">
+              &bull; ISO 14064-2 &bull; SHA-256 Indexed
             </span>
           </div>
           <p className="text-xs text-slate-500 max-w-2xl">

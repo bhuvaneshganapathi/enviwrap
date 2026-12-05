@@ -17,8 +17,8 @@ export const DairyView: React.FC<DairyViewProps> = ({ digesters, permissions, on
         <div>
           <div className="flex items-center gap-2">
             <h2 className="text-xl font-bold text-slate-900">Dairy Manure & Anaerobic Biogas Operations</h2>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-              IPCC Manure Methane Method
+            <span className="text-xs font-bold text-emerald-700">
+              &bull; IPCC Manure Methane Method
             </span>
           </div>
           <p className="text-sm text-slate-500 mt-1">

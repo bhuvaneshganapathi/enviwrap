@@ -96,10 +96,9 @@ export const Scope3InfographicsPage: React.FC<Scope3InfographicsPageProps> = ({
                   alt="ENVIWRAP Logo"
                   className="h-12 w-12 rounded-2xl object-contain bg-white p-1 border border-emerald-200/80 shadow-2xs"
                 />
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 text-emerald-800 border border-emerald-500/20 text-xs font-bold">
-                  <TrendingDown className="w-4 h-4 text-emerald-600" />
-                  <span>Verra VM0042 &bull; IPCC Tier 2 &bull; ISO 14064-2 Insetting</span>
-                </div>
+                <span className="text-xs font-extrabold uppercase tracking-widest text-emerald-700">
+                  Verra VM0042 &bull; IPCC Tier 2 &bull; ISO 14064-2 Insetting
+                </span>
               </div>
 
               <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
@@ -163,9 +162,9 @@ export const Scope3InfographicsPage: React.FC<Scope3InfographicsPageProps> = ({
       {/* 5-STAGE INSETTING INFOGRAPHIC JOURNEY */}
       <section className="relative z-10 pt-12 px-6 sm:px-12 max-w-7xl mx-auto space-y-6">
         <div className="text-center space-y-3 max-w-2xl mx-auto">
-          <span className="text-xs font-bold text-emerald-800 uppercase tracking-widest bg-emerald-500/10 px-3.5 py-1 rounded-full border border-emerald-500/20">
+          <p className="text-xs font-bold text-emerald-700 uppercase tracking-widest">
             Cryptographic Assurance Journey
-          </span>
+          </p>
           <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
             Supply Chain Carbon Lifecycle &amp; Verification Registry
           </h2>

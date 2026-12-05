@@ -161,10 +161,10 @@ export const SocView: React.FC<SocViewProps> = ({
             <h2 className="text-xl font-black text-slate-900 tracking-tight">
               Soil Organic Carbon (SOC) Core Registry &amp; Live Dashboard
             </h2>
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
-              Verra VM0042 Compliant
+            <span className="text-[11px] font-bold text-emerald-700">
+              &bull; Verra VM0042 Compliant
             </span>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-50 text-sky-800 border border-sky-200">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-sky-700">
               <span className={`w-2 h-2 rounded-full ${isLiveStream ? 'bg-emerald-500 animate-ping' : 'bg-slate-400'}`} />
               {isLiveStream ? 'Live Telemetry Stream' : 'Stream Paused'}
             </span>
@@ -266,7 +266,7 @@ export const SocView: React.FC<SocViewProps> = ({
                 <p className="text-[11px] text-slate-500">Live 0–15 cm vs. 15–30 cm carbon sensor &amp; moisture telemetry</p>
               </div>
             </div>
-            <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200 self-start">
+            <span className="text-[11px] font-bold text-emerald-700 self-start">
               Auto-Sync: 3.5s
             </span>
           </div>
@@ -445,7 +445,7 @@ export const SocView: React.FC<SocViewProps> = ({
                     {sample.labResult?.bulkDensityGcm3 ? `${sample.labResult.bulkDensityGcm3} g/cm³` : '—'}
                   </td>
                   <td className="px-5 py-3.5">
-                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                    <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700">
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> {sample.status}
                     </span>
                   </td>

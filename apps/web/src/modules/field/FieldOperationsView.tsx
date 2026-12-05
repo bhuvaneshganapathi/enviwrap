@@ -98,8 +98,8 @@ export const FieldOperationsView: React.FC<FieldOperationsViewProps> = ({
         <div>
           <div className="flex items-center gap-2">
             <h2 className="text-xl font-bold text-slate-900">Farmer & Field Operations Hub</h2>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-              Field Officer & FPO Desk
+            <span className="text-xs font-bold text-emerald-700">
+              &bull; Field Officer & FPO Desk
             </span>
           </div>
           <p className="text-sm text-slate-500 mt-1">

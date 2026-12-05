@@ -190,11 +190,9 @@ export const HomePage: React.FC<HomePageProps> = ({
 
       {/* 2. HERO GLASSMORPHIC SECTION */}
       <section className="relative z-10 pt-12 pb-16 sm:pt-20 sm:pb-24 px-4 sm:px-8 max-w-7xl mx-auto text-center space-y-8">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-emerald-200/80 text-emerald-800 text-xs font-bold shadow-xs">
-          <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-          <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
-          <span>ISO 14064-2 & Verra VM0042 Aligned Digital MRV Engine</span>
-        </div>
+        <p className="text-xs font-extrabold uppercase tracking-widest text-emerald-700">
+          ISO 14064-2 &amp; Verra VM0042 Aligned Digital MRV Engine
+        </p>
 
         <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight max-w-4xl mx-auto leading-[1.15]">
           Verifiable Scope 3 <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-700">Carbon Reductions</span> & Agricultural <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-600 to-emerald-600">Biomass Supply</span>
@@ -266,9 +264,9 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* 3. FOUR CORE FEATURES SECTION */}
       <section id="features" className="relative z-10 py-16 px-4 sm:px-8 max-w-7xl mx-auto space-y-12">
         <div className="text-center space-y-3">
-          <span className="text-xs font-bold text-emerald-800 uppercase tracking-widest bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20 backdrop-blur-md">
+          <p className="text-xs font-bold text-emerald-700 uppercase tracking-widest">
             Architectural Pillars
-          </span>
+          </p>
           <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
             The Four Core Features of ENVIWRAP MRV
           </h2>
@@ -287,12 +285,12 @@ export const HomePage: React.FC<HomePageProps> = ({
                 className={`bg-white/70 backdrop-blur-xl rounded-3xl p-6 sm:p-8 border border-white/80 shadow-[0_8px_32px_0_rgba(15,23,42,0.06)] space-y-5 transition-all duration-300 ${feature.borderColor} hover:shadow-xl hover:-translate-y-1 relative group overflow-hidden flex flex-col justify-between`}
               >
                 <div className="space-y-4">
-                  {/* Card Top Pill & Icon */}
+                  {/* Card Top Index & Icon */}
                   <div className="flex items-center justify-between">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">
-                      <span className="text-emerald-700 font-black">{idx + 1}.</span>
-                      <span>{feature.badge}</span>
-                    </div>
+                    <span className="text-xs font-extrabold text-slate-500 uppercase tracking-wider">
+                      <span className="text-emerald-700 font-black mr-1.5">{idx + 1}.</span>
+                      {feature.badge}
+                    </span>
                     <div className="w-10 h-10 rounded-2xl bg-white/80 border border-slate-200/60 shadow-xs flex items-center justify-center text-emerald-700 group-hover:scale-110 transition-transform">
                       <Icon className="w-5 h-5" />
                     </div>
@@ -341,9 +339,9 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* 4. OPERATIONAL BIOMASS & CARBON METRICS DEEP-DIVE CARDS */}
       <section id="metrics" className="relative z-10 py-16 px-4 sm:px-8 max-w-7xl mx-auto space-y-12">
         <div className="text-center space-y-3">
-          <span className="text-xs font-bold text-emerald-800 uppercase tracking-widest bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20 backdrop-blur-md">
+          <p className="text-xs font-bold text-emerald-700 uppercase tracking-widest">
             Real-Time Industrial Telemetry
-          </span>
+          </p>
           <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
             Operational Biomass &amp; Carbon Credit Metrics
           </h2>
@@ -366,7 +364,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     <p className="text-xs text-slate-500">Agricultural residue sourcing &amp; zero-burning mitigation</p>
                   </div>
                 </div>
-                <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+                <span className="text-[11px] font-bold text-amber-700">
                   Supply Active
                 </span>
               </div>
@@ -433,7 +431,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     <p className="text-xs text-slate-500">Verra VM0042 &amp; IPCC Tier 2 verified emission reductions</p>
                   </div>
                 </div>
-                <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+                <span className="text-[11px] font-bold text-emerald-700">
                   Audited Scope 3
                 </span>
               </div>
@@ -492,10 +490,11 @@ export const HomePage: React.FC<HomePageProps> = ({
               <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
                 <div className="space-y-3 max-w-2xl">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
+                    <span className="text-[11px] font-bold uppercase tracking-widest text-emerald-700">
                       Enterprise Agro-Climate &amp; Soil Carbon Intelligence
                     </span>
-                    <span className="text-[10px] font-semibold text-teal-700">
+                    <span className="text-slate-300">&bull;</span>
+                    <span className="text-[11px] font-semibold text-teal-700">
                       Feature &amp; Value Overview
                     </span>
                   </div>
@@ -529,9 +528,9 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* 5. ENTERPRISE ASSURANCE & GOVERNANCE LIFECYCLE */}
       <section id="workflow" className="relative z-10 py-16 px-4 sm:px-8 max-w-7xl mx-auto space-y-12 bg-white/70 backdrop-blur-xl rounded-3xl border border-white/80 p-8 sm:p-12 shadow-[0_8px_32px_0_rgba(15,23,42,0.06)]">
         <div className="text-center space-y-2">
-          <span className="text-xs font-bold text-emerald-800 uppercase tracking-widest bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20 backdrop-blur-md">
+          <p className="text-xs font-bold text-emerald-700 uppercase tracking-widest">
             End-to-End Governance
-          </span>
+          </p>
           <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
             Enterprise Assurance &amp; Registry Lifecycle
           </h2>
@@ -586,9 +585,9 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* 6. CALL TO ACTION ENTERPRISE ACCESS */}
       <section className="relative z-10 py-20 px-4 sm:px-8 max-w-5xl mx-auto text-center">
         <div className="bg-gradient-to-br from-emerald-600 via-teal-600 to-emerald-700 text-white rounded-3xl p-10 sm:p-14 shadow-2xl border border-emerald-400/30 space-y-6 backdrop-blur-xl">
-          <span className="px-3.5 py-1 rounded-full bg-white/20 text-emerald-100 text-xs font-bold uppercase tracking-wider backdrop-blur-xs">
+          <p className="text-emerald-100 text-xs font-extrabold uppercase tracking-wider">
             Ready To Decarbonize Your Agricultural Supply Chain?
-          </span>
+          </p>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
             Access The ENVIWRAP Enterprise MRV Platform
           </h2>

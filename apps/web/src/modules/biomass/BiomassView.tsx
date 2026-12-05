@@ -41,11 +41,11 @@ export const BiomassView: React.FC<BiomassViewProps> = ({
                 <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
                   Biomass Supply Chain &amp; Feedstock Inventory
                 </h1>
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200">
-                  Coimbatore Sourcing Hub
+                <span className="text-xs font-bold text-amber-700">
+                  &bull; Coimbatore Sourcing Hub
                 </span>
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
-                  Kongu Biofuels SIPCOT
+                <span className="text-xs font-bold text-emerald-700">
+                  &bull; Kongu Biofuels SIPCOT
                 </span>
               </div>
               <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-3xl leading-relaxed">

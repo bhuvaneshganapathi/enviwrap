@@ -437,8 +437,8 @@ export const FarmerWorkspace: React.FC<FarmerWorkspaceProps> = ({
               <span className="font-extrabold text-base tracking-tight text-slate-900">
                 ENVIWRAP
               </span>
-              <span className="bg-emerald-50 text-emerald-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-emerald-200 uppercase">
-                Farmer Portal
+              <span className="text-[10px] font-bold text-emerald-700 uppercase tracking-wider">
+                &bull; Farmer Portal
               </span>
             </div>
             <span className="text-[11px] text-slate-500 font-medium hidden sm:block">
@@ -935,8 +935,8 @@ export const FarmerWorkspace: React.FC<FarmerWorkspaceProps> = ({
             <div className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 shadow-xs space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
                 <div>
-                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200/60">
-                    Scope 3 Insetting & Agro-Biomass Payouts
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-700">
+                    Scope 3 Insetting &amp; Agro-Biomass Payouts
                   </span>
                   <h3 className="text-2xl font-extrabold text-slate-900 mt-2">
                     Farmer Carbon & Bioenergy Revenue Desk

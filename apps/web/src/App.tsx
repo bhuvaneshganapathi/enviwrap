@@ -1389,7 +1389,7 @@ export function App() {
                   {currentGroupMeta?.title}
                 </span>
                 <span className="text-slate-300 hidden sm:inline">/</span>
-                <span className="text-emerald-800 font-bold truncate bg-emerald-50 border border-emerald-200/80 px-3 py-1 rounded-full text-xs">
+                <span className="text-slate-900 font-bold truncate text-xs">
                   {currentTab?.label}
                 </span>
               </nav>

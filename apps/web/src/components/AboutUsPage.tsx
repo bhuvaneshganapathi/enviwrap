@@ -5,15 +5,12 @@ import {
   ShieldCheck,
   Award,
   ArrowRight,
-  Building2,
   MapPin,
   CheckCircle2,
-  Globe2,
   TrendingDown,
   Truck,
   Satellite,
-  TestTube,
-  Sparkles
+  TestTube
 } from 'lucide-react';
 
 interface AboutUsPageProps {
@@ -84,10 +81,9 @@ export const AboutUsPage: React.FC<AboutUsPageProps> = ({
             className="h-20 w-auto object-contain bg-white/90 px-4 py-2 rounded-2xl border border-slate-200/80 shadow-xs"
           />
         </div>
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200/80 shadow-xs">
-          <Building2 className="w-3.5 h-3.5 text-emerald-600" />
-          <span>Headquartered in Coimbatore, Tamil Nadu • Sourcing Hub: Annur & Perundurai</span>
-        </div>
+        <p className="text-xs font-bold text-emerald-700 uppercase tracking-widest">
+          Headquartered in Coimbatore, Tamil Nadu &bull; Sourcing Hub: Annur &amp; Perundurai
+        </p>
 
         <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight max-w-4xl mx-auto leading-tight">
           Pioneering Audited <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-700">Ground-Truth & Satellite</span> Environmental Intelligence
@@ -129,9 +125,9 @@ export const AboutUsPage: React.FC<AboutUsPageProps> = ({
       <section className="relative z-10 py-12 px-4 sm:px-8 max-w-7xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="bg-gradient-to-br from-emerald-600 via-teal-600 to-emerald-700 text-white rounded-3xl p-8 sm:p-10 border border-emerald-400/30 shadow-xl space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-emerald-50 border border-white/25 text-xs font-bold">
-              <Sparkles className="w-3.5 h-3.5" /> Our Mission
-            </div>
+            <p className="text-emerald-100 text-xs font-extrabold uppercase tracking-widest">
+              Our Mission
+            </p>
             <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
               Democratizing Carbon Capital for Smallholder Farmers
             </h2>
@@ -141,9 +137,9 @@ export const AboutUsPage: React.FC<AboutUsPageProps> = ({
           </div>
 
           <div className="bg-white/80 backdrop-blur-xl rounded-3xl p-8 sm:p-10 border border-slate-200/80 shadow-sm space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold">
-              <Globe2 className="w-3.5 h-3.5 text-amber-600" /> Our Vision
-            </div>
+            <p className="text-amber-800 text-xs font-extrabold uppercase tracking-widest">
+              Our Vision
+            </p>
             <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900">
               India's Benchmark Environmental Intelligence Registry
             </h2>
@@ -157,9 +153,9 @@ export const AboutUsPage: React.FC<AboutUsPageProps> = ({
       {/* 4. The 4 Scientific MRV Pillars */}
       <section className="relative z-10 py-12 px-4 sm:px-8 max-w-7xl mx-auto space-y-8">
         <div className="text-center max-w-2xl mx-auto space-y-2">
-          <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+          <p className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-700">
             Methodological Rigor
-          </span>
+          </p>
           <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
             Our 4-Pillar Digital MRV Stack
           </h2>
@@ -180,7 +176,7 @@ export const AboutUsPage: React.FC<AboutUsPageProps> = ({
                   <div className="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-800 flex items-center justify-center border border-emerald-200/60 shadow-xs">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200 font-mono">
+                  <span className="text-[11px] font-bold text-slate-500 font-mono">
                     {p.badge}
                   </span>
                 </div>

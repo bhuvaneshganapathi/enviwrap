@@ -68,7 +68,7 @@ export const CorporateDashboard: React.FC<CorporateDashboardProps> = ({
         <div>
           <div className="flex items-center gap-2.5">
             <h1 className="text-2xl font-bold text-slate-900">Programme Climate Impact & ESG Overview</h1>
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+            <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700">
               <ShieldCheck className="w-3.5 h-3.5" /> Audited Scope 3
             </span>
           </div>
