@@ -126,7 +126,7 @@ app.use((err: any, req: express.Request, res: express.Response, next: express.Ne
 
 export { app };
 
-if (process.env.NODE_ENV?.trim() !== 'test') {
+if (!process.env.VERCEL && process.env.NODE_ENV?.trim() !== 'test') {
   app.listen(ENV.PORT, () => {
     console.log(`🚀 ENVIWRAP API Service running on http://localhost:${ENV.PORT}`);
   });

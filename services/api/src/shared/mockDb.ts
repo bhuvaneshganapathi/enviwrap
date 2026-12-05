@@ -29,6 +29,27 @@ import {
 } from '@enviwrap/shared-types';
 
 function getDbFilePath(): string {
+  if (process.env.VERCEL) {
+    const tmpPath = '/tmp/enviwrap-enterprise.db.json';
+    if (!fs.existsSync(tmpPath)) {
+      const seedCandidates = [
+        path.resolve(process.cwd(), 'database/enviwrap-enterprise.db.json'),
+        path.resolve(__dirname, '../../../../database/enviwrap-enterprise.db.json')
+      ];
+      for (const seed of seedCandidates) {
+        if (fs.existsSync(seed)) {
+          try {
+            fs.copyFileSync(seed, tmpPath);
+            return tmpPath;
+          } catch {
+            return seed;
+          }
+        }
+      }
+    }
+    return tmpPath;
+  }
+
   const candidates = [
     path.resolve(process.cwd(), 'database/enviwrap-enterprise.db.json'),
     path.resolve(process.cwd(), '../database/enviwrap-enterprise.db.json'),

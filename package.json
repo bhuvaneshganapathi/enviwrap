@@ -4,15 +4,15 @@
   "private": true,
   "description": "Enterprise Environmental Intelligence, Agricultural MRV, and Supply Chain Management Platform",
   "workspaces": [
+    "packages/*",
     "apps/*",
-    "services/*",
-    "packages/*"
+    "services/*"
   ],
   "scripts": {
     "dev": "npm run dev --workspace=@enviwrap/web & npm run dev --workspace=@enviwrap/api",
     "dev:web": "npm run dev --workspace=@enviwrap/web",
     "dev:api": "npm run dev --workspace=@enviwrap/api",
-    "build": "npm run build --workspaces",
+    "build": "npm run build --workspace=@enviwrap/shared-types && npm run build --workspace=@enviwrap/validation && npm run build --workspace=@enviwrap/web && npm run build --workspace=@enviwrap/api",
     "test": "npm run test --workspaces"
   },
   "keywords": [

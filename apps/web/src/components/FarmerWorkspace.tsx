@@ -320,7 +320,7 @@ export const FarmerWorkspace: React.FC<FarmerWorkspaceProps> = ({
       const token = localStorage.getItem('enviwrap_token') || '';
       const authHeader: Record<string, string> = token ? { Authorization: `Bearer ${token}` } : {};
 
-      const res = await fetch(`http://localhost:4000/api/remote-sensing/comparison/${selectedPlot?.id || 'plot-001'}`, {
+      const res = await fetch(`/api/remote-sensing/comparison/${selectedPlot?.id || 'plot-001'}`, {
         headers: authHeader
       });
       if (res.ok) {
@@ -330,7 +330,7 @@ export const FarmerWorkspace: React.FC<FarmerWorkspaceProps> = ({
         }
       }
 
-      const repRes = await fetch(`http://localhost:4000/api/remote-sensing/land-reports?plotId=${selectedPlot?.id || 'plot-001'}`, {
+      const repRes = await fetch(`/api/remote-sensing/land-reports?plotId=${selectedPlot?.id || 'plot-001'}`, {
         headers: authHeader
       });
       if (repRes.ok) {
@@ -352,7 +352,7 @@ export const FarmerWorkspace: React.FC<FarmerWorkspaceProps> = ({
   const handleSaveManualPlot = async (newPlotData: any) => {
     try {
       const token = localStorage.getItem('enviwrap_token') || '';
-      const res = await fetch('http://localhost:4000/api/plots', {
+      const res = await fetch('/api/plots', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -382,7 +382,7 @@ export const FarmerWorkspace: React.FC<FarmerWorkspaceProps> = ({
   const handleSubmitLandTest = async (payload: any) => {
     try {
       const token = localStorage.getItem('enviwrap_token') || '';
-      const res = await fetch('http://localhost:4000/api/remote-sensing/land-reports', {
+      const res = await fetch('/api/remote-sensing/land-reports', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
