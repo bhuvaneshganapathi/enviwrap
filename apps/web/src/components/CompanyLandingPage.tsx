@@ -6,14 +6,11 @@ import {
   SdgLogoChip,
   SdgOfficialTile
 } from './ui/SdgIcons.js';
+import { PillarKey, PillarLogoBadge } from './ui/PillarEmblems.js';
 import {
   ArrowRight,
   Sprout,
-  Recycle,
   Satellite,
-  TrendingDown,
-  Droplets,
-  Layers,
   Award,
   CheckCircle2,
   MapPin,
@@ -58,39 +55,51 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
   // Simple category filter for Chronological Achievements Timeline
   const [achievementFilter, setAchievementFilter] = useState<'ALL' | 'AWARDS' | 'GRANTS' | 'IP'>('ALL');
 
-  const pillars = [
+  const pillars: Array<{
+    num: string;
+    pillarKey: PillarKey;
+    tag: string;
+    title: string;
+    tagClass: string;
+    bar: string;
+    description: string;
+  }> = [
     {
       num: '01',
+      pillarKey: 'soil',
+      tag: 'Soil Vitality',
       title: 'Nature-Based Soil Solutions',
-      icon: Droplets,
-      accent: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+      tagClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
       bar: 'from-emerald-500 to-teal-500',
       description:
         'Developing carbon-rich liquid formulations and soil regeneration granules from agricultural resources to support soil health and regenerative agriculture.'
     },
     {
       num: '02',
+      pillarKey: 'valorisation',
+      tag: 'Circular Economy',
       title: 'Agricultural Resource Valorisation',
-      icon: Recycle,
-      accent: 'bg-amber-50 text-amber-800 border-amber-200',
+      tagClass: 'bg-amber-50 text-amber-900 border-amber-200',
       bar: 'from-amber-500 to-orange-400',
       description:
         'Converting agricultural residues and plant-derived resources into value-added products, reducing resource wastage and promoting circular utilisation.'
     },
     {
       num: '03',
+      pillarKey: 'mrv',
+      tag: 'Satellite & SOC',
       title: 'Digital MRV & Climate Intelligence',
-      icon: Satellite,
-      accent: 'bg-sky-50 text-sky-700 border-sky-200',
+      tagClass: 'bg-sky-50 text-sky-800 border-sky-200',
       bar: 'from-sky-500 to-cyan-500',
       description:
         'Developing digital Monitoring, Reporting and Verification (MRV) solutions to track agricultural practices, monitor field-level changes and support transparent environmental impact assessment.'
     },
     {
       num: '04',
+      pillarKey: 'scope3',
+      tag: 'Verified Insetting',
       title: 'Agricultural Scope 3 Decarbonisation',
-      icon: TrendingDown,
-      accent: 'bg-teal-50 text-teal-700 border-teal-200',
+      tagClass: 'bg-teal-50 text-teal-800 border-teal-200',
       bar: 'from-teal-500 to-emerald-500',
       description:
         'Working towards connecting agricultural supply chains, regenerative practices and corporate climate goals through nature-based interventions and measurable outcomes.'
@@ -687,25 +696,27 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {pillars.map((item, idx) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={idx}
-                className="bg-white/95 backdrop-blur-md rounded-3xl p-7 border border-slate-200/90 shadow-xs hover:border-emerald-300 hover:shadow-md transition-all space-y-4 relative overflow-hidden"
-              >
-                <div className={`h-1 w-full bg-gradient-to-r ${item.bar} rounded-full`} />
-                <div className="flex items-center justify-between pt-1">
-                  <div className={`w-11 h-11 rounded-2xl border flex items-center justify-center ${item.accent}`}>
-                    <Icon className="w-5 h-5" />
-                  </div>
+          {pillars.map((item, idx) => (
+            <div
+              key={idx}
+              className="bg-white/95 backdrop-blur-md rounded-3xl p-7 border border-slate-200/90 shadow-xs hover:border-emerald-300 hover:shadow-md transition-all space-y-5 relative overflow-hidden"
+            >
+              <div className={`h-1.5 w-full bg-gradient-to-r ${item.bar} rounded-full`} />
+              <div className="flex items-start justify-between gap-4 pt-1">
+                <PillarLogoBadge pillar={item.pillarKey} />
+                <div className="flex items-center gap-2">
+                  <span className={`text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full border ${item.tagClass}`}>
+                    {item.tag}
+                  </span>
                   <span className="font-mono text-xs font-bold text-slate-300">{item.num}</span>
                 </div>
-                <h3 className="text-lg font-extrabold text-slate-900">{item.title}</h3>
+              </div>
+              <div className="space-y-2">
+                <h3 className="text-lg sm:text-xl font-black text-slate-900">{item.title}</h3>
                 <p className="text-sm text-slate-600 leading-relaxed">{item.description}</p>
               </div>
-            );
-          })}
+            </div>
+          ))}
         </div>
       </section>
 
@@ -725,9 +736,7 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
           <div className="bg-white/95 rounded-3xl p-8 border border-slate-200/90 shadow-xs flex flex-col justify-between space-y-6">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <div className="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 text-amber-700 flex items-center justify-center">
-                  <Droplets className="w-6 h-6" />
-                </div>
+                <PillarLogoBadge pillar="soil" />
                 <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
                   Soil Formulation
                 </span>
@@ -752,9 +761,7 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
           <div className="bg-gradient-to-br from-emerald-50/80 via-white to-teal-50/70 rounded-3xl p-8 border border-emerald-200 shadow-sm flex flex-col justify-between space-y-6">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <div className="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-sm shadow-emerald-600/20">
-                  <Layers className="w-6 h-6" />
-                </div>
+                <PillarLogoBadge pillar="mrv" />
                 <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
                   Live Software Platform
                 </span>
