@@ -1,9 +1,8 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { BrandWatermark } from './ui/BrandWatermark.js';
 import {
   SDG_CATALOG,
   SdgCodeKey,
-  SdgLogoChip,
   SdgOfficialTile
 } from './ui/SdgIcons.js';
 import { PillarKey, PillarLogoBadge } from './ui/PillarEmblems.js';
@@ -45,9 +44,8 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
   const [partnerRole, setPartnerRole] = useState('Corporate Scope 3 Buyer');
   const [inquirySent, setInquirySent] = useState(false);
 
-  // Active Impact stage tracked smoothly via scroll / click
+  // Active Impact stage selector
   const [activeImpactIndex, setActiveImpactIndex] = useState<number>(0);
-  const impactStepRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   // Simple category filter for Chronological Achievements Timeline
   const [achievementFilter, setAchievementFilter] = useState<'ALL' | 'AWARDS' | 'GRANTS' | 'IP'>('ALL');
@@ -247,28 +245,6 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
     achievementFilter === 'ALL'
       ? achievements
       : achievements.filter(item => item.group === achievementFilter);
-
-  // Observe visible step on scroll for How We Create Impact section
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            const idx = Number((entry.target as HTMLElement).dataset.stepIndex);
-            if (!isNaN(idx)) {
-              setActiveImpactIndex(idx);
-            }
-          }
-        });
-      },
-      { rootMargin: '-30% 0px -45% 0px', threshold: 0.25 }
-    );
-
-    impactStepRefs.current.forEach(el => {
-      if (el) observer.observe(el);
-    });
-    return () => observer.disconnect();
-  }, []);
 
   const handleInquirySubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -731,142 +707,159 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
         </div>
       </section>
 
-      {/* 4. HOW WE CREATE IMPACT — INTERACTIVE STICKY SCROLL-DOWN + OFFICIAL UN SDG LOGOS */}
-      <section id="impact" className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          {/* Left Sticky SDG & Live Stage Inspector */}
-          <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
-            <div className="bg-white/95 backdrop-blur-md rounded-3xl border border-slate-200/90 p-7 shadow-sm space-y-5">
-              <div className="space-y-2">
-                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-                  How We Create Impact
-                </h2>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  Every step connects agricultural residue valorisation directly to verifiable Sustainable Development Goals.
-                </p>
-              </div>
+      {/* 4. HOW WE CREATE IMPACT — CLEAN INTERACTIVE HORIZONTAL 5-STEP + UN SDG FOCUS STAGE */}
+      <section id="impact" className="relative z-10 max-w-6xl mx-auto px-4 sm:px-8 py-16 space-y-8">
+        <div className="text-center max-w-2xl mx-auto space-y-2">
+          <p className="text-xs font-extrabold uppercase tracking-widest text-emerald-700">
+            How We Create Impact
+          </p>
+          <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
+            From Agricultural Residue to Climate Action
+          </h2>
+          <p className="text-sm text-slate-600 leading-relaxed">
+            Explore our five circular stages and the UN Sustainable Development Goals each stage drives.
+          </p>
+        </div>
 
-              {/* Active Scroll Stage Summary */}
-              <div className="p-4 rounded-2xl bg-gradient-to-br from-emerald-50/90 to-teal-50/60 border border-emerald-200 space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">
-                    Active Stage in View
-                  </span>
-                  <span className="font-mono text-xs font-bold text-emerald-800">
-                    Step {activeImpactStep.num} / 05
-                  </span>
-                </div>
-                <div className="text-base font-black text-slate-900">
-                  {activeImpactStep.title} — <span className="text-emerald-700">{activeImpactStep.subtitle}</span>
-                </div>
-                <div className="flex flex-wrap gap-2 pt-1">
-                  {activeImpactStep.sdgs.map(key => (
-                    <SdgLogoChip key={key} sdgKey={key} />
-                  ))}
-                </div>
-              </div>
-
-              {/* All 5 Matched UN SDGs Official Logo Legend */}
-              <div className="space-y-2.5 pt-1">
-                <div className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
-                  UN Sustainable Development Goals Aligned
-                </div>
-                <div className="space-y-2.5">
-                  {(Object.keys(SDG_CATALOG) as SdgCodeKey[]).map(key => {
-                    const sdg = SDG_CATALOG[key];
-                    const isHighlighted = activeImpactStep.sdgs.includes(key);
-                    return (
-                      <div
-                        key={key}
-                        className={`p-2.5 rounded-2xl border transition-all flex items-center gap-3 text-xs ${
-                          isHighlighted
-                            ? 'bg-white border-emerald-300 shadow-sm scale-[1.01]'
-                            : 'bg-slate-50/75 border-slate-200/70 opacity-75'
-                        }`}
-                      >
-                        <SdgOfficialTile sdgKey={key} size="md" />
-                        <div className="min-w-0">
-                          <div className="font-extrabold text-slate-900 leading-tight">
-                            SDG {sdg.number}: {sdg.shortLabel}
-                          </div>
-                          <div className="text-[11px] text-slate-500 mt-0.5 leading-snug">{sdg.summary}</div>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Vertical Scroll-Down Progression Spine */}
-          <div className="lg:col-span-7 relative pl-6 sm:pl-10 space-y-6">
-            {/* Vertical Connecting Spine */}
-            <div className="absolute left-3 sm:left-4 top-6 bottom-6 w-0.5 bg-gradient-to-b from-emerald-500 via-teal-500 to-amber-500 rounded-full" />
-
-            {impactSteps.map((step, index) => {
-              const isActive = index === activeImpactIndex;
+        {/* Clean 5-Step Horizontal Stepper Rail */}
+        <div className="space-y-3">
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+            {impactSteps.map((step, idx) => {
+              const isSelected = idx === activeImpactIndex;
               return (
-                <div
+                <button
                   key={step.num}
-                  ref={el => {
-                    impactStepRefs.current[index] = el;
-                  }}
-                  data-step-index={index}
-                  onClick={() => setActiveImpactIndex(index)}
-                  className={`relative bg-white/95 rounded-3xl p-6 sm:p-8 border transition-all duration-300 cursor-pointer ${
-                    isActive
-                      ? 'border-emerald-400 shadow-[0_14px_40px_rgba(16,185,129,0.12)] translate-x-1'
-                      : 'border-slate-200/90 shadow-2xs hover:border-emerald-300'
+                  type="button"
+                  onClick={() => setActiveImpactIndex(idx)}
+                  className={`text-left px-3.5 py-3 rounded-2xl border transition-all cursor-pointer ${
+                    isSelected
+                      ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
+                      : 'bg-white/90 text-slate-700 border-slate-200/80 hover:border-emerald-300 hover:bg-emerald-50/40'
                   }`}
                 >
-                  {/* Step Marker Node on Spine */}
                   <div
-                    className={`absolute -left-[22px] sm:-left-[32px] top-8 w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all ${
-                      isActive
-                        ? 'bg-emerald-600 border-white ring-4 ring-emerald-200 scale-110'
-                        : 'bg-white border-emerald-400'
+                    className={`font-mono text-[11px] font-bold ${
+                      isSelected ? 'text-emerald-100' : 'text-emerald-700'
                     }`}
                   >
-                    <span className={`w-1.5 h-1.5 rounded-full ${isActive ? 'bg-white' : 'bg-emerald-600'}`} />
+                    {step.num}
                   </div>
-
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                    <div className="flex items-center gap-2.5">
-                      <span
-                        className={`px-3 py-1 rounded-xl font-mono text-xs font-black transition-colors ${
-                          isActive
-                            ? 'bg-emerald-600 text-white'
-                            : 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                        }`}
-                      >
-                        STEP {step.num}
-                      </span>
-                      <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
-                        {step.subtitle}
-                      </span>
-                    </div>
-                    <span className="text-[11px] font-bold text-slate-500">
-                      {step.metric}
-                    </span>
+                  <div className="text-xs font-extrabold leading-snug mt-0.5 truncate">
+                    {step.title}
                   </div>
-
-                  <h3 className="text-xl font-black text-slate-900 mb-2">{step.title}</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed mb-4">{step.description}</p>
-
-                  {/* Step Official UN SDG Chips */}
-                  <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-100">
-                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mr-1">
-                      Matched Goals:
-                    </span>
-                    {step.sdgs.map(key => (
-                      <SdgLogoChip key={key} sdgKey={key} />
-                    ))}
-                  </div>
-                </div>
+                </button>
               );
             })}
           </div>
+
+          {/* Slim Progress Track */}
+          <div className="h-1 w-full bg-slate-200/70 rounded-full overflow-hidden">
+            <div
+              className="h-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full transition-all duration-300"
+              style={{ width: `${((activeImpactIndex + 1) / impactSteps.length) * 100}%` }}
+            />
+          </div>
+        </div>
+
+        {/* Single Clean Unified Stage + Official UN SDG Showcase */}
+        <div className="bg-white/95 backdrop-blur-md rounded-3xl border border-slate-200/90 p-7 sm:p-10 shadow-xs grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          {/* Left: Stage Narrative */}
+          <div className="lg:col-span-6 space-y-5">
+            <div className="flex items-baseline gap-3">
+              <span className="font-mono text-3xl sm:text-4xl font-black text-emerald-600">
+                {activeImpactStep.num}
+              </span>
+              <span className="text-xs font-bold uppercase tracking-widest text-slate-400">
+                {activeImpactStep.subtitle}
+              </span>
+            </div>
+
+            <div className="space-y-2.5">
+              <h3 className="text-2xl sm:text-3xl font-black text-slate-900">
+                {activeImpactStep.title}
+              </h3>
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                {activeImpactStep.description}
+              </p>
+            </div>
+
+            <div className="flex items-center gap-4 pt-2 text-xs font-bold">
+              <button
+                type="button"
+                onClick={() => setActiveImpactIndex(prev => Math.max(0, prev - 1))}
+                disabled={activeImpactIndex === 0}
+                className="text-slate-600 hover:text-emerald-700 disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed transition-colors"
+              >
+                &larr; Previous Stage
+              </button>
+              <span className="text-slate-300">|</span>
+              <button
+                type="button"
+                onClick={() =>
+                  setActiveImpactIndex(prev => Math.min(impactSteps.length - 1, prev + 1))
+                }
+                disabled={activeImpactIndex === impactSteps.length - 1}
+                className="text-emerald-700 hover:text-emerald-800 disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed transition-colors"
+              >
+                Next Stage &rarr;
+              </button>
+            </div>
+          </div>
+
+          {/* Right: Large Official UN SDG Emblems for This Stage Only */}
+          <div className="lg:col-span-6 space-y-3 lg:border-l lg:border-slate-100 lg:pl-8">
+            <div className="text-[11px] font-extrabold uppercase tracking-widest text-slate-400">
+              Aligned UN Sustainable Development Goals
+            </div>
+
+            <div className="space-y-3">
+              {activeImpactStep.sdgs.map(key => {
+                const sdg = SDG_CATALOG[key];
+                return (
+                  <div
+                    key={key}
+                    className="flex items-center gap-4 p-3 rounded-2xl bg-slate-50/80 border border-slate-200/70"
+                  >
+                    <SdgOfficialTile sdgKey={key} size="lg" />
+                    <div className="min-w-0">
+                      <div className="text-sm font-black text-slate-900">
+                        SDG {sdg.number}: {sdg.shortLabel}
+                      </div>
+                      <p className="text-xs text-slate-600 mt-0.5 leading-snug">{sdg.summary}</p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* Clean Minimal 5-SDG Quick Switcher Row */}
+        <div className="flex flex-wrap items-center justify-center gap-4 pt-1">
+          {(Object.keys(SDG_CATALOG) as SdgCodeKey[]).map(key => {
+            const isMatched = activeImpactStep.sdgs.includes(key);
+            const targetStepIdx = impactSteps.findIndex(s => s.sdgs.includes(key));
+            return (
+              <button
+                key={key}
+                type="button"
+                onClick={() => {
+                  if (targetStepIdx >= 0) setActiveImpactIndex(targetStepIdx);
+                }}
+                className={`flex items-center gap-2 rounded-xl p-1 pr-2.5 transition-all cursor-pointer border ${
+                  isMatched
+                    ? 'bg-white border-emerald-300 shadow-xs scale-105'
+                    : 'bg-white/60 border-transparent opacity-60 hover:opacity-100'
+                }`}
+                title={`Jump to stage supporting SDG ${SDG_CATALOG[key].number}`}
+              >
+                <SdgOfficialTile sdgKey={key} size="sm" />
+                <span className="text-[11px] font-bold text-slate-700">
+                  SDG {SDG_CATALOG[key].number}
+                </span>
+              </button>
+            );
+          })}
         </div>
       </section>
 
