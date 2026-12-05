@@ -107,9 +107,9 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
       sdgs: ['SDG12', 'SDG15'],
       icon: Leaf,
       highlights: [
-        { value: 'Crop & Plant', label: 'agricultural residues collected' },
-        { value: 'Cluster Hubs', label: 'smallholder farm networks' },
-        { value: 'Zero Burn', label: 'diverted from open burning' }
+        { value: '500M+ t', label: 'annual India crop residue (MNRE / MoA)' },
+        { value: '140M t', label: 'surplus agricultural biomass annually' },
+        { value: '92M+ t', label: 'residue burned targeted for recovery' }
       ]
     },
     {
@@ -120,9 +120,9 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
       sdgs: ['SDG9', 'SDG12'],
       icon: Sparkles,
       highlights: [
-        { value: 'Carbon-Rich', label: 'liquid & granular soil inputs' },
-        { value: 'Circular Tech', label: 'residue-to-product conversion' },
-        { value: 'Plant-Based', label: 'bio-derived formulation' }
+        { value: '4,200 kcal/kg', label: 'biofuel briquette GCV benchmark' },
+        { value: '<12%', label: 'moisture quality intake threshold' },
+        { value: '1.48 tCO₂e', label: 'avoided open-burn CO₂e per tonne' }
       ]
     },
     {
@@ -133,9 +133,9 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
       sdgs: ['SDG2', 'SDG15'],
       icon: Users,
       highlights: [
-        { value: 'Smallholders', label: 'partner farmers onboarded' },
-        { value: 'Soil Vitality', label: 'organic matter regeneration' },
-        { value: 'Field Support', label: 'regenerative practice guidance' }
+        { value: '86.2%', label: 'India small & marginal farms (<2 ha)' },
+        { value: '38 Districts', label: 'Tamil Nadu Patta-Chitta GIS scope' },
+        { value: '₹2,000 / t', label: 'direct farmer insetting incentive' }
       ]
     },
     {
@@ -146,9 +146,9 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
       sdgs: ['SDG9', 'SDG13'],
       icon: TrendingUp,
       highlights: [
-        { value: 'Digital MRV', label: 'continuous field activity tracking' },
-        { value: 'Telemetry', label: 'environmental indicator monitoring' },
-        { value: 'Audit Ready', label: 'transparent verification logs' }
+        { value: '10m • 5-Day', label: 'Sentinel-2 optical & SWIR revisit' },
+        { value: '14 Indices', label: 'NDVI, EVI, NDRE, NDMI & SAVI scans' },
+        { value: '0–30 cm', label: 'NABL lab soil organic carbon cores' }
       ]
     },
     {
@@ -159,9 +159,9 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
       sdgs: ['SDG13', 'SDG15', 'SDG2'],
       icon: Globe2,
       highlights: [
-        { value: 'Scope 3 Link', label: 'corporate supply chain alignment' },
-        { value: 'Soil Carbon', label: 'long-term land regeneration' },
-        { value: 'Net Abatement', label: 'measurable emissions reduction' }
+        { value: '+124.4 tCO₂e', label: 'Kharif Scope 3 abatement in registry' },
+        { value: '42.2 MT', label: 'residue diverted from field burning' },
+        { value: 'ISO 14064-2', label: 'Verra VM0042 & Bureau Veritas aligned' }
       ]
     }
   ];
