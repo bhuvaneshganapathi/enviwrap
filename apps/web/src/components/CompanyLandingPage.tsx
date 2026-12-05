@@ -645,18 +645,25 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
             </div>
           </div>
 
-          {/* Stacked Mission & Vision Architectural Cards (5 cols) */}
+          {/* Stacked Mission & Vision Architectural Cards with Visuals (5 cols) */}
           <div className="lg:col-span-5 flex flex-col gap-6">
             {/* Mission */}
-            <div className="flex-1 bg-white/95 rounded-3xl border border-emerald-200/90 p-7 sm:p-8 shadow-xs relative overflow-hidden flex flex-col justify-between space-y-4">
-              <div className="h-1.5 w-20 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500" />
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-extrabold uppercase tracking-widest text-emerald-700">
-                    Our Mission
-                  </span>
-                  <span className="font-mono text-xs font-bold text-emerald-600/70">M—01</span>
-                </div>
+            <div className="flex-1 bg-white/95 rounded-3xl border border-emerald-200/90 p-5 sm:p-6 shadow-xs overflow-hidden flex flex-col gap-4 group">
+              <div className="relative h-40 rounded-2xl overflow-hidden border border-emerald-100 bg-emerald-50/40">
+                <img
+                  src="/images/soil-carbon-hero.jpg"
+                  alt="Scalable Circular Carbon Innovation"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-md border border-emerald-200 text-[10px] font-extrabold uppercase tracking-wider text-emerald-800 shadow-2xs">
+                  Our Mission
+                </span>
+                <span className="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-white/95 backdrop-blur-md border border-emerald-100 font-mono text-[10px] font-bold text-emerald-700">
+                  M—01
+                </span>
+              </div>
+
+              <div className="space-y-2 px-1">
                 <h3 className="text-lg font-extrabold text-slate-900">Scalable Circular Carbon Innovation</h3>
                 <p className="text-sm text-slate-600 leading-relaxed">
                   To transform underutilised natural and agricultural resources into innovative, scalable carbon solutions that drive resource efficiency, environmental restoration and climate action.
@@ -665,15 +672,22 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
             </div>
 
             {/* Vision */}
-            <div className="flex-1 bg-white/95 rounded-3xl border border-amber-200/90 p-7 sm:p-8 shadow-xs relative overflow-hidden flex flex-col justify-between space-y-4">
-              <div className="h-1.5 w-20 rounded-full bg-gradient-to-r from-amber-500 to-orange-400" />
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-extrabold uppercase tracking-widest text-amber-800">
-                    Our Vision
-                  </span>
-                  <span className="font-mono text-xs font-bold text-amber-700/70">V—02</span>
-                </div>
+            <div className="flex-1 bg-white/95 rounded-3xl border border-amber-200/90 p-5 sm:p-6 shadow-xs overflow-hidden flex flex-col gap-4 group">
+              <div className="relative h-40 rounded-2xl overflow-hidden border border-amber-100 bg-amber-50/40">
+                <img
+                  src="/images/vision-ecosystem.jpg"
+                  alt="Regenerative Low-Carbon Ecosystems"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-md border border-amber-200 text-[10px] font-extrabold uppercase tracking-wider text-amber-800 shadow-2xs">
+                  Our Vision
+                </span>
+                <span className="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-white/95 backdrop-blur-md border border-amber-100 font-mono text-[10px] font-bold text-amber-700">
+                  V—02
+                </span>
+              </div>
+
+              <div className="space-y-2 px-1">
                 <h3 className="text-lg font-extrabold text-slate-900">Regenerative Low-Carbon Ecosystems</h3>
                 <p className="text-sm text-slate-600 leading-relaxed">
                   To create a regenerative, low-carbon future where resources are valued, ecosystems are restored and technology accelerates a sustainable planet.
