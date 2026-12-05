@@ -951,37 +951,33 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
         </div>
       </section>
 
-      {/* 5. MAJOR ACHIEVEMENTS — EASY INTERACTIVE YEAR-RAIL VERTICAL TIMELINE */}
-      <section id="achievements" className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 py-16 space-y-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div className="space-y-2 max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-widest px-3.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+      {/* 5. MAJOR ACHIEVEMENTS — SLEEK UNIFIED CHRONOLOGICAL LEDGER */}
+      <section id="achievements" className="relative z-10 max-w-6xl mx-auto px-4 sm:px-8 py-14 space-y-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="space-y-1.5">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-widest text-emerald-700">
               <Calendar className="w-3.5 h-3.5" />
-              Recognition &amp; Validation &bull; 2024 – 2026
+              Milestones &amp; Recognition &bull; 2024 – 2026
             </span>
-            <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
-              Major Achievements Timeline
+            <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+              Major Achievements
             </h2>
-            <p className="text-xs sm:text-sm text-slate-500">
-              Our chronological progression across national climate awards, state science recognition, published Indian IP, and IIT Madras incubation.
-            </p>
           </div>
 
-          {/* Simple Category Filter Pills */}
-          <div className="flex flex-wrap items-center gap-1.5 bg-white/95 p-1.5 rounded-2xl border border-slate-200/90 shadow-2xs shrink-0">
+          <div className="flex flex-wrap items-center gap-1 bg-white/95 p-1 rounded-xl border border-slate-200/90 shadow-2xs shrink-0">
             {[
-              { id: 'ALL' as const, label: `All (${achievements.length})` },
-              { id: 'AWARDS' as const, label: 'National & State Awards' },
-              { id: 'GRANTS' as const, label: 'Grants & Seed Funding' },
+              { id: 'ALL' as const, label: 'All' },
+              { id: 'AWARDS' as const, label: 'Awards' },
+              { id: 'GRANTS' as const, label: 'Grants & Seed' },
               { id: 'IP' as const, label: 'Patent & GSEA' }
             ].map(tab => (
               <button
                 key={tab.id}
                 type="button"
                 onClick={() => setAchievementFilter(tab.id)}
-                className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
                   achievementFilter === tab.id
-                    ? 'bg-emerald-600 text-white shadow-xs'
+                    ? 'bg-emerald-600 text-white'
                     : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
                 }`}
               >
@@ -991,78 +987,43 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
           </div>
         </div>
 
-        {/* Clean Highlight Metrics Strip */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div className="bg-white/95 rounded-2xl p-4 border border-emerald-200/80 shadow-2xs">
-            <div className="text-lg font-black text-emerald-700">₹5.2 Lakh+</div>
-            <div className="text-[11px] text-slate-500 font-medium">Competitive Grants &amp; Cash Awards</div>
-          </div>
-          <div className="bg-white/95 rounded-2xl p-4 border border-slate-200/80 shadow-2xs">
-            <div className="text-lg font-black text-slate-900">1st Prize</div>
-            <div className="text-[11px] text-slate-500 font-medium">MoEFCC Ideas4LiFE, Govt. of India</div>
-          </div>
-          <div className="bg-white/95 rounded-2xl p-4 border border-sky-200/80 shadow-2xs">
-            <div className="text-lg font-black text-sky-700">Indian Patent</div>
-            <div className="text-[11px] text-slate-500 font-medium">Published by Indian Patent Office</div>
-          </div>
-          <div className="bg-white/95 rounded-2xl p-4 border border-amber-200/80 shadow-2xs">
-            <div className="text-lg font-black text-amber-800">IIT Madras</div>
-            <div className="text-[11px] text-slate-500 font-medium">NIRMAN Seed &amp; Ideas to Impact</div>
-          </div>
-        </div>
-
-        {/* Effortless Chronological Vertical Storyline */}
-        <div className="relative pl-6 sm:pl-36 space-y-5">
-          {/* Vertical Spine */}
-          <div className="absolute left-2.5 sm:left-32 top-4 bottom-4 w-0.5 bg-gradient-to-b from-amber-400 via-emerald-500 to-teal-500 rounded-full" />
-
+        {/* Single Clean Unified Card with Hairline Rows */}
+        <div className="bg-white/95 backdrop-blur-md rounded-3xl border border-slate-200/90 shadow-xs overflow-hidden divide-y divide-slate-100">
           {filteredAchievements.map((item, idx) => {
             const Icon = item.icon;
-            const toneBadge =
-              item.tone === 'amber'
-                ? 'bg-amber-50 text-amber-800 border-amber-200'
-                : item.tone === 'sky'
-                ? 'bg-sky-50 text-sky-800 border-sky-200'
-                : item.tone === 'teal'
-                ? 'bg-teal-50 text-teal-800 border-teal-200'
-                : 'bg-emerald-50 text-emerald-800 border-emerald-200';
-
             return (
-              <div key={`${item.title}-${idx}`} className="relative group">
-                {/* Desktop Left Date Column */}
-                <div className="hidden sm:flex absolute -left-36 top-5 w-28 justify-end pr-4">
-                  <span className="font-mono text-xs font-black text-slate-700 bg-white/95 px-2.5 py-1 rounded-lg border border-slate-200 shadow-2xs">
-                    {item.date}
-                  </span>
+              <div
+                key={`${item.title}-${idx}`}
+                className="px-5 sm:px-7 py-4 sm:py-5 hover:bg-emerald-50/30 transition-colors flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6"
+              >
+                {/* Date + Timeline Dot */}
+                <div className="sm:w-28 shrink-0 flex items-center gap-2.5">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
+                  <span className="font-mono text-xs font-bold text-slate-500">{item.date}</span>
                 </div>
 
-                {/* Spine Icon Node */}
-                <div className="absolute -left-[22px] sm:-left-[18px] top-5 w-8 h-8 rounded-xl bg-white border-2 border-emerald-500 text-emerald-700 flex items-center justify-center shadow-xs group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-                  <Icon className="w-4 h-4" />
-                </div>
-
-                {/* Clean Horizontal Milestone Card */}
-                <div className="ml-4 sm:ml-6 bg-white/95 hover:bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-slate-200/90 hover:border-emerald-300 shadow-2xs hover:shadow-md transition-all">
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="sm:hidden font-mono text-[11px] font-black text-slate-700 bg-slate-100 px-2 py-0.5 rounded-md">
-                        {item.date}
-                      </span>
-                      <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
-                        {item.category}
-                      </span>
-                      <span className="text-slate-300">&bull;</span>
-                      <span className="text-[11px] font-bold text-emerald-700">{item.org}</span>
-                    </div>
-                    <span className={`text-[11px] font-bold px-3 py-0.5 rounded-full border ${toneBadge}`}>
-                      {item.highlight}
-                    </span>
+                {/* Clean Icon + Title + Details */}
+                <div className="flex-1 min-w-0 flex items-start sm:items-center gap-3.5">
+                  <div className="w-9 h-9 rounded-xl bg-slate-50 border border-slate-200/80 text-emerald-700 flex items-center justify-center shrink-0">
+                    <Icon className="w-4 h-4" />
                   </div>
+                  <div className="min-w-0">
+                    <h3 className="text-sm sm:text-base font-bold text-slate-900 leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">
+                      <span className="font-semibold text-emerald-700">{item.org}</span>
+                      {' — '}
+                      {item.detail}
+                    </p>
+                  </div>
+                </div>
 
-                  <h3 className="text-base sm:text-lg font-extrabold text-slate-900 leading-snug mb-1.5">
-                    {item.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{item.detail}</p>
+                {/* Clean Right-Aligned Outcome */}
+                <div className="sm:w-44 sm:text-right shrink-0 pl-5 sm:pl-0">
+                  <span className="text-xs font-extrabold text-emerald-700">
+                    {item.highlight}
+                  </span>
                 </div>
               </div>
             );
