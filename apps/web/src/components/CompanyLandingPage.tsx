@@ -1,6 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { BrandWatermark } from './ui/BrandWatermark.js';
 import {
+  SDG_CATALOG,
+  SdgCodeKey,
+  SdgLogoChip,
+  SdgOfficialTile
+} from './ui/SdgIcons.js';
+import {
   ArrowRight,
   Sprout,
   Recycle,
@@ -23,8 +29,6 @@ import {
   X,
   Send,
   Globe2,
-  ChevronLeft,
-  ChevronRight,
   Target,
   Leaf,
   Calendar
@@ -51,9 +55,8 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
   const [activeImpactIndex, setActiveImpactIndex] = useState<number>(0);
   const impactStepRefs = useRef<(HTMLDivElement | null)[]>([]);
 
-  // Horizontal scrollable timeline ref for Achievements
-  const timelineRef = useRef<HTMLDivElement | null>(null);
-  const [activeAchievementIndex, setActiveAchievementIndex] = useState<number>(0);
+  // Simple category filter for Chronological Achievements Timeline
+  const [achievementFilter, setAchievementFilter] = useState<'ALL' | 'AWARDS' | 'GRANTS' | 'IP'>('ALL');
 
   const pillars = [
     {
@@ -94,48 +97,14 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
     }
   ];
 
-  const sdgCatalog: Record<
-    string,
-    { code: string; name: string; colorClass: string; dotClass: string; summary: string }
-  > = {
-    SDG2: {
-      code: 'SDG 2',
-      name: 'Zero Hunger',
-      colorClass: 'bg-amber-50 text-amber-900 border-amber-200',
-      dotClass: 'bg-amber-500',
-      summary: 'Soil vitality & resilient smallholder crop productivity'
-    },
-    SDG9: {
-      code: 'SDG 9',
-      name: 'Industry, Innovation & Infrastructure',
-      colorClass: 'bg-orange-50 text-orange-900 border-orange-200',
-      dotClass: 'bg-orange-500',
-      summary: 'Clean biomass processing & digital MRV architecture'
-    },
-    SDG12: {
-      code: 'SDG 12',
-      name: 'Responsible Consumption & Production',
-      colorClass: 'bg-yellow-50 text-yellow-900 border-yellow-200',
-      dotClass: 'bg-yellow-600',
-      summary: 'Circular agri-waste valorisation & zero residue burning'
-    },
-    SDG13: {
-      code: 'SDG 13',
-      name: 'Climate Action',
-      colorClass: 'bg-emerald-50 text-emerald-900 border-emerald-200',
-      dotClass: 'bg-emerald-600',
-      summary: 'Measurable Scope 3 abatement & verifiable GHG insetting'
-    },
-    SDG15: {
-      code: 'SDG 15',
-      name: 'Life on Land',
-      colorClass: 'bg-teal-50 text-teal-900 border-teal-200',
-      dotClass: 'bg-teal-600',
-      summary: 'Regenerating degraded soils & terrestrial organic carbon'
-    }
-  };
-
-  const impactSteps = [
+  const impactSteps: Array<{
+    num: string;
+    title: string;
+    subtitle: string;
+    description: string;
+    sdgs: SdgCodeKey[];
+    metric: string;
+  }> = [
     {
       num: '01',
       title: 'Resource Sourcing',
@@ -181,7 +150,9 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
   // Chronological Achievement Timeline
   const achievements = [
     {
-      date: '2024 – 2025',
+      date: '2024 – 25',
+      yearGroup: '2024–25',
+      group: 'IP' as const,
       category: 'Entrepreneurship',
       highlight: 'Chapter Finalist',
       title: 'Global Student Entrepreneur Awards (GSEA) 2024–25',
@@ -192,6 +163,8 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
     },
     {
       date: 'Feb 2025',
+      yearGroup: '2025',
+      group: 'AWARDS' as const,
       category: 'State Science Honor',
       highlight: 'Best Innovator',
       title: 'Best Innovator – National Science Day 2025',
@@ -202,6 +175,8 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
     },
     {
       date: '2025',
+      yearGroup: '2025',
+      group: 'AWARDS' as const,
       category: 'National Award',
       highlight: 'First Prize • ₹1.5 Lakh',
       title: 'First Prize – Ideas4LiFE (MoEFCC, Govt. of India)',
@@ -212,6 +187,8 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
     },
     {
       date: '2025',
+      yearGroup: '2025',
+      group: 'IP' as const,
       category: 'Intellectual Property',
       highlight: 'Patent Published',
       title: 'Patent Publication – Half Midrib Eco-Friendly Straws',
@@ -222,6 +199,8 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
     },
     {
       date: '2025',
+      yearGroup: '2025',
+      group: 'AWARDS' as const,
       category: 'Innovation Sprint',
       highlight: 'Runner-Up • ₹20,000',
       title: 'Runner-Up – HackArthithon (Kerala)',
@@ -232,6 +211,8 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
     },
     {
       date: 'Apr 2025',
+      yearGroup: '2025',
+      group: 'GRANTS' as const,
       category: 'Incubation Grant',
       highlight: '₹50,000 Grant',
       title: 'Grant Recipient – IIT Madras Ideas to Impact Challenge',
@@ -242,6 +223,8 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
     },
     {
       date: 'Oct 2025',
+      yearGroup: '2025',
+      group: 'AWARDS' as const,
       category: 'National Challenge',
       highlight: 'Top 10 • ₹1 Lakh',
       title: 'Top 10 Finalist – IIT Madras Ideas to Impact Challenge',
@@ -252,6 +235,8 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
     },
     {
       date: 'Apr 2026',
+      yearGroup: '2026',
+      group: 'GRANTS' as const,
       category: 'Seed Funding',
       highlight: '₹2 Lakh Seed Funding',
       title: 'Seed Funding Recipient – IIT Madras NIRMAN Pre-Incubation',
@@ -261,6 +246,11 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
       tone: 'amber'
     }
   ];
+
+  const filteredAchievements =
+    achievementFilter === 'ALL'
+      ? achievements
+      : achievements.filter(item => item.group === achievementFilter);
 
   // Observe visible step on scroll for How We Create Impact section
   useEffect(() => {
@@ -283,24 +273,6 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
     });
     return () => observer.disconnect();
   }, []);
-
-  const scrollTimelineToIndex = (idx: number) => {
-    const clamped = Math.max(0, Math.min(achievements.length - 1, idx));
-    setActiveAchievementIndex(clamped);
-    const container = timelineRef.current;
-    if (container && container.children[clamped]) {
-      (container.children[clamped] as HTMLElement).scrollIntoView({
-        behavior: 'smooth',
-        inline: 'center',
-        block: 'nearest'
-      });
-    }
-  };
-
-  const scrollTimelineByOffset = (dir: 'LEFT' | 'RIGHT') => {
-    const next = dir === 'LEFT' ? activeAchievementIndex - 1 : activeAchievementIndex + 1;
-    scrollTimelineToIndex(next);
-  };
 
   const handleInquirySubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -472,137 +444,101 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
         )}
       </header>
 
-      {/* UNIQUE EDITORIAL ARCHITECTURAL HERO SECTION */}
-      <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 pt-10 pb-20 sm:pt-16 sm:pb-24">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-          {/* Left Monumental Editorial Pitch */}
-          <div className="lg:col-span-7 space-y-7">
-            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/95 border border-emerald-200/90 shadow-2xs text-xs font-bold text-emerald-800">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>ENVIWRAP &bull; Nature-Based Carbon Solutions</span>
-            </div>
-
-            <div className="space-y-4">
-              <h1 className="text-4xl sm:text-6xl lg:text-[62px] font-black text-slate-900 tracking-tight leading-[1.06]">
-                Putting Carbon Back{' '}
-                <span className="relative inline-block text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700">
-                  Where It Belongs.
-                  <svg
-                    viewBox="0 0 320 14"
-                    fill="none"
-                    className="absolute -bottom-2 left-0 w-full h-3 text-emerald-500/45"
-                    preserveAspectRatio="none"
-                  >
-                    <path
-                      d="M3 10C90 3 210 2 317 9"
-                      stroke="currentColor"
-                      strokeWidth="4"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                </span>
-              </h1>
-
-              <p className="text-base sm:text-xl text-slate-600 leading-relaxed max-w-xl font-normal pt-2">
-                Transforming agricultural resources into carbon-rich solutions for soil regeneration and climate action.
-              </p>
-            </div>
-
-            {/* Distinct Action Buttons */}
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <button
-                type="button"
-                onClick={onEnterMrvPlatform}
-                className="px-7 py-4 rounded-2xl text-xs sm:text-sm font-bold bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white shadow-lg shadow-emerald-600/25 transition-all inline-flex items-center gap-2.5 cursor-pointer group hover:-translate-y-0.5"
-              >
-                <Compass className="w-4 h-4" />
-                <span>Enter Digital MRV Site</span>
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </button>
-
-              <a
-                href="#solutions"
-                className="px-6 py-4 rounded-2xl text-xs sm:text-sm font-bold bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-200 shadow-xs transition-all inline-flex items-center gap-2 hover:-translate-y-0.5"
-              >
-                <span>Explore Our Solutions</span>
-              </a>
-
-              <a
-                href="#connect"
-                className="px-6 py-4 rounded-2xl text-xs sm:text-sm font-bold bg-amber-50/90 hover:bg-amber-100 text-amber-900 border border-amber-200 shadow-xs transition-all inline-flex items-center gap-2 hover:-translate-y-0.5"
-              >
-                <span>Partner With Us</span>
-              </a>
-            </div>
-
-            {/* Clean Credibility Strip */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-slate-200/80">
-              <div className="bg-white/85 rounded-2xl p-3 border border-slate-200/80">
-                <div className="text-xs font-black text-emerald-700">₹2 Lakh Seed</div>
-                <div className="text-[11px] text-slate-500 mt-0.5">IIT Madras NIRMAN</div>
-              </div>
-              <div className="bg-white/85 rounded-2xl p-3 border border-slate-200/80">
-                <div className="text-xs font-black text-emerald-700">1st Prize</div>
-                <div className="text-[11px] text-slate-500 mt-0.5">MoEFCC Ideas4LiFE</div>
-              </div>
-              <div className="bg-white/85 rounded-2xl p-3 border border-slate-200/80">
-                <div className="text-xs font-black text-sky-700">Patent Filed</div>
-                <div className="text-[11px] text-slate-500 mt-0.5">Indian Patent Office</div>
-              </div>
-              <div className="bg-white/85 rounded-2xl p-3 border border-slate-200/80">
-                <div className="text-xs font-black text-amber-800">5 UN SDGs</div>
-                <div className="text-[11px] text-slate-500 mt-0.5">2 &bull; 9 &bull; 12 &bull; 13 &bull; 15</div>
-              </div>
-            </div>
+      {/* UNIQUE ARCHITECTURAL PANORAMA HERO SECTION */}
+      <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 pt-10 pb-16 sm:pt-14 sm:pb-20 space-y-10">
+        {/* Top Centered Architectural Statement */}
+        <div className="max-w-4xl mx-auto text-center space-y-6">
+          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/95 border border-emerald-200/90 shadow-2xs text-xs font-bold text-emerald-800">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+            <span>ENVIWRAP &bull; Nature-Based Carbon Solutions</span>
           </div>
 
-          {/* Right Layered Orbital Botanical Showcase */}
-          <div className="lg:col-span-5 relative flex items-center justify-center py-6">
-            {/* Concentric Light Orbital Rings */}
-            <div className="relative w-full max-w-[440px] aspect-square flex items-center justify-center">
-              <div className="absolute inset-0 rounded-full border border-dashed border-emerald-300/60" />
-              <div className="absolute inset-6 rounded-full border border-teal-200/70 bg-gradient-to-br from-emerald-50/50 via-white/40 to-amber-50/40" />
-
-              {/* Core Visual Showcase Circle */}
-              <div className="relative w-[78%] aspect-square rounded-[2.2rem] bg-white p-2.5 shadow-[0_24px_60px_rgba(16,185,129,0.14)] border border-emerald-200/90 overflow-hidden rotate-1 hover:rotate-0 transition-transform duration-500">
-                <img
-                  src="/images/soil-carbon-hero.jpg"
-                  alt="ENVIWRAP Soil Carbon and Precision Regeneration"
-                  className="w-full h-full object-cover rounded-[1.75rem]"
+          <h1 className="text-4xl sm:text-6xl lg:text-[64px] font-black text-slate-900 tracking-tight leading-[1.06]">
+            Putting Carbon Back{' '}
+            <span className="relative inline-block text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700">
+              Where It Belongs.
+              <svg
+                viewBox="0 0 320 14"
+                fill="none"
+                className="absolute -bottom-2 left-0 w-full h-3 text-emerald-500/45"
+                preserveAspectRatio="none"
+              >
+                <path
+                  d="M3 10C90 3 210 2 317 9"
+                  stroke="currentColor"
+                  strokeWidth="4"
+                  strokeLinecap="round"
                 />
-              </div>
+              </svg>
+            </span>
+          </h1>
 
-              {/* Floating Top-Left Brand Lockup Pill */}
-              <div className="absolute top-2 -left-2 sm:left-0 bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-2xl px-3.5 py-2.5 shadow-lg flex items-center gap-2.5">
+          <p className="text-base sm:text-xl text-slate-600 leading-relaxed max-w-2xl mx-auto font-normal">
+            Transforming agricultural resources into carbon-rich solutions for soil regeneration and climate action.
+          </p>
+
+          {/* Distinct Centered Action Bar */}
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+            <button
+              type="button"
+              onClick={onEnterMrvPlatform}
+              className="px-7 py-4 rounded-2xl text-xs sm:text-sm font-bold bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white shadow-lg shadow-emerald-600/25 transition-all inline-flex items-center gap-2.5 cursor-pointer group hover:-translate-y-0.5"
+            >
+              <Compass className="w-4 h-4" />
+              <span>Enter Digital MRV Site</span>
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+            </button>
+
+            <a
+              href="#solutions"
+              className="px-6 py-4 rounded-2xl text-xs sm:text-sm font-bold bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-200 shadow-xs transition-all inline-flex items-center gap-2 hover:-translate-y-0.5"
+            >
+              <span>Explore Our Solutions</span>
+            </a>
+
+            <a
+              href="#connect"
+              className="px-6 py-4 rounded-2xl text-xs sm:text-sm font-bold bg-amber-50/90 hover:bg-amber-100 text-amber-900 border border-amber-200 shadow-xs transition-all inline-flex items-center gap-2 hover:-translate-y-0.5"
+            >
+              <span>Partner With Us</span>
+            </a>
+          </div>
+        </div>
+
+        {/* Sweeping Widescreen Hero Visual & Integrated Telemetry Dock */}
+        <div className="max-w-6xl mx-auto bg-white/95 backdrop-blur-md rounded-[2rem] p-3 sm:p-4 border border-slate-200/90 shadow-[0_24px_70px_rgba(16,185,129,0.10)] space-y-3">
+          <div className="relative rounded-[1.5rem] overflow-hidden border border-emerald-100 h-[260px] sm:h-[380px] lg:h-[440px]">
+            <img
+              src="/images/enviwrap-hero-banner.jpg"
+              alt="ENVIWRAP Carbon-Rich Liquid Soil Formulations and Regenerative Farmland"
+              className="w-full h-full object-cover object-center"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-white/90 via-white/10 to-transparent pointer-events-none" />
+
+            {/* Clean Bottom Editorial Caption Inside Frame */}
+            <div className="absolute bottom-3 left-3 right-3 sm:bottom-5 sm:left-5 sm:right-5 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              <div className="bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-2xl px-4 py-3 shadow-md flex items-center gap-3 max-w-md">
                 <img
                   src="/images/enviwrap-logo.png"
                   alt="ENVIWRAP Logo"
-                  className="h-9 w-9 rounded-lg object-contain bg-white"
+                  className="h-10 w-10 rounded-xl object-contain bg-white border border-slate-100 p-0.5 shrink-0"
                 />
                 <div>
-                  <div className="text-xs font-black text-slate-900">ENVIWRAP</div>
-                  <div className="text-[10px] font-semibold text-emerald-700">Circular Agri-Climate Tech</div>
+                  <div className="text-xs font-black text-slate-900">
+                    Carbon-Rich Formulations &amp; Field MRV
+                  </div>
+                  <div className="text-[11px] font-medium text-slate-600">
+                    Agri-residue valorisation powering soil organic carbon &amp; Scope 3 insetting
+                  </div>
                 </div>
               </div>
 
-              {/* Floating Top-Right Soil Innovation Pill */}
-              <div className="hidden sm:flex absolute top-10 -right-3 bg-white/95 backdrop-blur-md border border-amber-200 rounded-2xl px-3.5 py-2 shadow-lg items-center gap-2">
-                <div className="w-7 h-7 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center">
-                  <Droplets className="w-4 h-4" />
-                </div>
-                <div>
-                  <div className="text-[11px] font-bold text-slate-900">Carbon-Rich Liquids</div>
-                  <div className="text-[10px] text-slate-500">Soil Vitality &amp; Regeneration</div>
-                </div>
-              </div>
-
-              {/* Floating Bottom-Right Interactive Platform Gateway Card */}
               <button
                 type="button"
                 onClick={onEnterMrvPlatform}
-                className="absolute bottom-2 right-0 sm:-right-2 bg-white/95 hover:bg-emerald-50 backdrop-blur-md border border-emerald-300 rounded-2xl px-4 py-3 shadow-xl flex items-center gap-3 cursor-pointer transition-all group"
+                className="self-start sm:self-auto bg-white/95 hover:bg-emerald-50 backdrop-blur-md border border-emerald-300 rounded-2xl px-4 py-2.5 shadow-md inline-flex items-center gap-2.5 cursor-pointer transition-all group"
               >
-                <div className="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                <div className="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
                   <Satellite className="w-4 h-4" />
                 </div>
                 <div className="text-left">
@@ -610,11 +546,43 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
                     Digital MRV Platform
                   </div>
                   <div className="text-[10px] font-semibold text-emerald-700 flex items-center gap-1">
-                    <span>Explore Earlier Build</span>
+                    <span>Open Live Site</span>
                     <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" />
                   </div>
                 </div>
               </button>
+            </div>
+          </div>
+
+          {/* Seamless 4-Column Milestone Strip */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+            <div className="bg-slate-50/90 rounded-2xl px-4 py-3 border border-slate-200/70 flex items-center justify-between gap-2">
+              <div>
+                <div className="text-xs font-black text-emerald-700">₹2 Lakh Seed</div>
+                <div className="text-[11px] text-slate-500">IIT Madras NIRMAN</div>
+              </div>
+              <Sparkles className="w-4 h-4 text-emerald-600 shrink-0" />
+            </div>
+            <div className="bg-slate-50/90 rounded-2xl px-4 py-3 border border-slate-200/70 flex items-center justify-between gap-2">
+              <div>
+                <div className="text-xs font-black text-emerald-700">1st Prize (₹1.5L)</div>
+                <div className="text-[11px] text-slate-500">MoEFCC Ideas4LiFE</div>
+              </div>
+              <Trophy className="w-4 h-4 text-amber-600 shrink-0" />
+            </div>
+            <div className="bg-slate-50/90 rounded-2xl px-4 py-3 border border-slate-200/70 flex items-center justify-between gap-2">
+              <div>
+                <div className="text-xs font-black text-sky-700">Patent Published</div>
+                <div className="text-[11px] text-slate-500">Indian Patent Office</div>
+              </div>
+              <FileText className="w-4 h-4 text-sky-600 shrink-0" />
+            </div>
+            <div className="bg-slate-50/90 rounded-2xl px-4 py-3 border border-slate-200/70 flex items-center justify-between gap-2">
+              <div>
+                <div className="text-xs font-black text-amber-800">5 UN SDGs</div>
+                <div className="text-[11px] text-slate-500">2 &bull; 9 &bull; 12 &bull; 13 &bull; 15</div>
+              </div>
+              <Target className="w-4 h-4 text-emerald-600 shrink-0" />
             </div>
           </div>
         </div>
@@ -819,7 +787,7 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
         </div>
       </section>
 
-      {/* 4. HOW WE CREATE IMPACT — INTERACTIVE STICKY SCROLL-DOWN + UN SDG ALIGNMENT */}
+      {/* 4. HOW WE CREATE IMPACT — INTERACTIVE STICKY SCROLL-DOWN + OFFICIAL UN SDG LOGOS */}
       <section id="impact" className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Left Sticky SDG & Live Stage Inspector */}
@@ -839,7 +807,7 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
               </div>
 
               {/* Active Scroll Stage Summary */}
-              <div className="p-4 rounded-2xl bg-gradient-to-br from-emerald-50/90 to-teal-50/60 border border-emerald-200 space-y-2">
+              <div className="p-4 rounded-2xl bg-gradient-to-br from-emerald-50/90 to-teal-50/60 border border-emerald-200 space-y-2.5">
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">
                     Active Stage in View
@@ -851,47 +819,37 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
                 <div className="text-base font-black text-slate-900">
                   {activeImpactStep.title} — <span className="text-emerald-700">{activeImpactStep.subtitle}</span>
                 </div>
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {activeImpactStep.sdgs.map(key => {
-                    const sdg = sdgCatalog[key];
-                    return (
-                      <span
-                        key={key}
-                        className={`inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full border ${sdg.colorClass}`}
-                      >
-                        <span className={`w-2 h-2 rounded-full ${sdg.dotClass}`} />
-                        {sdg.code}: {sdg.name}
-                      </span>
-                    );
-                  })}
+                <div className="flex flex-wrap gap-2 pt-1">
+                  {activeImpactStep.sdgs.map(key => (
+                    <SdgLogoChip key={key} sdgKey={key} />
+                  ))}
                 </div>
               </div>
 
-              {/* All 5 Matched UN SDGs Legend */}
+              {/* All 5 Matched UN SDGs Official Logo Legend */}
               <div className="space-y-2.5 pt-1">
                 <div className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
                   UN Sustainable Development Goals Aligned
                 </div>
-                <div className="space-y-2">
-                  {Object.entries(sdgCatalog).map(([key, sdg]) => {
+                <div className="space-y-2.5">
+                  {(Object.keys(SDG_CATALOG) as SdgCodeKey[]).map(key => {
+                    const sdg = SDG_CATALOG[key];
                     const isHighlighted = activeImpactStep.sdgs.includes(key);
                     return (
                       <div
                         key={key}
-                        className={`p-2.5 rounded-xl border transition-all flex items-start gap-2.5 text-xs ${
+                        className={`p-2.5 rounded-2xl border transition-all flex items-center gap-3 text-xs ${
                           isHighlighted
-                            ? 'bg-white border-emerald-300 shadow-2xs scale-[1.01]'
-                            : 'bg-slate-50/70 border-slate-200/70 opacity-75'
+                            ? 'bg-white border-emerald-300 shadow-sm scale-[1.01]'
+                            : 'bg-slate-50/75 border-slate-200/70 opacity-75'
                         }`}
                       >
-                        <span
-                          className={`shrink-0 px-2 py-0.5 rounded-md text-[10px] font-black border ${sdg.colorClass}`}
-                        >
-                          {sdg.code}
-                        </span>
+                        <SdgOfficialTile sdgKey={key} size="md" />
                         <div className="min-w-0">
-                          <div className="font-bold text-slate-900 leading-tight">{sdg.name}</div>
-                          <div className="text-[11px] text-slate-500 mt-0.5">{sdg.summary}</div>
+                          <div className="font-extrabold text-slate-900 leading-tight">
+                            SDG {sdg.number}: {sdg.shortLabel}
+                          </div>
+                          <div className="text-[11px] text-slate-500 mt-0.5 leading-snug">{sdg.summary}</div>
                         </div>
                       </div>
                     );
@@ -956,23 +914,14 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
                   <h3 className="text-xl font-black text-slate-900 mb-2">{step.title}</h3>
                   <p className="text-sm text-slate-600 leading-relaxed mb-4">{step.description}</p>
 
-                  {/* Step SDG Chips */}
+                  {/* Step Official UN SDG Chips */}
                   <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-100">
-                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mr-1">
                       Matched Goals:
                     </span>
-                    {step.sdgs.map(key => {
-                      const sdg = sdgCatalog[key];
-                      return (
-                        <span
-                          key={key}
-                          className={`inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${sdg.colorClass}`}
-                        >
-                          <span className={`w-1.5 h-1.5 rounded-full ${sdg.dotClass}`} />
-                          {sdg.code} &bull; {sdg.name}
-                        </span>
-                      );
-                    })}
+                    {step.sdgs.map(key => (
+                      <SdgLogoChip key={key} sdgKey={key} />
+                    ))}
                   </div>
                 </div>
               );
@@ -981,144 +930,122 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
         </div>
       </section>
 
-      {/* 5. MAJOR ACHIEVEMENTS — HORIZONTAL SCROLL TIMELINE */}
+      {/* 5. MAJOR ACHIEVEMENTS — EASY INTERACTIVE YEAR-RAIL VERTICAL TIMELINE */}
       <section id="achievements" className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 py-16 space-y-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
             <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-widest px-3.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
               <Calendar className="w-3.5 h-3.5" />
-              Chronological Milestones &bull; 2024 – 2026
+              Recognition &amp; Validation &bull; 2024 – 2026
             </span>
             <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
               Major Achievements Timeline
             </h2>
             <p className="text-xs sm:text-sm text-slate-500">
-              Scroll horizontally or click any milestone node along the timeline to explore national awards, Indian patents, grants, and IIT Madras NIRMAN seed funding.
+              Our chronological progression across national climate awards, state science recognition, published Indian IP, and IIT Madras incubation.
             </p>
           </div>
 
-          {/* Interactive Timeline Scroll Arrows */}
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={() => scrollTimelineByOffset('LEFT')}
-              disabled={activeAchievementIndex === 0}
-              aria-label="Previous achievement"
-              className="p-2.5 rounded-xl bg-white hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200 shadow-2xs transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
-            >
-              <ChevronLeft className="w-4 h-4" />
-            </button>
-            <span className="text-xs font-mono font-bold text-slate-600 px-2">
-              {activeAchievementIndex + 1} / {achievements.length}
-            </span>
-            <button
-              type="button"
-              onClick={() => scrollTimelineByOffset('RIGHT')}
-              disabled={activeAchievementIndex === achievements.length - 1}
-              aria-label="Next achievement"
-              className="p-2.5 rounded-xl bg-white hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200 shadow-2xs transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
-            >
-              <ChevronRight className="w-4 h-4" />
-            </button>
+          {/* Simple Category Filter Pills */}
+          <div className="flex flex-wrap items-center gap-1.5 bg-white/95 p-1.5 rounded-2xl border border-slate-200/90 shadow-2xs shrink-0">
+            {[
+              { id: 'ALL' as const, label: `All (${achievements.length})` },
+              { id: 'AWARDS' as const, label: 'National & State Awards' },
+              { id: 'GRANTS' as const, label: 'Grants & Seed Funding' },
+              { id: 'IP' as const, label: 'Patent & GSEA' }
+            ].map(tab => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setAchievementFilter(tab.id)}
+                className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                  achievementFilter === tab.id
+                    ? 'bg-emerald-600 text-white shadow-xs'
+                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
           </div>
         </div>
 
-        {/* Interactive Date Scrubber Rail */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-1">
-          {achievements.map((item, idx) => (
-            <button
-              key={`pill-${idx}`}
-              type="button"
-              onClick={() => scrollTimelineToIndex(idx)}
-              className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer ${
-                activeAchievementIndex === idx
-                  ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
-                  : 'bg-white text-slate-600 border-slate-200 hover:border-emerald-300 hover:text-emerald-800'
-              }`}
-            >
-              {item.date} &bull; {item.highlight}
-            </button>
-          ))}
+        {/* Clean Highlight Metrics Strip */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div className="bg-white/95 rounded-2xl p-4 border border-emerald-200/80 shadow-2xs">
+            <div className="text-lg font-black text-emerald-700">₹5.2 Lakh+</div>
+            <div className="text-[11px] text-slate-500 font-medium">Competitive Grants &amp; Cash Awards</div>
+          </div>
+          <div className="bg-white/95 rounded-2xl p-4 border border-slate-200/80 shadow-2xs">
+            <div className="text-lg font-black text-slate-900">1st Prize</div>
+            <div className="text-[11px] text-slate-500 font-medium">MoEFCC Ideas4LiFE, Govt. of India</div>
+          </div>
+          <div className="bg-white/95 rounded-2xl p-4 border border-sky-200/80 shadow-2xs">
+            <div className="text-lg font-black text-sky-700">Indian Patent</div>
+            <div className="text-[11px] text-slate-500 font-medium">Published by Indian Patent Office</div>
+          </div>
+          <div className="bg-white/95 rounded-2xl p-4 border border-amber-200/80 shadow-2xs">
+            <div className="text-lg font-black text-amber-800">IIT Madras</div>
+            <div className="text-[11px] text-slate-500 font-medium">NIRMAN Seed &amp; Ideas to Impact</div>
+          </div>
         </div>
 
-        {/* Horizontal Snap Timeline Track */}
-        <div className="relative">
-          {/* Continuous Horizontal Timeline Connector Line */}
-          <div className="hidden sm:block absolute top-[26px] left-6 right-6 h-0.5 bg-gradient-to-r from-emerald-300 via-teal-400 to-amber-400 pointer-events-none" />
+        {/* Effortless Chronological Vertical Storyline */}
+        <div className="relative pl-6 sm:pl-36 space-y-5">
+          {/* Vertical Spine */}
+          <div className="absolute left-2.5 sm:left-32 top-4 bottom-4 w-0.5 bg-gradient-to-b from-amber-400 via-emerald-500 to-teal-500 rounded-full" />
 
-          <div
-            ref={timelineRef}
-            className="flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-6 pt-1"
-          >
-            {achievements.map((item, idx) => {
-              const Icon = item.icon;
-              const isSelected = activeAchievementIndex === idx;
-              const toneBadge =
-                item.tone === 'amber'
-                  ? 'bg-amber-50 text-amber-800 border-amber-200'
-                  : item.tone === 'sky'
-                  ? 'bg-sky-50 text-sky-800 border-sky-200'
-                  : item.tone === 'teal'
-                  ? 'bg-teal-50 text-teal-800 border-teal-200'
-                  : 'bg-emerald-50 text-emerald-800 border-emerald-200';
+          {filteredAchievements.map((item, idx) => {
+            const Icon = item.icon;
+            const toneBadge =
+              item.tone === 'amber'
+                ? 'bg-amber-50 text-amber-800 border-amber-200'
+                : item.tone === 'sky'
+                ? 'bg-sky-50 text-sky-800 border-sky-200'
+                : item.tone === 'teal'
+                ? 'bg-teal-50 text-teal-800 border-teal-200'
+                : 'bg-emerald-50 text-emerald-800 border-emerald-200';
 
-              return (
-                <div
-                  key={idx}
-                  onClick={() => scrollTimelineToIndex(idx)}
-                  className="snap-center shrink-0 w-[85vw] sm:w-[340px] flex flex-col gap-4 cursor-pointer group"
-                >
-                  {/* Timeline Milestone Date & Node */}
-                  <div className="flex items-center gap-3 relative z-10 px-1">
-                    <div
-                      className={`w-12 h-12 rounded-2xl border flex items-center justify-center shadow-xs transition-transform group-hover:scale-105 ${
-                        isSelected
-                          ? 'bg-emerald-600 text-white border-emerald-500 ring-4 ring-emerald-100'
-                          : 'bg-white text-emerald-700 border-slate-200'
-                      }`}
-                    >
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <div className="bg-white/95 px-3 py-1 rounded-full border border-slate-200 shadow-2xs">
-                      <span className="font-mono text-xs font-black text-slate-900">{item.date}</span>
-                    </div>
-                  </div>
-
-                  {/* Achievement Card Body */}
-                  <div
-                    className={`flex-1 bg-white/95 rounded-3xl p-6 border transition-all flex flex-col justify-between space-y-4 ${
-                      isSelected
-                        ? 'border-emerald-400 shadow-[0_14px_38px_rgba(16,185,129,0.12)]'
-                        : 'border-slate-200/90 shadow-2xs hover:border-emerald-300'
-                    }`}
-                  >
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                          {item.category}
-                        </span>
-                        <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${toneBadge}`}>
-                          {item.highlight}
-                        </span>
-                      </div>
-
-                      <h3 className="text-base font-extrabold text-slate-900 leading-snug">
-                        {item.title}
-                      </h3>
-
-                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        {item.detail}
-                      </p>
-                    </div>
-
-                    <div className="pt-3 border-t border-slate-100 text-[11px] font-bold text-emerald-800">
-                      {item.org}
-                    </div>
-                  </div>
+            return (
+              <div key={`${item.title}-${idx}`} className="relative group">
+                {/* Desktop Left Date Column */}
+                <div className="hidden sm:flex absolute -left-36 top-5 w-28 justify-end pr-4">
+                  <span className="font-mono text-xs font-black text-slate-700 bg-white/95 px-2.5 py-1 rounded-lg border border-slate-200 shadow-2xs">
+                    {item.date}
+                  </span>
                 </div>
-              );
-            })}
-          </div>
+
+                {/* Spine Icon Node */}
+                <div className="absolute -left-[22px] sm:-left-[18px] top-5 w-8 h-8 rounded-xl bg-white border-2 border-emerald-500 text-emerald-700 flex items-center justify-center shadow-xs group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                  <Icon className="w-4 h-4" />
+                </div>
+
+                {/* Clean Horizontal Milestone Card */}
+                <div className="ml-4 sm:ml-6 bg-white/95 hover:bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-slate-200/90 hover:border-emerald-300 shadow-2xs hover:shadow-md transition-all">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="sm:hidden font-mono text-[11px] font-black text-slate-700 bg-slate-100 px-2 py-0.5 rounded-md">
+                        {item.date}
+                      </span>
+                      <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+                        {item.category}
+                      </span>
+                      <span className="text-slate-300">&bull;</span>
+                      <span className="text-[11px] font-bold text-emerald-700">{item.org}</span>
+                    </div>
+                    <span className={`text-[11px] font-bold px-3 py-0.5 rounded-full border ${toneBadge}`}>
+                      {item.highlight}
+                    </span>
+                  </div>
+
+                  <h3 className="text-base sm:text-lg font-extrabold text-slate-900 leading-snug mb-1.5">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{item.detail}</p>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </section>
 
