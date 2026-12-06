@@ -531,88 +531,86 @@ export const CompanyLandingPage: React.FC<CompanyLandingPageProps> = ({
         </div>
       </section>
 
-      {/* 1. REDESIGNED EDITORIAL ABOUT SECTION */}
-      <section id="about" className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 py-14 space-y-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          {/* Editorial Manifesto & Story (7 cols) */}
-          <div className="lg:col-span-7 bg-white/95 backdrop-blur-md rounded-3xl border border-slate-200/90 p-8 sm:p-10 shadow-xs flex flex-col justify-between space-y-8">
-            <div className="space-y-5">
-              <div className="flex items-center justify-between flex-wrap gap-3">
-                <span className="text-xs font-extrabold uppercase tracking-widest text-emerald-700">
-                  About Enviwrap
-                </span>
-                <span className="text-xs font-semibold text-slate-400">Coimbatore, Tamil Nadu</span>
-              </div>
-
-              <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight leading-snug">
-                Transforming agricultural waste and plant-derived resources into measurable climate value.
-              </h2>
-
-              <blockquote className="pl-5 border-l-4 border-emerald-500 py-1 text-base sm:text-lg font-semibold text-emerald-900 bg-emerald-50/40 rounded-r-2xl pr-4">
-                “By bringing together farmers, agricultural value chains and businesses, Enviwrap creates a circular ecosystem that supports healthier soils, resource efficiency and measurable environmental impact.”
-              </blockquote>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2 text-sm text-slate-600 leading-relaxed">
-                <p>
-                  Enviwrap is an Agri-Climate Technology venture transforming agricultural waste and plant-derived resources into innovative, carbon-rich solutions for soil regeneration and climate action.
-                </p>
-                <p>
-                  We develop nature-based soil solutions and digital monitoring systems that connect agricultural resource utilisation, regenerative farming practices and corporate decarbonisation goals.
-                </p>
-              </div>
+      {/* 1. OPEN EDITORIAL ABOUT SECTION + HORIZONTAL MISSION & VISION LEDGER */}
+      <section id="about" className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 py-16 space-y-12">
+        {/* Upper Editorial Manifesto Split (No Outer Card Clutter) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          {/* Left Headline & Core Pillars (5 cols) */}
+          <div className="lg:col-span-5 space-y-6">
+            <div className="flex items-center gap-3 text-xs font-extrabold uppercase tracking-widest text-emerald-700">
+              <span>About Enviwrap</span>
+              <span className="text-slate-300">/</span>
+              <span className="font-semibold normal-case tracking-normal text-slate-500">Coimbatore, Tamil Nadu</span>
             </div>
 
-            <div className="grid grid-cols-3 gap-3 pt-4 border-t border-slate-100 text-center sm:text-left">
-              <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200/70">
-                <div className="text-xs font-black text-slate-900">Healthier Soils</div>
-                <div className="text-[11px] text-slate-500 mt-0.5">Nature-based carbon inputs</div>
+            <h2 className="text-2xl sm:text-[2.15rem] font-black text-slate-900 tracking-tight leading-[1.15]">
+              Transforming agricultural waste and plant-derived resources into measurable climate value.
+            </h2>
+
+            {/* Clean Hairline Focus Strip */}
+            <div className="pt-4 border-t border-slate-200 grid grid-cols-3 gap-4">
+              <div>
+                <div className="text-xs font-extrabold text-slate-900">Healthier Soils</div>
+                <div className="text-[11px] text-slate-500 mt-0.5 leading-snug">Nature-based carbon inputs</div>
               </div>
-              <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200/70">
-                <div className="text-xs font-black text-slate-900">Circularity</div>
-                <div className="text-[11px] text-slate-500 mt-0.5">Zero residue wastage</div>
+              <div>
+                <div className="text-xs font-extrabold text-slate-900">Circularity</div>
+                <div className="text-[11px] text-slate-500 mt-0.5 leading-snug">Zero residue wastage</div>
               </div>
-              <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200/70">
-                <div className="text-xs font-black text-slate-900">Verifiable MRV</div>
-                <div className="text-[11px] text-slate-500 mt-0.5">Corporate Scope 3 link</div>
+              <div>
+                <div className="text-xs font-extrabold text-slate-900">Verifiable MRV</div>
+                <div className="text-[11px] text-slate-500 mt-0.5 leading-snug">Corporate Scope 3 link</div>
               </div>
             </div>
           </div>
 
-          {/* Stacked Mission & Vision Architectural Cards (5 cols) */}
-          <div className="lg:col-span-5 flex flex-col gap-6">
-            {/* Mission */}
-            <div className="flex-1 bg-white/95 rounded-3xl border border-emerald-200/90 p-7 sm:p-8 shadow-xs flex flex-col justify-center space-y-4">
-              <div className="h-1.5 w-20 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500" />
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-extrabold uppercase tracking-widest text-emerald-700">
-                    Our Mission
-                  </span>
-                  <span className="font-mono text-xs font-bold text-emerald-600/70">M—01</span>
-                </div>
-                <h3 className="text-lg font-extrabold text-slate-900">Scalable Circular Carbon Innovation</h3>
-                <p className="text-sm text-slate-600 leading-relaxed">
-                  To transform underutilised natural and agricultural resources into innovative, scalable carbon solutions that drive resource efficiency, environmental restoration and climate action.
-                </p>
-              </div>
-            </div>
+          {/* Right Pull-Quote & Two-Column Narrative (7 cols) */}
+          <div className="lg:col-span-7 space-y-6 lg:pl-6 lg:border-l lg:border-slate-200/90">
+            <blockquote className="pl-5 border-l-4 border-emerald-600 text-lg sm:text-xl font-semibold text-slate-900 leading-relaxed">
+              “By bringing together farmers, agricultural value chains and businesses, Enviwrap creates a circular ecosystem that supports healthier soils, resource efficiency and measurable environmental impact.”
+            </blockquote>
 
-            {/* Vision */}
-            <div className="flex-1 bg-white/95 rounded-3xl border border-amber-200/90 p-7 sm:p-8 shadow-xs flex flex-col justify-center space-y-4">
-              <div className="h-1.5 w-20 rounded-full bg-gradient-to-r from-amber-500 to-orange-400" />
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-extrabold uppercase tracking-widest text-amber-800">
-                    Our Vision
-                  </span>
-                  <span className="font-mono text-xs font-bold text-amber-700/70">V—02</span>
-                </div>
-                <h3 className="text-lg font-extrabold text-slate-900">Regenerative Low-Carbon Ecosystems</h3>
-                <p className="text-sm text-slate-600 leading-relaxed">
-                  To create a regenerative, low-carbon future where resources are valued, ecosystems are restored and technology accelerates a sustainable planet.
-                </p>
-              </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2 text-sm text-slate-600 leading-relaxed">
+              <p>
+                Enviwrap is an Agri-Climate Technology venture transforming agricultural waste and plant-derived resources into innovative, carbon-rich solutions for soil regeneration and climate action.
+              </p>
+              <p>
+                We develop nature-based soil solutions and digital monitoring systems that connect agricultural resource utilisation, regenerative farming practices and corporate decarbonisation goals.
+              </p>
             </div>
+          </div>
+        </div>
+
+        {/* Lower Unified Two-Column Mission & Vision Architectural Band */}
+        <div className="rounded-3xl bg-white border border-slate-200/90 shadow-xs overflow-hidden grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-200/90">
+          {/* Mission */}
+          <div className="p-8 sm:p-10 space-y-3 hover:bg-emerald-50/20 transition-colors">
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-extrabold uppercase tracking-widest text-emerald-700">
+                01 &mdash; Our Mission
+              </span>
+            </div>
+            <h3 className="text-xl font-extrabold text-slate-900 tracking-tight">
+              Scalable Circular Carbon Innovation
+            </h3>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              To transform underutilised natural and agricultural resources into innovative, scalable carbon solutions that drive resource efficiency, environmental restoration and climate action.
+            </p>
+          </div>
+
+          {/* Vision */}
+          <div className="p-8 sm:p-10 space-y-3 hover:bg-slate-50/80 transition-colors">
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-extrabold uppercase tracking-widest text-amber-800">
+                02 &mdash; Our Vision
+              </span>
+            </div>
+            <h3 className="text-xl font-extrabold text-slate-900 tracking-tight">
+              Regenerative Low-Carbon Ecosystems
+            </h3>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              To create a regenerative, low-carbon future where resources are valued, ecosystems are restored and technology accelerates a sustainable planet.
+            </p>
           </div>
         </div>
       </section>
